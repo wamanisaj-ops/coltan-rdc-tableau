@@ -12,3 +12,7 @@ Thumbs.db
 
 # Journal de Hyper API (tableauhyperapi)
 hyperd*.log
+
+# Classeurs de référence enregistrés depuis Tableau (contiennent des identifiants de compte et de machine)
+tableau/reference_*.twb
+tableau/reference_*.twbx

@@ -11,8 +11,8 @@ Contenu généré :
   * un extrait .hyper par source dans tableau/extraits/ (Tableau Public refuse les connexions
     directes) — créé avec tableauhyperapi.
 
-Notes de format (Tableau Public 2026.3) : <layout> exige dim-percentage et measure-percentage ;
-<extract> sans attribut object-id (fonctionnalité non déclarée dans un classeur sans manifeste).
+Notes de format (Tableau Public 2026.3) : format moderne (manifeste, modèle objet), <layout> sans pourcentages ;
+<extract> avec object-id. L'ancien format perdait les palettes de couleurs à la conversion.
 
 Le script vérifie que chaque formule ne référence que des colonnes, champs calculés ou
 paramètres existants dans sa source.
@@ -22,9 +22,11 @@ Usage : python scripts/04_build_twb.py      (après 01 et 02)
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import re
 import sys
+import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -229,6 +231,11 @@ def translate(formula: str, calc_ids: dict[str, str], param_ids: dict[str, str],
 # Champ : "dérivation:Nom:type" — dérivation none|sum|avg|min|max|ctd|usr|attr
 #         (usr = champ calculé déjà agrégé), type nk (discret) | ok (ordinal) | qk (continu)
 # ---------------------------------------------------------------------------
+MANIFEST = ["AnimationOnByDefault", "MarkAnimation", "ObjectModelEncapsulateLegacy", "ObjectModelExtractV2",
+            "ObjectModelTableType", "SchemaViewerObjectModel", "SheetIdentifierTracking",
+            "VConnDownstreamExtractsWithWarnings", "WindowsPersistSimpleIdentifiers"]
+OBJECT_ID = "Migrated Data"
+REMOTE_TYPE = {"integer": "20", "real": "5", "string": "129", "boolean": "11"}
 GEO_ROLES = {"Latitude": "[Geographical].[Latitude]", "Longitude": "[Geographical].[Longitude]"}
 DIMENSION_NUMERICS = {"Year", "Row", "Col", "Rank", "Step", "Point_Order", "Visit_Year"}
 DERIV = {"none": "None", "sum": "Sum", "avg": "Avg", "min": "Min", "max": "Max",
@@ -383,6 +390,9 @@ def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
         I = info[src]
         dsn = I["name"]
         ET.SubElement(dsx, "datasource", {"caption": src, "name": dsn})
+        if any(f.split(":")[1] in GEO_ROLES for f in spec.get("rows", []) + spec.get("cols", [])):
+            # active le fond de carte (comme Tableau l'écrit lui-même)
+            ET.SubElement(ET.SubElement(view, "mapsources"), "mapsource", {"name": ""})
         deps = ET.SubElement(view, "datasource-dependencies", {"datasource": dsn})
         wanted = (spec.get("rows", []) + spec.get("cols", []) + spec.get("text", []) + spec.get("detail", [])
                   + spec.get("tooltip", []) + [f for f, _ in spec.get("filters", [])]
@@ -425,8 +435,16 @@ def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
         encs = ET.SubElement(pane, "encodings")
         for tag, f in enc:
             ET.SubElement(encs, tag, {"column": shelf[f]})
-    ET.SubElement(tbl, "rows").text = " / ".join(shelf[f] for f in spec.get("rows", [])) or None
-    ET.SubElement(tbl, "cols").text = " / ".join(shelf[f] for f in spec.get("cols", [])) or None
+    for shelf_name in ("rows", "cols"):
+        fields = [shelf[f] for f in spec.get(shelf_name, [])]
+        text = None if not fields else fields[0] if len(fields) == 1 else "(" + " / ".join(fields) + ")"
+        ET.SubElement(tbl, shelf_name).text = text
+    ET.SubElement(ws, "simple-id", {"uuid": stable_uuid("worksheet", spec["name"])})
+
+
+def stable_uuid(*parts: str) -> str:
+    """UUID déterministe (le classeur régénéré reste identique d'une exécution à l'autre)."""
+    return "{" + str(uuid.uuid5(uuid.NAMESPACE_URL, "coltan-rdc/" + "/".join(parts))).upper() + "}"
 
 
 def build_window(wins: ET.Element, name: str, active: bool) -> None:
@@ -442,16 +460,22 @@ def build_window(wins: ET.Element, name: str, active: bool) -> None:
     top = ET.SubElement(cards, "edge", {"name": "top"})
     for t, size in (("columns", "2147483647"), ("rows", "2147483647"), ("title", "31")):
         ET.SubElement(ET.SubElement(top, "strip", {"size": size}), "card", {"type": t})
+    ET.SubElement(win, "simple-id", {"uuid": stable_uuid("window", name)})
 
 
 def build() -> ET.ElementTree:
     years = sorted(pd.read_csv(PROCESSED / "world_production.csv")["Year"].unique())
     PARAMS["Année"]["members"] = [str(y) for y in years]
 
+    # Format moderne (calqué sur un classeur enregistré par Tableau Public 2026.3) : sans ce manifeste,
+    # Tableau convertit le classeur depuis l'ancien format et perd, entre autres, les palettes de couleurs.
     wb = ET.Element("workbook", {
-        "source-build": "2020.1.0 (20201.20.0220.0225)", "source-platform": "win",
+        "source-build": "2026.3.2 (20263.26.1120.1648)", "source-platform": "win",
         "version": "18.1", "xmlns:user": "http://www.tableausoftware.com/xml/user",
     })
+    manifest = ET.SubElement(wb, "document-format-change-manifest")
+    for feature in MANIFEST:
+        ET.SubElement(manifest, feature)
     prefs = ET.SubElement(wb, "preferences")
     for name, ptype, colors in PALETTES:
         pal = ET.SubElement(prefs, "color-palette", {"name": name, "type": ptype})
@@ -539,8 +563,23 @@ def build() -> ET.ElementTree:
                     raise
                 log(f"  ATTENTION extrait {hyper.name} non mis à jour (fermer Tableau puis relancer) : "
                     f"{str(e).splitlines()[0][:120]}")
-        ext = ET.SubElement(ds, "extract", {"count": "-1", "enabled": "true",
-                                            "units": "records"})
+        # Champs colorés : Tableau n'applique une palette que si la source déclare le champ ET son instance
+        color_instances = []
+        for fspec in COLORS.get(caption, {}):
+            d, fname, t = fspec.split(":")
+            internal, inst, _ = field_instance(fspec, info[caption])
+            if fname in raw and not (fname in GEO_ROLES or fname in DIMENSION_NUMERICS
+                                     or (caption, fname) in FORMATS):
+                ET.SubElement(ds, "column", raw[fname])
+            color_instances.append({"column": f"[{internal}]", "derivation": DERIV[d], "name": inst,
+                                    "pivot": "key", "type": FTYPE[t]})
+        ET.SubElement(ds, "column", {"caption": "Migrated Data", "datatype": "table",
+                                     "name": f"[__tableau_internal_object_id__].[{OBJECT_ID}]",
+                                     "role": "measure", "type": "quantitative"})
+        for ci in color_instances:
+            ET.SubElement(ds, "column-instance", ci)
+        ext = ET.SubElement(ds, "extract", {"count": "-1", "enabled": "true", "object-id": OBJECT_ID,
+                                            "units": "records", "user-specific": "false"})
         ec = ET.SubElement(ext, "connection", {
             "access_mode": "readonly", "authentication": "auth-none", "author-locale": "en_US",
             "class": "hyper", "dbname": hyper.as_posix(), "default-settings": "yes",
@@ -548,8 +587,20 @@ def build() -> ET.ElementTree:
             "update-time": pd.Timestamp.now().strftime("%m/%d/%Y %I:%M:%S %p"),
             "username": "tableau_internal_user"})
         ET.SubElement(ec, "relation", {"name": "Extract", "table": "[Extract].[Extract]", "type": "table"})
-        ET.SubElement(ds, "layout", {"dim-ordering": "alphabetic", "dim-percentage": "0.5",
-                                     "measure-ordering": "alphabetic", "measure-percentage": "0.4",
+        mrs = ET.SubElement(ec, "metadata-records")
+        for i, c in enumerate(df.columns):
+            dt = tableau_type(df[c])
+            rec = ET.SubElement(mrs, "metadata-record", {"class": "column"})
+            for tag, val in (("remote-name", c), ("remote-type", REMOTE_TYPE[dt]), ("local-name", f"[{c}]"),
+                             ("parent-name", "[Extract]"), ("remote-alias", c), ("ordinal", str(i)),
+                             ("local-type", dt), ("aggregation", "Sum" if dt in ("integer", "real") else "Count"),
+                             ("contains-null", "true")):
+                ET.SubElement(rec, tag).text = val
+            if dt == "string":
+                ET.SubElement(rec, "collation", {"flag": "0", "name": "binary"})
+            ET.SubElement(rec, "object-id").text = f"[{OBJECT_ID}]"
+        # Format moderne : pas de dim-percentage / measure-percentage (refusés par Tableau 2026.3)
+        ET.SubElement(ds, "layout", {"dim-ordering": "alphabetic", "measure-ordering": "alphabetic",
                                      "show-structure": "true"})
         if COLORS.get(caption):                               # palettes par valeur
             rule = ET.SubElement(ET.SubElement(ds, "style"), "style-rule", {"element": "mark"})
@@ -559,6 +610,12 @@ def build() -> ET.ElementTree:
                 for value, color in buckets.items():
                     bucket = str(value).lower() if isinstance(value, bool) else f'"{value}"'
                     ET.SubElement(ET.SubElement(enc, "map", {"to": color}), "bucket").text = bucket
+        # Modèle objet (une table logique) : connexion directe + contexte extrait
+        obj = ET.SubElement(ET.SubElement(ET.SubElement(ds, "object-graph"), "objects"), "object",
+                            {"caption": "Migrated Data", "id": OBJECT_ID})
+        ET.SubElement(obj, "properties", {"context": ""}).append(copy.deepcopy(rel))
+        ET.SubElement(ET.SubElement(obj, "properties", {"context": "extract"}), "relation",
+                      {"name": "Extract", "table": "[Extract].[Extract]", "type": "table"})
         log(f"source « {caption} » : {filename}, {len(df.columns)} colonnes, {len(calcs)} champs calculés")
 
     # Feuilles

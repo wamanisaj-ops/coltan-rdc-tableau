@@ -1,5 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
-<workbook source-build="2020.1.0 (20201.20.0220.0225)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+<workbook source-build="2026.3.2 (20263.26.1120.1648)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
   <preferences>
     <color-palette name="Coltan RDC — catégoriel" type="regular">
       <color>#C98B20</color>
@@ -156,12 +167,203 @@
             <column caption="Repère Jalon" datatype="integer" name="[Calculation_6441362007522624302]" role="measure" type="quantitative">
               <calculation class="tableau" formula="IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END" />
             </column>
-            <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
+            <column datatype="boolean" name="[Is_DRC]" role="dimension" type="nominal" />
+      <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
+      <column-instance column="[Is_DRC]" derivation="None" name="[none:Is_DRC:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Calculation_1624205460029707072]" derivation="None" name="[none:Calculation_1624205460029707072:nk]" pivot="key" type="nominal" />
+      <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>Year</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Year]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Year</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Country_FR</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Country_FR]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Country_FR</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>ISO3</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[ISO3]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>ISO3</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Is_DRC</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Is_DRC]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Is_DRC</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Production_t</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Production_t]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Production_t</remote-alias>
+              <ordinal>4</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Is_Estimate</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Is_Estimate]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Is_Estimate</remote-alias>
+              <ordinal>5</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>World_Total_t</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[World_Total_t]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>World_Total_t</remote-alias>
+              <ordinal>6</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>USGS_World_Total_t</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[USGS_World_Total_t]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>USGS_World_Total_t</remote-alias>
+              <ordinal>7</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Share_World</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Share_World]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Share_World</remote-alias>
+              <ordinal>8</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Rank</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Rank]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Rank</remote-alias>
+              <ordinal>9</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>YoY_Change</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[YoY_Change]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>YoY_Change</remote-alias>
+              <ordinal>10</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Source</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Source]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Source</remote-alias>
+              <ordinal>11</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Data_Status</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Data_Status]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Data_Status</remote-alias>
+              <ordinal>12</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Event_Label</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Event_Label]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Event_Label</remote-alias>
+              <ordinal>13</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Show_Event</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Show_Event]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Show_Event</remote-alias>
+              <ordinal>14</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
         </connection>
       </extract>
-      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
       <style>
         <style-rule element="mark">
           <encoding attr="color" field="[none:Is_DRC:nk]" type="palette">
@@ -182,6 +384,36 @@
           </encoding>
         </style-rule>
       </style>
+      <object-graph>
+        <objects>
+          <object caption="Migrated Data" id="Migrated Data">
+            <properties context="">
+              <relation connection="textscan.5526389032b5581d70c3f6204f05" name="world_production.csv" table="[world_production#csv]" type="table">
+                <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+                  <column datatype="integer" name="Year" ordinal="0" />
+                  <column datatype="string" name="Country_FR" ordinal="1" />
+                  <column datatype="string" name="ISO3" ordinal="2" />
+                  <column datatype="boolean" name="Is_DRC" ordinal="3" />
+                  <column datatype="real" name="Production_t" ordinal="4" />
+                  <column datatype="boolean" name="Is_Estimate" ordinal="5" />
+                  <column datatype="real" name="World_Total_t" ordinal="6" />
+                  <column datatype="real" name="USGS_World_Total_t" ordinal="7" />
+                  <column datatype="real" name="Share_World" ordinal="8" />
+                  <column datatype="real" name="Rank" ordinal="9" />
+                  <column datatype="real" name="YoY_Change" ordinal="10" />
+                  <column datatype="string" name="Source" ordinal="11" />
+                  <column datatype="string" name="Data_Status" ordinal="12" />
+                  <column datatype="string" name="Event_Label" ordinal="13" />
+                  <column datatype="boolean" name="Show_Event" ordinal="14" />
+                </columns>
+              </relation>
+            </properties>
+            <properties context="extract">
+              <relation name="Extract" table="[Extract].[Extract]" type="table" />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
     </datasource>
     <datasource caption="Waffle" inline="true" name="federated.40bd298a307f974124e1114994cf" version="18.1">
       <connection class="federated">
@@ -218,12 +450,100 @@
             <column caption="Ligne Affichage" datatype="integer" name="[Calculation_9660691660796197216]" role="dimension" type="nominal">
               <calculation class="tableau" formula="11 - [Row]" />
             </column>
-            <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
+            <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
+      <column-instance column="[Calculation_5217993220886735129]" derivation="User" name="[usr:Calculation_5217993220886735129:nk]" pivot="key" type="nominal" />
+      <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>Year</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Year]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Year</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Row</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Row]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Row</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Col</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Col]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Col</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Percentage</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Percentage]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Percentage</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>DRC_Share</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[DRC_Share]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>DRC_Share</remote-alias>
+              <ordinal>4</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>DRC_Share_Rounded</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[DRC_Share_Rounded]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>DRC_Share_Rounded</remote-alias>
+              <ordinal>5</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Is_DRC_Cell</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Is_DRC_Cell]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Is_DRC_Cell</remote-alias>
+              <ordinal>6</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
         </connection>
       </extract>
-      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
       <style>
         <style-rule element="mark">
           <encoding attr="color" field="[usr:Calculation_5217993220886735129:nk]" type="palette">
@@ -236,6 +556,28 @@
           </encoding>
         </style-rule>
       </style>
+      <object-graph>
+        <objects>
+          <object caption="Migrated Data" id="Migrated Data">
+            <properties context="">
+              <relation connection="textscan.f4de1b3530cb2504a413e4c59525" name="waffle_by_year.csv" table="[waffle_by_year#csv]" type="table">
+                <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+                  <column datatype="integer" name="Year" ordinal="0" />
+                  <column datatype="integer" name="Row" ordinal="1" />
+                  <column datatype="integer" name="Col" ordinal="2" />
+                  <column datatype="real" name="Percentage" ordinal="3" />
+                  <column datatype="real" name="DRC_Share" ordinal="4" />
+                  <column datatype="real" name="DRC_Share_Rounded" ordinal="5" />
+                  <column datatype="boolean" name="Is_DRC_Cell" ordinal="6" />
+                </columns>
+              </relation>
+            </properties>
+            <properties context="extract">
+              <relation name="Extract" table="[Extract].[Extract]" type="table" />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
     </datasource>
     <datasource caption="Exports" inline="true" name="federated.42efef85687a2f544a13d6da9dde" version="18.1">
       <connection class="federated">
@@ -280,12 +622,218 @@
       <column caption="Écart Miroir" datatype="real" name="[Calculation_4683658321099756633]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND CONTAINS([Flow_View], &quot;miroir&quot;) AND [Is_Total] THEN [Qty_t] END)&#10;/ SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Qty_t] END)" />
       </column>
-      <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
+      <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
+      <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>Year</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Year]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Year</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Flow_View</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Flow_View]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Flow_View</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Partner_Code</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Partner_Code]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Partner_Code</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Partner_FR</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Partner_FR]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Partner_FR</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Partner_Role</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Partner_Role]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Partner_Role</remote-alias>
+              <ordinal>4</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Is_Total</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Is_Total]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Is_Total</remote-alias>
+              <ordinal>5</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Qty_t</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Qty_t]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Qty_t</remote-alias>
+              <ordinal>6</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Value_USD</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Value_USD]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Value_USD</remote-alias>
+              <ordinal>7</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>HS_Code</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[HS_Code]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>HS_Code</remote-alias>
+              <ordinal>8</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Unit_Value_USD_kg</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Unit_Value_USD_kg]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Unit_Value_USD_kg</remote-alias>
+              <ordinal>9</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Share_Of_Total</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Share_Of_Total]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Share_Of_Total</remote-alias>
+              <ordinal>10</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Unit</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Unit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Unit</remote-alias>
+              <ordinal>11</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Source</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Source]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Source</remote-alias>
+              <ordinal>12</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Data_Status</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Data_Status]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Data_Status</remote-alias>
+              <ordinal>13</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
         </connection>
       </extract>
-      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+      <object-graph>
+        <objects>
+          <object caption="Migrated Data" id="Migrated Data">
+            <properties context="">
+              <relation connection="textscan.01103f526859c0ef4f81f048c16a" name="drc_exports.csv" table="[drc_exports#csv]" type="table">
+                <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+                  <column datatype="integer" name="Year" ordinal="0" />
+                  <column datatype="string" name="Flow_View" ordinal="1" />
+                  <column datatype="integer" name="Partner_Code" ordinal="2" />
+                  <column datatype="string" name="Partner_FR" ordinal="3" />
+                  <column datatype="string" name="Partner_Role" ordinal="4" />
+                  <column datatype="boolean" name="Is_Total" ordinal="5" />
+                  <column datatype="real" name="Qty_t" ordinal="6" />
+                  <column datatype="real" name="Value_USD" ordinal="7" />
+                  <column datatype="integer" name="HS_Code" ordinal="8" />
+                  <column datatype="real" name="Unit_Value_USD_kg" ordinal="9" />
+                  <column datatype="real" name="Share_Of_Total" ordinal="10" />
+                  <column datatype="string" name="Unit" ordinal="11" />
+                  <column datatype="string" name="Source" ordinal="12" />
+                  <column datatype="string" name="Data_Status" ordinal="13" />
+                </columns>
+              </relation>
+            </properties>
+            <properties context="extract">
+              <relation name="Extract" table="[Extract].[Extract]" type="table" />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
     </datasource>
     <datasource caption="Production coltan" inline="true" name="federated.a95e20ea9d2fee21defbf8ea437d" version="18.1">
       <connection class="federated">
@@ -311,12 +859,133 @@
       <aliases enabled="yes" />
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <column datatype="real" name="[Production_t]" role="measure" type="quantitative" default-format="*#,##0.0&quot; t&quot;" />
-      <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
+      <column datatype="string" name="[Province]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Mode]" role="dimension" type="nominal" />
+      <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
+      <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Mode]" derivation="None" name="[none:Mode:nk]" pivot="key" type="nominal" />
+      <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>Year</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Year]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Year</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Mode</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Mode]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Mode</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Province</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Province]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Province</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Operator</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Operator]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Operator</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Production_t</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Production_t]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Production_t</remote-alias>
+              <ordinal>4</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Share_Total</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Share_Total]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Share_Total</remote-alias>
+              <ordinal>5</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Unit</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Unit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Unit</remote-alias>
+              <ordinal>6</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Source</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Source]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Source</remote-alias>
+              <ordinal>7</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Data_Status</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Data_Status]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Data_Status</remote-alias>
+              <ordinal>8</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
         </connection>
       </extract>
-      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
       <style>
         <style-rule element="mark">
           <encoding attr="color" field="[none:Province:nk]" type="palette">
@@ -346,6 +1015,30 @@
           </encoding>
         </style-rule>
       </style>
+      <object-graph>
+        <objects>
+          <object caption="Migrated Data" id="Migrated Data">
+            <properties context="">
+              <relation connection="textscan.3e2a1b6dd51562bc33eb9172c3be" name="coltan_production_mode.csv" table="[coltan_production_mode#csv]" type="table">
+                <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+                  <column datatype="integer" name="Year" ordinal="0" />
+                  <column datatype="string" name="Mode" ordinal="1" />
+                  <column datatype="string" name="Province" ordinal="2" />
+                  <column datatype="string" name="Operator" ordinal="3" />
+                  <column datatype="real" name="Production_t" ordinal="4" />
+                  <column datatype="real" name="Share_Total" ordinal="5" />
+                  <column datatype="string" name="Unit" ordinal="6" />
+                  <column datatype="string" name="Source" ordinal="7" />
+                  <column datatype="string" name="Data_Status" ordinal="8" />
+                </columns>
+              </relation>
+            </properties>
+            <properties context="extract">
+              <relation name="Extract" table="[Extract].[Extract]" type="table" />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
     </datasource>
     <datasource caption="Chaîne de valeur" inline="true" name="federated.4bb325a7a4f26badb5a60e7bef51" version="18.1">
       <connection class="federated">
@@ -388,12 +1081,139 @@
             <column caption="Valeur Étape 6" datatype="real" name="[Calculation_4537345206963620840]" role="measure" type="quantitative" default-format="*&quot;× &quot;0">
               <calculation class="tableau" formula="MAX(IF [Step] = 6 THEN [Value] END)" />
             </column>
-            <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
+            <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
+      <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>Year</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Year]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Year</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Step</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Step]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Step</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Stage</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Stage]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Stage</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Value</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Value]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Value</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Unit</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Unit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Unit</remote-alias>
+              <ordinal>4</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Source</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Source]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Source</remote-alias>
+              <ordinal>5</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Note</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Note]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Note</remote-alias>
+              <ordinal>6</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Data_Status</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Data_Status]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Data_Status</remote-alias>
+              <ordinal>7</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
         </connection>
       </extract>
-      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+      <object-graph>
+        <objects>
+          <object caption="Migrated Data" id="Migrated Data">
+            <properties context="">
+              <relation connection="textscan.143dff77e167aa1845b06bfb0489" name="value_chain.csv" table="[value_chain#csv]" type="table">
+                <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+                  <column datatype="integer" name="Year" ordinal="0" />
+                  <column datatype="integer" name="Step" ordinal="1" />
+                  <column datatype="string" name="Stage" ordinal="2" />
+                  <column datatype="real" name="Value" ordinal="3" />
+                  <column datatype="string" name="Unit" ordinal="4" />
+                  <column datatype="string" name="Source" ordinal="5" />
+                  <column datatype="string" name="Note" ordinal="6" />
+                  <column datatype="string" name="Data_Status" ordinal="7" />
+                </columns>
+              </relation>
+            </properties>
+            <properties context="extract">
+              <relation name="Extract" table="[Extract].[Extract]" type="table" />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
     </datasource>
     <datasource caption="Prix" inline="true" name="federated.26b04075f45ce4e8d23e5cd5ef16" version="18.1">
       <connection class="federated">
@@ -416,12 +1236,124 @@
       </connection>
       <aliases enabled="yes" />
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
-      <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
+      <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
+      <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>Year</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Year]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Year</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Price_USD_kg_Ta2O5</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Price_USD_kg_Ta2O5]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Price_USD_kg_Ta2O5</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Reported_Unit</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Reported_Unit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Reported_Unit</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Edition</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Edition]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Edition</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Is_Estimate</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Is_Estimate]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Is_Estimate</remote-alias>
+              <ordinal>4</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Source</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Source]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Source</remote-alias>
+              <ordinal>5</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Data_Status</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Data_Status]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Data_Status</remote-alias>
+              <ordinal>6</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
         </connection>
       </extract>
-      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+      <object-graph>
+        <objects>
+          <object caption="Migrated Data" id="Migrated Data">
+            <properties context="">
+              <relation connection="textscan.1caaa9ba26d51a9095c7523d4753" name="tantalum_prices.csv" table="[tantalum_prices#csv]" type="table">
+                <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+                  <column datatype="integer" name="Year" ordinal="0" />
+                  <column datatype="real" name="Price_USD_kg_Ta2O5" ordinal="1" />
+                  <column datatype="string" name="Reported_Unit" ordinal="2" />
+                  <column datatype="integer" name="Edition" ordinal="3" />
+                  <column datatype="boolean" name="Is_Estimate" ordinal="4" />
+                  <column datatype="string" name="Source" ordinal="5" />
+                  <column datatype="string" name="Data_Status" ordinal="6" />
+                </columns>
+              </relation>
+            </properties>
+            <properties context="extract">
+              <relation name="Extract" table="[Extract].[Extract]" type="table" />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
     </datasource>
     <datasource caption="Mines IPIS" inline="true" name="federated.91becb81d28066a606c4bf1e237c" version="18.1">
       <connection class="federated">
@@ -496,12 +1428,354 @@
       <column caption="Creuseurs Zones Armées" datatype="real" name="[Calculation_2688346700732919887]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="SUM(IF [Armed_Presence] THEN [Workers] END) / SUM([Workers])" />
             </column>
-            <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
+            <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
+      <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
+      <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>Site_ID</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Site_ID]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Site_ID</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Site_Name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Site_Name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Site_Name</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Province</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Province]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Province</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Territory</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Territory]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Territory</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Is_Focus_Province</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Is_Focus_Province]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Is_Focus_Province</remote-alias>
+              <ordinal>4</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Latitude</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Latitude]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Latitude</remote-alias>
+              <ordinal>5</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Longitude</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Longitude]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Longitude</remote-alias>
+              <ordinal>6</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Primary_Mineral</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Primary_Mineral]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Primary_Mineral</remote-alias>
+              <ordinal>7</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Is_Coltan</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Is_Coltan]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Is_Coltan</remote-alias>
+              <ordinal>8</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Is_3T</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Is_3T]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Is_3T</remote-alias>
+              <ordinal>9</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Workers</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Workers]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Workers</remote-alias>
+              <ordinal>10</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Workers_Band</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Workers_Band]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Workers_Band</remote-alias>
+              <ordinal>11</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Armed_Presence</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Armed_Presence]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Armed_Presence</remote-alias>
+              <ordinal>12</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Armed_Any_Presence</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Armed_Any_Presence]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Armed_Any_Presence</remote-alias>
+              <ordinal>13</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Armed_Actor_Type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Armed_Actor_Type]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Armed_Actor_Type</remote-alias>
+              <ordinal>14</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Armed_Groups</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Armed_Groups]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Armed_Groups</remote-alias>
+              <ordinal>15</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Traceability_Scheme</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Traceability_Scheme]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Traceability_Scheme</remote-alias>
+              <ordinal>16</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Is_Traced</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Is_Traced]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Is_Traced</remote-alias>
+              <ordinal>17</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Qualification</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Qualification]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Qualification</remote-alias>
+              <ordinal>18</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Visit_Year</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Visit_Year]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Visit_Year</remote-alias>
+              <ordinal>19</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>First_Visit_Year</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[First_Visit_Year]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>First_Visit_Year</remote-alias>
+              <ordinal>20</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>N_Visits</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[N_Visits]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>N_Visits</remote-alias>
+              <ordinal>21</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Visit_Onsite</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[Visit_Onsite]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Visit_Onsite</remote-alias>
+              <ordinal>22</ordinal>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Data_Origin</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Data_Origin]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Data_Origin</remote-alias>
+              <ordinal>23</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Location_Origin</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Location_Origin]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Location_Origin</remote-alias>
+              <ordinal>24</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Source</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Source]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Source</remote-alias>
+              <ordinal>25</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Data_Status</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Data_Status]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Data_Status</remote-alias>
+              <ordinal>26</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
         </connection>
       </extract>
-      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
       <style>
         <style-rule element="mark">
           <encoding attr="color" field="[none:Calculation_7387896455455625362:nk]" type="palette">
@@ -520,6 +1794,48 @@
           </encoding>
         </style-rule>
       </style>
+      <object-graph>
+        <objects>
+          <object caption="Migrated Data" id="Migrated Data">
+            <properties context="">
+              <relation connection="textscan.00d94cd13a0c91718dd38e06d1f6" name="ipis_mines_rdc.csv" table="[ipis_mines_rdc#csv]" type="table">
+                <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+                  <column datatype="string" name="Site_ID" ordinal="0" />
+                  <column datatype="string" name="Site_Name" ordinal="1" />
+                  <column datatype="string" name="Province" ordinal="2" />
+                  <column datatype="string" name="Territory" ordinal="3" />
+                  <column datatype="boolean" name="Is_Focus_Province" ordinal="4" />
+                  <column datatype="real" name="Latitude" ordinal="5" />
+                  <column datatype="real" name="Longitude" ordinal="6" />
+                  <column datatype="string" name="Primary_Mineral" ordinal="7" />
+                  <column datatype="boolean" name="Is_Coltan" ordinal="8" />
+                  <column datatype="boolean" name="Is_3T" ordinal="9" />
+                  <column datatype="real" name="Workers" ordinal="10" />
+                  <column datatype="string" name="Workers_Band" ordinal="11" />
+                  <column datatype="boolean" name="Armed_Presence" ordinal="12" />
+                  <column datatype="boolean" name="Armed_Any_Presence" ordinal="13" />
+                  <column datatype="string" name="Armed_Actor_Type" ordinal="14" />
+                  <column datatype="string" name="Armed_Groups" ordinal="15" />
+                  <column datatype="string" name="Traceability_Scheme" ordinal="16" />
+                  <column datatype="boolean" name="Is_Traced" ordinal="17" />
+                  <column datatype="string" name="Qualification" ordinal="18" />
+                  <column datatype="integer" name="Visit_Year" ordinal="19" />
+                  <column datatype="integer" name="First_Visit_Year" ordinal="20" />
+                  <column datatype="integer" name="N_Visits" ordinal="21" />
+                  <column datatype="boolean" name="Visit_Onsite" ordinal="22" />
+                  <column datatype="string" name="Data_Origin" ordinal="23" />
+                  <column datatype="string" name="Location_Origin" ordinal="24" />
+                  <column datatype="string" name="Source" ordinal="25" />
+                  <column datatype="string" name="Data_Status" ordinal="26" />
+                </columns>
+              </relation>
+            </properties>
+            <properties context="extract">
+              <relation name="Extract" table="[Extract].[Extract]" type="table" />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
     </datasource>
     <datasource caption="Sankey" inline="true" name="federated.57d8e34fec88524c1558ad7700b0" version="18.1">
       <connection class="federated">
@@ -564,12 +1880,216 @@
             <column caption="Y Libellé" datatype="real" name="[Calculation_4277917494977760380]" role="measure" type="quantitative">
               <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN {FIXED [Path_ID] : AVG([Y])} END" />
             </column>
-            <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
+            <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
+      <column-instance column="[Calculation_5522010489696603769]" derivation="None" name="[none:Calculation_5522010489696603769:nk]" pivot="key" type="nominal" />
+      <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
+          <metadata-records>
+            <metadata-record class="column">
+              <remote-name>Element_Type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Element_Type]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Element_Type</remote-alias>
+              <ordinal>0</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Path_ID</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Path_ID]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Path_ID</remote-alias>
+              <ordinal>1</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Stage</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Stage]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Stage</remote-alias>
+              <ordinal>2</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Source</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Source]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Source</remote-alias>
+              <ordinal>3</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Target</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Target]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Target</remote-alias>
+              <ordinal>4</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Node</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Node]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Node</remote-alias>
+              <ordinal>5</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Value_t</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Value_t]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Value_t</remote-alias>
+              <ordinal>6</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Share_Of_Source</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Share_Of_Source]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Share_Of_Source</remote-alias>
+              <ordinal>7</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Data_Status</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Data_Status]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Data_Status</remote-alias>
+              <ordinal>8</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Point_Order</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Point_Order]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Point_Order</remote-alias>
+              <ordinal>9</ordinal>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Edge</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Edge]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Edge</remote-alias>
+              <ordinal>10</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>T</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[T]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>T</remote-alias>
+              <ordinal>11</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Sigmoid</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Sigmoid]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Sigmoid</remote-alias>
+              <ordinal>12</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>X</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[X]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>X</remote-alias>
+              <ordinal>13</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Y</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[Y]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Y</remote-alias>
+              <ordinal>14</ordinal>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class="column">
+              <remote-name>Unit</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Unit]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Unit</remote-alias>
+              <ordinal>15</ordinal>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <contains-null>true</contains-null>
+              <collation flag="0" name="binary" />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
         </connection>
       </extract>
-      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
       <style>
         <style-rule element="mark">
           <encoding attr="color" field="[none:Calculation_5522010489696603769:nk]" type="palette">
@@ -597,6 +2117,37 @@
           </encoding>
         </style-rule>
       </style>
+      <object-graph>
+        <objects>
+          <object caption="Migrated Data" id="Migrated Data">
+            <properties context="">
+              <relation connection="textscan.7bd76503edcd15973ed35bb7ca8a" name="trade_sankey.csv" table="[trade_sankey#csv]" type="table">
+                <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+                  <column datatype="string" name="Element_Type" ordinal="0" />
+                  <column datatype="string" name="Path_ID" ordinal="1" />
+                  <column datatype="integer" name="Stage" ordinal="2" />
+                  <column datatype="string" name="Source" ordinal="3" />
+                  <column datatype="string" name="Target" ordinal="4" />
+                  <column datatype="string" name="Node" ordinal="5" />
+                  <column datatype="real" name="Value_t" ordinal="6" />
+                  <column datatype="real" name="Share_Of_Source" ordinal="7" />
+                  <column datatype="string" name="Data_Status" ordinal="8" />
+                  <column datatype="integer" name="Point_Order" ordinal="9" />
+                  <column datatype="string" name="Edge" ordinal="10" />
+                  <column datatype="real" name="T" ordinal="11" />
+                  <column datatype="real" name="Sigmoid" ordinal="12" />
+                  <column datatype="real" name="X" ordinal="13" />
+                  <column datatype="real" name="Y" ordinal="14" />
+                  <column datatype="string" name="Unit" ordinal="15" />
+                </columns>
+              </relation>
+            </properties>
+            <properties context="extract">
+              <relation name="Extract" table="[Extract].[Extract]" type="table" />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
     </datasource>
   </datasources>
   <worksheets>
@@ -618,6 +2169,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{475E2DAB-D1F4-5736-AE88-A549174C8ABA}" />
     </worksheet>
     <worksheet name="P1 KPI Part">
       <table>
@@ -653,6 +2205,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{AFA34991-61F9-5C80-B80F-24EED3874C41}" />
     </worksheet>
     <worksheet name="P1 KPI Production">
       <table>
@@ -688,6 +2241,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{9F01E8C1-0246-5CFF-A907-9FAC382130BD}" />
     </worksheet>
     <worksheet name="P1 KPI Exports">
       <table>
@@ -723,6 +2277,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{5993D309-896B-53E1-84B8-3A637E704B85}" />
     </worksheet>
     <worksheet name="P1 KPI Sites">
       <table>
@@ -753,6 +2308,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{9E800AB9-C20E-5F4C-A36B-4BDE30F7C011}" />
     </worksheet>
     <worksheet name="P1 Carte">
       <table>
@@ -760,6 +2316,9 @@
           <datasources>
             <datasource caption="Mines IPIS" name="federated.91becb81d28066a606c4bf1e237c" />
           </datasources>
+          <mapsources>
+            <mapsource name="" />
+          </mapsources>
           <datasource-dependencies datasource="federated.91becb81d28066a606c4bf1e237c">
             <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
               <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
@@ -805,6 +2364,7 @@
         <rows>[federated.91becb81d28066a606c4bf1e237c].[avg:Latitude:qk]</rows>
         <cols>[federated.91becb81d28066a606c4bf1e237c].[avg:Longitude:qk]</cols>
       </table>
+      <simple-id uuid="{67497641-1041-56E1-AA2A-0361FC8B2084}" />
     </worksheet>
     <worksheet name="P1 Waffle">
       <table>
@@ -851,6 +2411,7 @@
         <rows>[federated.40bd298a307f974124e1114994cf].[none:Calculation_9660691660796197216:ok]</rows>
         <cols>[federated.40bd298a307f974124e1114994cf].[none:Col:ok]</cols>
       </table>
+      <simple-id uuid="{9EE8F649-1E4D-5055-934E-2E38A48DB5BC}" />
     </worksheet>
     <worksheet name="P1 Waffle Légende">
       <table>
@@ -891,6 +2452,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{36EC59E6-A41D-51D3-B8B8-5A1B4B544047}" />
     </worksheet>
     <worksheet name="P1 Top 5">
       <table>
@@ -933,9 +2495,10 @@
             </encodings>
           </pane>
         </panes>
-        <rows>[federated.76e272da81b9459344b41cc20ee9].[none:Rank:ok] / [federated.76e272da81b9459344b41cc20ee9].[none:Country_FR:nk]</rows>
+        <rows>([federated.76e272da81b9459344b41cc20ee9].[none:Rank:ok] / [federated.76e272da81b9459344b41cc20ee9].[none:Country_FR:nk])</rows>
         <cols>[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]</cols>
       </table>
+      <simple-id uuid="{C922436B-0883-574A-AC75-8B70BCE1D7F6}" />
     </worksheet>
     <worksheet name="P2 Courbe">
       <table>
@@ -970,6 +2533,7 @@
         <rows>[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]</rows>
         <cols>[federated.76e272da81b9459344b41cc20ee9].[none:Year:qk]</cols>
       </table>
+      <simple-id uuid="{57BAEB7C-DA5E-5043-B4F5-F28EE9188BA3}" />
     </worksheet>
     <worksheet name="P2 Jalons">
       <table>
@@ -1004,6 +2568,7 @@
         <rows>[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6441362007522624302:qk]</rows>
         <cols>[federated.76e272da81b9459344b41cc20ee9].[none:Year:qk]</cols>
       </table>
+      <simple-id uuid="{A8B4F8A5-F83E-5B86-BB61-719AE1AAE487}" />
     </worksheet>
     <worksheet name="P2 Donut Provinces">
       <table>
@@ -1036,6 +2601,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{235659D9-991F-5696-899D-6677246E19B9}" />
     </worksheet>
     <worksheet name="P2 Donut Mode">
       <table>
@@ -1068,6 +2634,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{D36F082B-B4AF-5D12-BFC1-D8EF43664389}" />
     </worksheet>
     <worksheet name="P2 À retenir">
       <table>
@@ -1108,6 +2675,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{17D414E9-E72E-5F25-9331-FAFBAD13FDDE}" />
     </worksheet>
     <worksheet name="P3 Sankey">
       <table>
@@ -1162,6 +2730,7 @@
         <rows>[federated.57d8e34fec88524c1558ad7700b0].[avg:Y:qk]</rows>
         <cols>[federated.57d8e34fec88524c1558ad7700b0].[avg:X:qk]</cols>
       </table>
+      <simple-id uuid="{737DC0B6-DF35-5C22-A38B-DC19981B2E07}" />
     </worksheet>
     <worksheet name="P3 Sankey Libellés">
       <table>
@@ -1202,6 +2771,7 @@
         <rows>[federated.57d8e34fec88524c1558ad7700b0].[avg:Calculation_4277917494977760380:qk]</rows>
         <cols>[federated.57d8e34fec88524c1558ad7700b0].[avg:Calculation_3079685219697434429:qk]</cols>
       </table>
+      <simple-id uuid="{91BAE2D0-1793-5DA2-91F8-5F592312DDD0}" />
     </worksheet>
     <worksheet name="P3 Prix Export">
       <table>
@@ -1232,6 +2802,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{00AE1539-D9D0-5143-8948-4118AC3850B2}" />
     </worksheet>
     <worksheet name="P3 Prix Brut">
       <table>
@@ -1262,6 +2833,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{921068C0-792C-5372-B3DC-DF08D27B79D3}" />
     </worksheet>
     <worksheet name="P3 Smartphone">
       <table>
@@ -1297,6 +2869,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{17D65D2B-2E96-5114-BC04-C01BC8A3DF83}" />
     </worksheet>
     <worksheet name="P3 Multiplicateur">
       <table>
@@ -1327,6 +2900,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{729D2F52-1361-589E-8360-6DF31399271C}" />
     </worksheet>
     <worksheet name="P4 Bulles">
       <table>
@@ -1374,9 +2948,10 @@
             </encodings>
           </pane>
         </panes>
-        <rows>[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk] / [federated.91becb81d28066a606c4bf1e237c].[avg:Calculation_4383119797212128637:qk]</rows>
+        <rows>([federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk] / [federated.91becb81d28066a606c4bf1e237c].[avg:Calculation_4383119797212128637:qk])</rows>
         <cols>[federated.91becb81d28066a606c4bf1e237c].[avg:Workers:qk]</cols>
       </table>
+      <simple-id uuid="{B7645A2D-EA3D-5530-8116-41A5502A5E3B}" />
     </worksheet>
     <worksheet name="P4 Synthèse">
       <table>
@@ -1430,6 +3005,7 @@
         <rows />
         <cols />
       </table>
+      <simple-id uuid="{6861DAB8-A9C4-54AD-A672-708F90216B4A}" />
     </worksheet>
     <worksheet name="Btn Aide">
       <table>
@@ -1474,6 +3050,7 @@
         <rows />
         <cols>[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_9718707584428192695:qk]</cols>
       </table>
+      <simple-id uuid="{9B54807D-E865-5F79-A0A5-7ADA5DC60A9E}" />
     </worksheet>
     <worksheet name="Btn Filtres">
       <table>
@@ -1518,6 +3095,7 @@
         <rows />
         <cols>[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_9718707584428192695:qk]</cols>
       </table>
+      <simple-id uuid="{3FA75D6F-369A-5C7C-849A-DE611FA6C98C}" />
     </worksheet>
   </worksheets>
   <windows source-height="30">
@@ -1542,6 +3120,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{5443F349-EBED-5697-913D-12B42F5F9C70}" />
     </window>
     <window class="worksheet" name="P1 KPI Part">
       <cards>
@@ -1564,6 +3143,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{3C2401FC-0744-5D47-923B-014234B9D9D2}" />
     </window>
     <window class="worksheet" name="P1 KPI Production">
       <cards>
@@ -1586,6 +3166,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{4F8A4A0D-E5F2-591B-870A-B8C076DFE4B3}" />
     </window>
     <window class="worksheet" name="P1 KPI Exports">
       <cards>
@@ -1608,6 +3189,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{63B31CAB-EF81-5C1E-B9E4-38E73664454C}" />
     </window>
     <window class="worksheet" name="P1 KPI Sites">
       <cards>
@@ -1630,6 +3212,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{109278DE-31F9-569B-9141-F1599143FDAB}" />
     </window>
     <window class="worksheet" name="P1 Carte" maximized="true">
       <cards>
@@ -1652,6 +3235,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{E7D91C27-D3C0-557F-A757-B065BD9737A6}" />
     </window>
     <window class="worksheet" name="P1 Waffle">
       <cards>
@@ -1674,6 +3258,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{F40BB22E-0FB7-5288-B1EE-4FBB30A226D6}" />
     </window>
     <window class="worksheet" name="P1 Waffle Légende">
       <cards>
@@ -1696,6 +3281,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{089A4F51-52EE-56F4-83A2-989830713AFB}" />
     </window>
     <window class="worksheet" name="P1 Top 5">
       <cards>
@@ -1718,6 +3304,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{B644A649-E94D-5EB7-9DF8-4B895404A8CD}" />
     </window>
     <window class="worksheet" name="P2 Courbe">
       <cards>
@@ -1740,6 +3327,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{423E1D85-63B9-50F6-91E3-FE89AAB151BE}" />
     </window>
     <window class="worksheet" name="P2 Jalons">
       <cards>
@@ -1762,6 +3350,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{8FB9F657-D616-5D06-B288-980532E34CA2}" />
     </window>
     <window class="worksheet" name="P2 Donut Provinces">
       <cards>
@@ -1784,6 +3373,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{C583ADBF-D641-5BE8-AA17-F53FBCA8FC73}" />
     </window>
     <window class="worksheet" name="P2 Donut Mode">
       <cards>
@@ -1806,6 +3396,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{B96DCDAB-E1BA-546C-96CE-5C5B472A724D}" />
     </window>
     <window class="worksheet" name="P2 À retenir">
       <cards>
@@ -1828,6 +3419,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{031AB7B2-DB34-5A40-B4E3-7A8CC9D983F3}" />
     </window>
     <window class="worksheet" name="P3 Sankey">
       <cards>
@@ -1850,6 +3442,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{91956EAA-0652-567A-A2D7-FEA0D9515312}" />
     </window>
     <window class="worksheet" name="P3 Sankey Libellés">
       <cards>
@@ -1872,6 +3465,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{E0DECE41-777E-53F0-84E7-C649BCB07BBE}" />
     </window>
     <window class="worksheet" name="P3 Prix Export">
       <cards>
@@ -1894,6 +3488,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{9ABB3A9B-A81D-55E0-90F4-1772537433F1}" />
     </window>
     <window class="worksheet" name="P3 Prix Brut">
       <cards>
@@ -1916,6 +3511,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{72BF0157-27BF-537A-ABB2-F79F7D6ADD16}" />
     </window>
     <window class="worksheet" name="P3 Smartphone">
       <cards>
@@ -1938,6 +3534,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{B9AF9C74-23E1-52B7-AB26-8174E56F884E}" />
     </window>
     <window class="worksheet" name="P3 Multiplicateur">
       <cards>
@@ -1960,6 +3557,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{66BB24F6-AE98-5831-9EB8-297904933049}" />
     </window>
     <window class="worksheet" name="P4 Bulles">
       <cards>
@@ -1982,6 +3580,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{F94C50BC-52E7-5F4A-A1C5-0190655970B4}" />
     </window>
     <window class="worksheet" name="P4 Synthèse">
       <cards>
@@ -2004,6 +3603,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{1CAAD06E-7E9D-5C92-807B-83F2D128DB15}" />
     </window>
     <window class="worksheet" name="Btn Aide">
       <cards>
@@ -2026,6 +3626,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{14B9F180-65FE-5071-A60E-BE5F0D1A4C02}" />
     </window>
     <window class="worksheet" name="Btn Filtres">
       <cards>
@@ -2048,6 +3649,7 @@
           </strip>
         </edge>
       </cards>
+      <simple-id uuid="{29820A42-8EAC-55A4-8DC9-CCF8EA099E3E}" />
     </window>
   </windows>
 </workbook>

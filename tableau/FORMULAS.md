@@ -16,7 +16,8 @@ correspondent aux colonnes des CSV de `data/processed/`.
 | `Production` | `world_production.csv` + `waffle_grid.csv` + `key_events.csv` | `world_production` ↔ `waffle_grid` : relation **calculée** `1` = `1` (voir ci-dessous) · `world_production` ↔ `key_events` : `Year` = `Year` |
 | `Exports` | `drc_exports.csv` (UN Comtrade, HS 261590) | — |
 | `Production coltan` | `coltan_production_mode.csv` (CTCPM, 2025) | — |
-| `Chaîne de valeur` | `value_chain.csv` + `tantalum_prices.csv` (USGS, UN Comtrade) | — |
+| `Chaîne de valeur` | `value_chain.csv` (USGS, UN Comtrade) | — |
+| `Prix` | `tantalum_prices.csv` (USGS, prix de la tantalite 2002–2025) | — |
 | `Mines IPIS` | `ipis_mines_rdc.csv` | — |
 | `Sankey` | `trade_sankey.csv` | — |
 

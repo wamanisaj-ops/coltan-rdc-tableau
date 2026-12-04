@@ -31,48 +31,48 @@ Fichiers utiles, à garder ouverts à côté de Tableau :
 
 ---
 
-## Étape 1 — Connecter les données (≈ 30 min)
+## Étape 1 — Ouvrir le classeur prêt à l'emploi (≈ 10 min)
 
-Dossier : `data/processed/`. Pour chaque source : *Fichier → Nouvelle source de données →
-Fichier texte*, puis renommer la source (double-clic sur son nom en haut à gauche).
+Le classeur `tableau/coltan_rdc.twb` contient déjà les **8 sources de données**, les **3 paramètres**
+et les **48 champs calculés** de `FORMULAS.md`. Les formules et les types sont déjà réglés.
+Pour le régénérer après une modification des données ou des formules :
+`python scripts/04_build_twb.py`.
 
-| # | Nom de la source | Fichier(s) | À faire dans l'onglet *Source de données* |
-| :--- | :--- | :--- | :--- |
-| 1 | `Production` | `world_production.csv` | Ajouter `waffle_grid.csv` : relation **calculée** `1` = `1` (voir 1.1). Ajouter `key_events.csv` : relation `Year` = `Year`. |
-| 2 | `Exports` | `drc_exports.csv` | — |
-| 3 | `Production coltan` | `coltan_production_mode.csv` | — |
-| 4 | `Chaîne de valeur` | `value_chain.csv` | — |
-| 5 | `Prix` | `tantalum_prices.csv` | — |
-| 6 | `Mines IPIS` | `ipis_mines_rdc.csv` | — |
-| 7 | `Sankey` | `trade_sankey.csv` | — |
+- [ ] **1.1** Dans Tableau Public, *Fichier → Ouvrir* → `tableau/coltan_rdc.twb`.
+- [ ] **1.2 Message attendu** : « Les classeurs enregistrés sur Tableau Public doivent utiliser des
+      extraits… ». C'est normal : clique sur **OK**. Le classeur est bien ouvert.
+- [ ] **1.3 Convertir chaque source en extrait** (obligatoire sur Tableau Public), pour les 8 sources :
+      `Production`, `Waffle`, `Exports`, `Production coltan`, `Chaîne de valeur`, `Prix`, `Mines IPIS`, `Sankey`.
+  1. Menu **Données** → nom de la source → **Extraire les données…**
+  2. Dans la fenêtre, clique sur **Extraire** sans rien changer.
+  3. Enregistre le fichier `.hyper` proposé, par exemple dans un dossier `tableau/extraits/`.
 
-- [ ] **1.1 Relation calculée 1 = 1** : glisser `waffle_grid.csv` à côté de `world_production.csv`.
-      Dans la fenêtre de relation, ouvrir la liste des champs de chaque côté, choisir
-      *Créer un calcul de relation…* et taper `1`. Faire la même chose de l'autre côté.
-- [ ] **1.2 Vérifier les types** (icônes au-dessus des colonnes) :
-  - `Year`, `Rank`, `Row`, `Col`, `Step`, `Point_Order` : **nombre entier** ;
-  - `Is_DRC`, `Is_Estimate`, `Is_Total`, `Is_Coltan`, `Is_3T`, `Is_Traced`, `Armed_Presence`… : **booléen** ;
-  - `Latitude` / `Longitude` : rôle géographique *Latitude* / *Longitude* ;
-  - `Date` (`key_events`) : **date**.
-- [ ] **1.3 Noms des champs** : si Tableau a renommé une colonne (ex. `Production_t` → `Production T`),
-      note-le. Il faudra adapter les noms entre crochets dans les formules.
+  > Variante : onglet **Source de données** en bas à gauche, puis choisir **Extrait** au lieu de **Direct**
+  > en haut à droite.
 
-**Contrôle** : dans une feuille vide, `SUM(Production_t)` filtré sur `Year = 2024` doit valoir **2 500**.
+| Source | Fichier | Champs calculés inclus |
+| :--- | :--- | :--- |
+| `Production` | `world_production.csv` | KPI, boutons Aide et Filtres, Top 5, `[Groupe Pays]`, `[Repère Jalon]` |
+| `Waffle` | `waffle_by_year.csv` | `[Filtre Année Waffle]`, `[Couleur Waffle]`, `[Part RDC Waffle]` |
+| `Exports` | `drc_exports.csv` | Valeur et prix des exports, `[Écart Miroir]` |
+| `Production coltan` | `coltan_production_mode.csv` | — |
+| `Chaîne de valeur` | `value_chain.csv` | `[Valeur Étape 1]` à `[Valeur Étape 6]` |
+| `Prix` | `tantalum_prices.csv` | — |
+| `Mines IPIS` | `ipis_mines_rdc.csv` | `[Statut Traçabilité]`, `[Visite Récente]`, `[Jitter]`, pourcentages |
+| `Sankey` | `trade_sankey.csv` | `[Couleur Sankey]`, `[Statut Lien]`, `[X Libellé]`, `[Y Libellé]` |
+
+**Contrôle** : dans la feuille `Contrôle`, source `Production`, glisser `Year` en *Filtres* (garder 2024)
+et double-cliquer sur `Production_t` : on doit lire **2 500**. Glisser ensuite `Prod RDC` : on doit lire **1 270**.
 
 ---
 
-## Étape 2 — Paramètres et champs calculés (≈ 45 min)
+## Étape 2 — Formats des nombres (≈ 10 min)
 
-- [ ] **2.1 Créer les 3 paramètres** de `FORMULAS.md` §1 : `[Année]`, `[Afficher Aide]`, `[Afficher Filtres]`.
-      Clic droit dans le volet Données → *Créer un paramètre*.
-- [ ] **2.2 Créer les champs calculés**, source par source : *Analyse → Créer un champ calculé*, coller la formule.
-      Le nom du champ est le commentaire `// [Nom]` en tête de chaque bloc.
-  - `Production` : §2.1 (boutons), §3 (KPI), §5 (Waffle), §6 (Top 5), §8 (`[Groupe Pays]`, `[Repère Jalon]`)
-  - `Exports` : §3 (`[Valeur Export M USD]`, `[Var Valeur Export]`, `[Prix Export USD/kg]`, `[Écart Miroir]`)
-  - `Mines IPIS` : §7 (`[Statut Traçabilité]`, `[Visite Récente]`), §10 (`[Jitter]`, pourcentages)
-  - `Sankey` : §9 (`[Couleur Sankey]`, `[Statut Lien]`, `[X Libellé]`, `[Y Libellé]`)
-  - `Chaîne de valeur` : §9 (`[Valeur Étape]`, à dupliquer pour les étapes 1, 3, 4, 5 et 6)
-- [ ] **2.3 Formats des nombres** (§4) : clic droit sur la mesure → *Propriétés par défaut → Format des nombres → Personnalisé*.
+Les paramètres et les champs calculés sont déjà dans le classeur. Il reste seulement les formats.
+
+- [ ] **2.1 Formats des nombres** (`FORMULAS.md` §4) : clic droit sur la mesure → *Propriétés par défaut →
+      Format des nombres → Personnalisé*. Par exemple `▲ +0.0%;▼ -0.0%;● 0.0%` pour `[Var Prod RDC]`.
+- [ ] **2.2 Paramètre Année** : clic droit → *Afficher le paramètre*, pour vérifier que la liste va de 2005 à 2025.
 
 ---
 
@@ -93,8 +93,8 @@ Pour **chaque** feuille :
 | `P1 KPI Exports` | `p1_kpi_3` | Exports | §3–4 |
 | `P1 KPI Sites` | `p1_kpi_4` | Mines IPIS | `COUNTD([Site_ID])` |
 | `P1 Carte` | `p1_map` | Mines IPIS | §7 |
-| `P1 Waffle` | `p1_waffle` | Production | §5 (contrôle : 51 cases en 2024) |
-| `P1 Waffle Légende` | `p1_waffle_legend` | Production | `TEXTES.md` page 1 |
+| `P1 Waffle` | `p1_waffle` | Waffle | §5 (contrôle : 51 cases en 2024) |
+| `P1 Waffle Légende` | `p1_waffle_legend` | Waffle | `TEXTES.md` page 1 |
 | `P1 Top 5` | `p1_top5` | Production | §6 |
 | `P2 Courbe` | `p2_timeline` | Production | §8 |
 | `P2 Donut Provinces` | `p2_donut_province` | Production coltan | §8 |
@@ -208,6 +208,7 @@ Passe en **mode Présentation** (*F7*) et vérifie :
 | Les feuilles ont un fond blanc | Ombrage de la feuille ou de l'objet | *Format → Ombrage* = Aucun, et dans *Disposition* : Arrière-plan = Aucun |
 | Décalage de quelques pixels | Marges intérieures par défaut | *Disposition* : marges intérieure et extérieure à 0 |
 | Le bouton Aide ne referme pas l'overlay | Bouton sous l'overlay, ou sélection non effacée | Ordre des calques (4.12) et actions de désélection (4.11) |
-| Le Waffle n'a pas 51 cases en 2024 | Relation 1 = 1 absente | Étape 1.1 |
+| Le Waffle n'a pas 51 cases en 2024 | Filtre d'année absent | Filtre `[Filtre Année Waffle]` = Vrai (`FORMULAS.md` §5) |
+| « Les classeurs … doivent utiliser des extraits » à l'enregistrement | Une source est restée en connexion directe | Étape 1.3 pour la source citée |
 | Formule en erreur « champ inconnu » | Champ renommé par Tableau | Adapter le nom entre crochets (étape 1.3) |
 | La visibilité dynamique ne s'applique pas à l'image | Objet image hors conteneur | Mettre l'image **dans** un conteneur et contrôler le conteneur (4.9) |

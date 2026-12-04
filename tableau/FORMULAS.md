@@ -9,11 +9,19 @@ correspondent aux colonnes des CSV de `data/processed/`.
 
 ---
 
-## 0. Sources de données et relations
+## 0. Sources de données
 
-| Source Tableau | Fichier(s) | Relation |
+> **Raccourci** : `tableau/coltan_rdc.twb` (généré par `scripts/04_build_twb.py`) contient déjà ces
+> 8 sources, les 3 paramètres et tous les champs calculés de ce document. Il reste seulement à convertir
+> chaque source en **extrait**, ce que Tableau Public exige (voir le guide, étape 1).
+
+Chaque source correspond à **un seul fichier**, sans relation entre tables : le Waffle et les jalons sont
+pré-joints par les scripts Python.
+
+| Source Tableau | Fichier | Contenu |
 | :--- | :--- | :--- |
-| `Production` | `world_production.csv` + `waffle_grid.csv` + `key_events.csv` | `world_production` ↔ `waffle_grid` : relation **calculée** `1` = `1` (voir ci-dessous) · `world_production` ↔ `key_events` : `Year` = `Year` |
+| `Production` | `world_production.csv` | Production par pays et par année + jalons (`Event_Label`, `Show_Event`) |
+| `Waffle` | `waffle_by_year.csv` | Grille 10 × 10 par année, part RDC pré-calculée |
 | `Exports` | `drc_exports.csv` (UN Comtrade, HS 261590) | — |
 | `Production coltan` | `coltan_production_mode.csv` (CTCPM, 2025) | — |
 | `Chaîne de valeur` | `value_chain.csv` (USGS, UN Comtrade) | — |
@@ -24,10 +32,6 @@ correspondent aux colonnes des CSV de `data/processed/`.
 > **Unités** : `world_production` = tonnes de **tantale contenu** (USGS). `drc_exports` et `trade_sankey`
 > = tonnes de **concentré** (poids brut, code SH 261590 qui regroupe minerais de niobium, tantale et vanadium).
 > Ne jamais additionner ou diviser l'une par l'autre.
-
-**Relation calculée 1 = 1** : dans l'éditeur de relation, choisir *Créer un calcul de relation…*
-des deux côtés et saisir `1`. Chaque case du Waffle « voit » alors toute la production
-mondiale, ce qui permet de calculer la part RDC directement dans la feuille Waffle.
 
 ---
 
@@ -277,20 +281,27 @@ Couleurs : `Hausse` = `#E8B85A` (`--accent-gold-light`) · `Baisse` = `#C85A32` 
 
 ## 5. Waffle Chart 10 × 10 (zones `p1_waffle` et `p1_waffle_legend`)
 
-Source `Production` (avec la relation `1 = 1`, voir §0).
+Source `Waffle` (`waffle_by_year.csv` : la part RDC de chaque année est déjà calculée et arrondie
+à la case, `DRC_Share_Rounded`).
 
 ```
-// [Part RDC Waffle]  — arrondie à la case (1 case = 1 %)
-ROUND([Part RDC], 2)
+// [Filtre Année Waffle]
+[Year] = [Année]
 ```
 
 ```
 // [Couleur Waffle]
-IF MIN([Percentage]) <= [Part RDC Waffle] THEN "RD Congo" ELSE "Reste du monde" END
+IF MIN([Percentage]) <= MIN([DRC_Share_Rounded]) THEN "RD Congo" ELSE "Reste du monde" END
+```
+
+```
+// [Part RDC Waffle]  — pour la légende
+MIN([DRC_Share])
 ```
 
 Construction :
 
+0. Filtre : `[Filtre Année Waffle]` = Vrai.
 1. Colonnes : `[Col]` (dimension **discrète**).
 2. Lignes : `[Row]` (dimension discrète) **triée par ordre décroissant**. La case 1 % est alors en bas à
    gauche et le remplissage monte ligne par ligne.
@@ -299,7 +310,7 @@ Construction :
 5. En-têtes masqués, quadrillage *Aucun*, feuille 191 × 191 px (carrée).
 6. Contrôle : 2024 → **51 cases** dorées · 2025 → **52 cases** · 2023 → **45 cases**.
 
-Feuille `p1_waffle_legend` (Texte) : `<[Part RDC]>` en *Tableau Bold* 34 px `#E8B85A`, puis
+Feuille `p1_waffle_legend` (Texte, source `Waffle` avec le même filtre) : `<[Part RDC Waffle]>` en *Tableau Bold* 34 px `#E8B85A`, puis
 « de la production mondiale de tantale en <[Année]> » en *Tableau Book* 11 px `#A39E93`.
 
 ---
@@ -385,18 +396,20 @@ IF [Is_DRC] THEN "RD Congo" ELSE "Reste du monde" END
   « RDC non publiée séparément par l'USGS ». Ne pas interpoler.
 - Marquer 2025 comme estimation (étiquette « 2025e » ou opacité réduite via `[Is_Estimate]`).
 
-### Lignes de jalons (relation `key_events.Year` = `world_production.Year`)
+### Lignes de jalons (colonnes `Event_Label` / `Show_Event` de `world_production.csv`)
 
 ```
 // [Repère Jalon]  — barre verticale pleine hauteur pour les jalons retenus
-IF MAX(IIF([Show_On_Chart], 1, 0)) = 1 THEN 1 END
+IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END
 ```
 
 1. Ajouter `[Repère Jalon]` en 2ᵉ mesure sur Lignes → **Axe double**, non synchronisé.
 2. Axe secondaire fixe de `0` à `1`, masqué.
 3. Carte de marques du repère : **Barre**, taille minimale, couleur `#E8B85A` à 50 % d'opacité, sans `[Groupe Pays]`.
-4. Étiquette : `MIN([Label])` en haut de barre, *Tableau Semibold* 10 px `#E8B85A`.
-5. Jalons affichés : 2007 Smartphones · 2010 Dodd-Frank · 2018 Pic 2018 · 2024 Rubaya (`Show_On_Chart` = Vrai).
+4. Étiquette : `MIN([Event_Label])` en haut de barre, *Tableau Semibold* 10 px `#E8B85A`.
+5. Jalons affichés : 2007 Smartphones · 2010 Dodd-Frank · 2018 Pic 2018 · 2024 Rubaya (`Show_Event` = Vrai).
+   Pour changer les jalons, modifier `Show_On_Chart` dans `key_events.csv` (ou dans `scripts/01_fetch_and_clean.py`)
+   et relancer les scripts 01, 02 et 04.
 
 ### Donut par province (zone `p2_donut_province`) — source `Production coltan`
 

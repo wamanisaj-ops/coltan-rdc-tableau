@@ -253,6 +253,17 @@ def main() -> None:
     waffle.to_csv(PROCESSED / "waffle_grid.csv", index=False, encoding="utf-8")
     log(f"-> data/processed/waffle_grid.csv ({len(waffle)} lignes)")
 
+    # Grille × années avec la part RDC pré-calculée : source autonome pour Tableau (pas de relation)
+    wp = pd.read_csv(PROCESSED / "world_production.csv")
+    shares = wp[wp["Is_DRC"]].set_index("Year")["Share_World"]
+    by_year = pd.concat([waffle.assign(Year=int(y), DRC_Share=s) for y, s in shares.items()], ignore_index=True)
+    by_year["DRC_Share_Rounded"] = by_year["DRC_Share"].round(2)
+    by_year["Is_DRC_Cell"] = by_year["Percentage"] <= by_year["DRC_Share_Rounded"]
+    by_year = by_year[["Year", "Row", "Col", "Percentage", "DRC_Share", "DRC_Share_Rounded", "Is_DRC_Cell"]]
+    by_year.to_csv(PROCESSED / "waffle_by_year.csv", index=False, encoding="utf-8")
+    log(f"-> data/processed/waffle_by_year.csv ({len(by_year)} lignes, {by_year['Year'].nunique()} années, "
+        f"2024 : {int(by_year[by_year['Year'] == 2024]['Is_DRC_Cell'].sum())} cases RDC)")
+
     flows, unit = load_flows()
     check_conservation(flows)
     dense, links = build_sankey(flows, unit)

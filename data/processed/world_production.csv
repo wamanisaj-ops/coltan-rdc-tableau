@@ -1,177 +1,177 @@
-Year,Country_FR,ISO3,Is_DRC,Production_t,Is_Estimate,World_Total_t,USGS_World_Total_t,Share_World,Rank,YoY_Change,Source,Data_Status
-2005,Australie,AUS,False,730.0,False,1255.1,1260.0,0.5816,1,,USGS Mineral Commodity Summaries 2007,source
-2005,Brésil,BRA,False,250.0,False,1255.1,1260.0,0.1992,2,,USGS Mineral Commodity Summaries 2007,source
-2005,Mozambique,MOZ,False,81.0,False,1255.1,1260.0,0.0645,3,,USGS Mineral Commodity Summaries 2007,source
-2005,Canada,CAN,False,70.0,False,1255.1,1260.0,0.0558,4,,USGS Mineral Commodity Summaries 2007,source
-2005,Éthiopie,ETH,False,45.0,False,1255.1,1260.0,0.0359,5,,USGS Mineral Commodity Summaries 2007,source
-2005,Rwanda,RWA,False,40.0,False,1255.1,1260.0,0.0319,6,,USGS Mineral Commodity Summaries 2007,source
-2005,RD Congo,COD,True,25.0,False,1255.1,1260.0,0.0199,7,,USGS Mineral Commodity Summaries 2007,source
-2005,Burundi,BDI,False,6.0,False,1255.1,1260.0,0.0048,8,,USGS Mineral Commodity Summaries 2007,source
-2005,Nigeria,NGA,False,5.0,False,1255.1,1260.0,0.004,9,,USGS Mineral Commodity Summaries 2007,source
-2005,Namibie,NAM,False,3.0,False,1255.1,1260.0,0.0024,10,,USGS Mineral Commodity Summaries 2007,source
-2005,Ouganda,UGA,False,0.1,False,1255.1,1260.0,0.0001,11,,USGS Mineral Commodity Summaries 2007,source
-2006,Australie,AUS,False,850.0,False,1402.0,1400.0,0.6063,1,0.1644,USGS Mineral Commodity Summaries 2008,source
-2006,Brésil,BRA,False,250.0,False,1402.0,1400.0,0.1783,2,0.0,USGS Mineral Commodity Summaries 2008,source
-2006,Éthiopie,ETH,False,70.0,False,1402.0,1400.0,0.0499,3,0.5556,USGS Mineral Commodity Summaries 2008,source
-2006,Mozambique,MOZ,False,70.0,False,1402.0,1400.0,0.0499,3,-0.1358,USGS Mineral Commodity Summaries 2008,source
-2006,Canada,CAN,False,68.0,False,1402.0,1400.0,0.0485,5,-0.0286,USGS Mineral Commodity Summaries 2008,source
-2006,Rwanda,RWA,False,62.0,False,1402.0,1400.0,0.0442,6,0.55,USGS Mineral Commodity Summaries 2008,source
-2006,Autres pays,OTH,False,32.0,False,1402.0,1400.0,0.0228,,,USGS Mineral Commodity Summaries 2008,source
-2007,Australie,AUS,False,435.0,False,815.0,815.0,0.5337,1,-0.4882,USGS Mineral Commodity Summaries 2009,source
-2007,Brésil,BRA,False,180.0,False,815.0,815.0,0.2209,2,-0.28,USGS Mineral Commodity Summaries 2009,source
-2007,Éthiopie,ETH,False,77.0,False,815.0,815.0,0.0945,3,0.1,USGS Mineral Commodity Summaries 2009,source
-2007,Canada,CAN,False,45.0,False,815.0,815.0,0.0552,4,-0.3382,USGS Mineral Commodity Summaries 2009,source
-2007,Rwanda,RWA,False,42.0,False,815.0,815.0,0.0515,5,-0.3226,USGS Mineral Commodity Summaries 2009,source
-2007,Autres pays,OTH,False,36.0,False,815.0,815.0,0.0442,,0.125,USGS Mineral Commodity Summaries 2009,source
-2008,Australie,AUS,False,557.0,False,1165.0,1170.0,0.4781,1,0.2805,USGS Mineral Commodity Summaries 2010,source
-2008,Autres pays,OTH,False,188.0,False,1165.0,1170.0,0.1614,,4.2222,USGS Mineral Commodity Summaries 2010,source
-2008,Brésil,BRA,False,180.0,False,1165.0,1170.0,0.1545,2,0.0,USGS Mineral Commodity Summaries 2010,source
-2008,RD Congo,COD,True,100.0,False,1165.0,1170.0,0.0858,3,,USGS Mineral Commodity Summaries 2010,source
-2008,Rwanda,RWA,False,100.0,False,1165.0,1170.0,0.0858,3,1.381,USGS Mineral Commodity Summaries 2010,source
-2008,Canada,CAN,False,40.0,False,1165.0,1170.0,0.0343,5,-0.1111,USGS Mineral Commodity Summaries 2010,source
-2009,Brésil,BRA,False,180.0,False,665.0,665.0,0.2707,1,0.0,USGS Mineral Commodity Summaries 2011,source
-2009,Autres pays,OTH,False,162.0,False,665.0,665.0,0.2436,,-0.1383,USGS Mineral Commodity Summaries 2011,source
-2009,Mozambique,MOZ,False,113.0,False,665.0,665.0,0.1699,2,,USGS Mineral Commodity Summaries 2011,source
-2009,Rwanda,RWA,False,104.0,False,665.0,665.0,0.1564,3,0.04,USGS Mineral Commodity Summaries 2011,source
-2009,Australie,AUS,False,81.0,False,665.0,665.0,0.1218,4,-0.8546,USGS Mineral Commodity Summaries 2011,source
-2009,Canada,CAN,False,25.0,False,665.0,665.0,0.0376,5,-0.375,USGS Mineral Commodity Summaries 2011,source
-2010,Autres pays,OTH,False,271.0,False,681.0,681.0,0.3979,,0.6728,USGS Mineral Commodity Summaries 2012,source
-2010,Brésil,BRA,False,180.0,False,681.0,681.0,0.2643,1,0.0,USGS Mineral Commodity Summaries 2012,source
-2010,Mozambique,MOZ,False,120.0,False,681.0,681.0,0.1762,2,0.0619,USGS Mineral Commodity Summaries 2012,source
-2010,Rwanda,RWA,False,110.0,False,681.0,681.0,0.1615,3,0.0577,USGS Mineral Commodity Summaries 2012,source
-2011,Mozambique,MOZ,False,260.0,False,767.0,767.0,0.339,1,1.1667,USGS Mineral Commodity Summaries 2013,source
-2011,Brésil,BRA,False,180.0,False,767.0,767.0,0.2347,2,0.0,USGS Mineral Commodity Summaries 2013,source
-2011,RD Congo,COD,True,95.0,False,767.0,767.0,0.1239,3,,USGS Mineral Commodity Summaries 2013,source
-2011,Rwanda,RWA,False,93.0,False,767.0,767.0,0.1213,4,-0.1545,USGS Mineral Commodity Summaries 2013,source
-2011,Éthiopie,ETH,False,76.0,False,767.0,767.0,0.0991,5,,USGS Mineral Commodity Summaries 2013,source
-2011,Nigeria,NGA,False,50.0,False,767.0,767.0,0.0652,6,,USGS Mineral Commodity Summaries 2013,source
-2011,Burundi,BDI,False,13.0,False,767.0,767.0,0.0169,7,,USGS Mineral Commodity Summaries 2013,source
-2012,Rwanda,RWA,False,150.0,False,670.0,670.0,0.2239,1,0.6129,USGS Mineral Commodity Summaries 2014,source
-2012,Brésil,BRA,False,140.0,False,670.0,670.0,0.209,2,-0.2222,USGS Mineral Commodity Summaries 2014,source
-2012,RD Congo,COD,True,100.0,False,670.0,670.0,0.1493,3,0.0526,USGS Mineral Commodity Summaries 2014,source
-2012,Éthiopie,ETH,False,95.0,False,670.0,670.0,0.1418,4,0.25,USGS Mineral Commodity Summaries 2014,source
-2012,Nigeria,NGA,False,63.0,False,670.0,670.0,0.094,5,0.26,USGS Mineral Commodity Summaries 2014,source
-2012,Canada,CAN,False,50.0,False,670.0,670.0,0.0746,6,,USGS Mineral Commodity Summaries 2014,source
-2012,Mozambique,MOZ,False,39.0,False,670.0,670.0,0.0582,7,-0.85,USGS Mineral Commodity Summaries 2014,source
-2012,Burundi,BDI,False,33.0,False,670.0,670.0,0.0493,8,1.5385,USGS Mineral Commodity Summaries 2014,source
-2013,Rwanda,RWA,False,600.0,False,1166.0,1170.0,0.5146,1,3.0,USGS Mineral Commodity Summaries 2015,source
-2013,RD Congo,COD,True,200.0,False,1166.0,1170.0,0.1715,2,1.0,USGS Mineral Commodity Summaries 2015,source
-2013,Mozambique,MOZ,False,115.0,False,1166.0,1170.0,0.0986,3,1.9487,USGS Mineral Commodity Summaries 2015,source
-2013,Brésil,BRA,False,98.0,False,1166.0,1170.0,0.084,4,-0.3,USGS Mineral Commodity Summaries 2015,source
-2013,Chine,CHN,False,60.0,False,1166.0,1170.0,0.0515,5,,USGS Mineral Commodity Summaries 2015,source
-2013,Nigeria,NGA,False,60.0,False,1166.0,1170.0,0.0515,5,-0.0476,USGS Mineral Commodity Summaries 2015,source
-2013,Burundi,BDI,False,20.0,False,1166.0,1170.0,0.0172,7,-0.3939,USGS Mineral Commodity Summaries 2015,source
-2013,Éthiopie,ETH,False,8.0,False,1166.0,1170.0,0.0069,8,-0.9158,USGS Mineral Commodity Summaries 2015,source
-2013,Canada,CAN,False,5.0,False,1166.0,1170.0,0.0043,9,-0.9,USGS Mineral Commodity Summaries 2015,source
-2014,Rwanda,RWA,False,600.0,False,1200.0,1200.0,0.5,1,0.0,USGS Mineral Commodity Summaries 2016,source
-2014,RD Congo,COD,True,200.0,False,1200.0,1200.0,0.1667,2,0.0,USGS Mineral Commodity Summaries 2016,source
-2014,Brésil,BRA,False,150.0,False,1200.0,1200.0,0.125,3,0.5306,USGS Mineral Commodity Summaries 2016,source
-2014,Autres pays,OTH,False,140.0,False,1200.0,1200.0,0.1167,,,USGS Mineral Commodity Summaries 2016,source
-2014,Chine,CHN,False,60.0,False,1200.0,1200.0,0.05,4,0.0,USGS Mineral Commodity Summaries 2016,source
-2014,Australie,AUS,False,50.0,False,1200.0,1200.0,0.0417,5,,USGS Mineral Commodity Summaries 2016,source
-2015,Rwanda,RWA,False,410.0,False,1052.0,1100.0,0.3897,1,-0.3167,USGS Mineral Commodity Summaries 2017,source
-2015,RD Congo,COD,True,350.0,False,1052.0,1100.0,0.3327,2,0.75,USGS Mineral Commodity Summaries 2017,source
-2015,Autres pays,OTH,False,117.0,False,1052.0,1100.0,0.1112,,-0.1643,USGS Mineral Commodity Summaries 2017,source
-2015,Brésil,BRA,False,115.0,False,1052.0,1100.0,0.1093,3,-0.2333,USGS Mineral Commodity Summaries 2017,source
-2015,Chine,CHN,False,60.0,False,1052.0,1100.0,0.057,4,0.0,USGS Mineral Commodity Summaries 2017,source
-2016,RD Congo,COD,True,370.0,False,1217.0,1220.0,0.304,1,0.0571,USGS Mineral Commodity Summaries 2018,source
-2016,Rwanda,RWA,False,350.0,False,1217.0,1220.0,0.2876,2,-0.1463,USGS Mineral Commodity Summaries 2018,source
-2016,Nigeria,NGA,False,192.0,False,1217.0,1220.0,0.1578,3,,USGS Mineral Commodity Summaries 2018,source
-2016,Brésil,BRA,False,103.0,False,1217.0,1220.0,0.0846,4,-0.1043,USGS Mineral Commodity Summaries 2018,source
-2016,Chine,CHN,False,94.0,False,1217.0,1220.0,0.0772,5,0.5667,USGS Mineral Commodity Summaries 2018,source
-2016,Éthiopie,ETH,False,63.0,False,1217.0,1220.0,0.0518,6,,USGS Mineral Commodity Summaries 2018,source
-2016,Autres pays,OTH,False,45.0,False,1217.0,1220.0,0.037,,-0.6154,USGS Mineral Commodity Summaries 2018,source
-2017,RD Congo,COD,True,760.0,False,1805.0,1810.0,0.4211,1,1.0541,USGS Mineral Commodity Summaries 2019,source
-2017,Rwanda,RWA,False,441.0,False,1805.0,1810.0,0.2443,2,0.26,USGS Mineral Commodity Summaries 2019,source
-2017,Nigeria,NGA,False,153.0,False,1805.0,1810.0,0.0848,3,-0.2031,USGS Mineral Commodity Summaries 2019,source
-2017,Brésil,BRA,False,110.0,False,1805.0,1810.0,0.0609,4,0.068,USGS Mineral Commodity Summaries 2019,source
-2017,Chine,CHN,False,110.0,False,1805.0,1810.0,0.0609,4,0.1702,USGS Mineral Commodity Summaries 2019,source
-2017,Australie,AUS,False,83.0,False,1805.0,1810.0,0.046,6,,USGS Mineral Commodity Summaries 2019,source
-2017,Autres pays,OTH,False,83.0,False,1805.0,1810.0,0.046,,0.8444,USGS Mineral Commodity Summaries 2019,source
-2017,Éthiopie,ETH,False,65.0,False,1805.0,1810.0,0.036,7,0.0317,USGS Mineral Commodity Summaries 2019,source
-2018,RD Congo,COD,True,740.0,False,1895.0,1890.0,0.3905,1,-0.0263,USGS Mineral Commodity Summaries 2020,source
-2018,Rwanda,RWA,False,421.0,False,1895.0,1890.0,0.2222,2,-0.0454,USGS Mineral Commodity Summaries 2020,source
-2018,Brésil,BRA,False,250.0,False,1895.0,1890.0,0.1319,3,1.2727,USGS Mineral Commodity Summaries 2020,source
-2018,Nigeria,NGA,False,200.0,False,1895.0,1890.0,0.1055,4,0.3072,USGS Mineral Commodity Summaries 2020,source
-2018,Chine,CHN,False,90.0,False,1895.0,1890.0,0.0475,5,-0.1818,USGS Mineral Commodity Summaries 2020,source
-2018,Éthiopie,ETH,False,70.0,False,1895.0,1890.0,0.0369,6,0.0769,USGS Mineral Commodity Summaries 2020,source
-2018,Autres pays,OTH,False,40.0,False,1895.0,1890.0,0.0211,,-0.5181,USGS Mineral Commodity Summaries 2020,source
-2018,Russie,RUS,False,38.0,False,1895.0,1890.0,0.0201,7,,USGS Mineral Commodity Summaries 2020,source
-2018,Australie,AUS,False,23.0,False,1895.0,1890.0,0.0121,8,-0.7229,USGS Mineral Commodity Summaries 2020,source
-2018,Burundi,BDI,False,23.0,False,1895.0,1890.0,0.0121,8,,USGS Mineral Commodity Summaries 2020,source
-2019,RD Congo,COD,True,580.0,False,1848.0,1850.0,0.3139,1,-0.2162,USGS Mineral Commodity Summaries 2021,source
-2019,Brésil,BRA,False,430.0,False,1848.0,1850.0,0.2327,2,0.72,USGS Mineral Commodity Summaries 2021,source
-2019,Rwanda,RWA,False,336.0,False,1848.0,1850.0,0.1818,3,-0.2019,USGS Mineral Commodity Summaries 2021,source
-2019,Nigeria,NGA,False,180.0,False,1848.0,1850.0,0.0974,4,-0.1,USGS Mineral Commodity Summaries 2021,source
-2019,Chine,CHN,False,76.0,False,1848.0,1850.0,0.0411,5,-0.1556,USGS Mineral Commodity Summaries 2021,source
-2019,Éthiopie,ETH,False,70.0,False,1848.0,1850.0,0.0379,6,0.0,USGS Mineral Commodity Summaries 2021,source
-2019,Australie,AUS,False,67.0,False,1848.0,1850.0,0.0363,7,1.913,USGS Mineral Commodity Summaries 2021,source
-2019,Autres pays,OTH,False,45.0,False,1848.0,1850.0,0.0244,,0.125,USGS Mineral Commodity Summaries 2021,source
-2019,Burundi,BDI,False,38.0,False,1848.0,1850.0,0.0206,8,0.6522,USGS Mineral Commodity Summaries 2021,source
-2019,Russie,RUS,False,26.0,False,1848.0,1850.0,0.0141,9,-0.3158,USGS Mineral Commodity Summaries 2021,source
-2020,RD Congo,COD,True,780.0,False,2102.0,2100.0,0.3711,1,0.3448,USGS Mineral Commodity Summaries 2022,source
-2020,Brésil,BRA,False,470.0,False,2102.0,2100.0,0.2236,2,0.093,USGS Mineral Commodity Summaries 2022,source
-2020,Nigeria,NGA,False,260.0,False,2102.0,2100.0,0.1237,3,0.4444,USGS Mineral Commodity Summaries 2022,source
-2020,Rwanda,RWA,False,254.0,False,2102.0,2100.0,0.1208,4,-0.244,USGS Mineral Commodity Summaries 2022,source
-2020,Chine,CHN,False,74.0,False,2102.0,2100.0,0.0352,5,-0.0263,USGS Mineral Commodity Summaries 2022,source
-2020,Éthiopie,ETH,False,69.0,False,2102.0,2100.0,0.0328,6,-0.0143,USGS Mineral Commodity Summaries 2022,source
-2020,Russie,RUS,False,49.0,False,2102.0,2100.0,0.0233,7,0.8846,USGS Mineral Commodity Summaries 2022,source
-2020,Mozambique,MOZ,False,43.0,False,2102.0,2100.0,0.0205,8,,USGS Mineral Commodity Summaries 2022,source
-2020,Ouganda,UGA,False,38.0,False,2102.0,2100.0,0.0181,9,,USGS Mineral Commodity Summaries 2022,source
-2020,Australie,AUS,False,34.0,False,2102.0,2100.0,0.0162,10,-0.4925,USGS Mineral Commodity Summaries 2022,source
-2020,Burundi,BDI,False,24.0,False,2102.0,2100.0,0.0114,11,-0.3684,USGS Mineral Commodity Summaries 2022,source
-2020,Bolivie,BOL,False,7.0,False,2102.0,2100.0,0.0033,12,,USGS Mineral Commodity Summaries 2022,source
-2021,RD Congo,COD,True,790.0,False,1835.0,1840.0,0.4305,1,0.0128,USGS Mineral Commodity Summaries 2023,source
-2021,Brésil,BRA,False,360.0,False,1835.0,1840.0,0.1962,2,-0.234,USGS Mineral Commodity Summaries 2023,source
-2021,Rwanda,RWA,False,269.0,False,1835.0,1840.0,0.1466,3,0.0591,USGS Mineral Commodity Summaries 2023,source
-2021,Nigeria,NGA,False,110.0,False,1835.0,1840.0,0.0599,4,-0.5769,USGS Mineral Commodity Summaries 2023,source
-2021,Chine,CHN,False,76.0,False,1835.0,1840.0,0.0414,5,0.027,USGS Mineral Commodity Summaries 2023,source
-2021,Australie,AUS,False,44.0,False,1835.0,1840.0,0.024,6,0.2941,USGS Mineral Commodity Summaries 2023,source
-2021,Burundi,BDI,False,39.0,False,1835.0,1840.0,0.0213,7,0.625,USGS Mineral Commodity Summaries 2023,source
-2021,Russie,RUS,False,39.0,False,1835.0,1840.0,0.0213,7,-0.2041,USGS Mineral Commodity Summaries 2023,source
-2021,Ouganda,UGA,False,38.0,False,1835.0,1840.0,0.0207,9,0.0,USGS Mineral Commodity Summaries 2023,source
-2021,Mozambique,MOZ,False,37.0,False,1835.0,1840.0,0.0202,10,-0.1395,USGS Mineral Commodity Summaries 2023,source
-2021,Éthiopie,ETH,False,32.0,False,1835.0,1840.0,0.0174,11,-0.5362,USGS Mineral Commodity Summaries 2023,source
-2021,Bolivie,BOL,False,1.0,False,1835.0,1840.0,0.0005,12,-0.8571,USGS Mineral Commodity Summaries 2023,source
-2022,RD Congo,COD,True,890.0,False,2051.0,1990.0,0.4339,1,0.1266,USGS Mineral Commodity Summaries 2024,source
-2022,Brésil,BRA,False,370.0,False,2051.0,1990.0,0.1804,2,0.0278,USGS Mineral Commodity Summaries 2024,source
-2022,Rwanda,RWA,False,347.0,False,2051.0,1990.0,0.1692,3,0.29,USGS Mineral Commodity Summaries 2024,source
-2022,Autres pays,OTH,False,120.0,False,2051.0,1990.0,0.0585,,,USGS Mineral Commodity Summaries 2024,source
-2022,Nigeria,NGA,False,110.0,False,2051.0,1990.0,0.0536,4,0.0,USGS Mineral Commodity Summaries 2024,source
-2022,Chine,CHN,False,78.0,False,2051.0,1990.0,0.038,5,0.0263,USGS Mineral Commodity Summaries 2024,source
-2022,Burundi,BDI,False,59.0,False,2051.0,1990.0,0.0288,6,0.5128,USGS Mineral Commodity Summaries 2024,source
-2022,Australie,AUS,False,46.0,False,2051.0,1990.0,0.0224,7,0.0455,USGS Mineral Commodity Summaries 2024,source
-2022,Russie,RUS,False,31.0,False,2051.0,1990.0,0.0151,8,-0.2051,USGS Mineral Commodity Summaries 2024,source
-2023,RD Congo,COD,True,920.0,False,2036.0,2040.0,0.4519,1,0.0337,USGS Mineral Commodity Summaries 2025,source
-2023,Nigeria,NGA,False,390.0,False,2036.0,2040.0,0.1916,2,2.5455,USGS Mineral Commodity Summaries 2025,source
-2023,Rwanda,RWA,False,350.0,False,2036.0,2040.0,0.1719,3,0.0086,USGS Mineral Commodity Summaries 2025,source
-2023,Brésil,BRA,False,138.0,False,2036.0,2040.0,0.0678,4,-0.627,USGS Mineral Commodity Summaries 2025,source
-2023,Chine,CHN,False,78.0,False,2036.0,2040.0,0.0383,5,0.0,USGS Mineral Commodity Summaries 2025,source
-2023,Mozambique,MOZ,False,51.0,False,2036.0,2040.0,0.025,6,,USGS Mineral Commodity Summaries 2025,source
-2023,Australie,AUS,False,44.0,False,2036.0,2040.0,0.0216,7,-0.0435,USGS Mineral Commodity Summaries 2025,source
-2023,Éthiopie,ETH,False,40.0,False,2036.0,2040.0,0.0196,8,,USGS Mineral Commodity Summaries 2025,source
-2023,Russie,RUS,False,23.0,False,2036.0,2040.0,0.0113,9,-0.2581,USGS Mineral Commodity Summaries 2025,source
-2023,Bolivie,BOL,False,1.0,False,2036.0,2040.0,0.0005,10,,USGS Mineral Commodity Summaries 2025,source
-2023,Burundi,BDI,False,1.0,False,2036.0,2040.0,0.0005,10,-0.9831,USGS Mineral Commodity Summaries 2025,source
-2024,RD Congo,COD,True,1270.0,False,2500.0,2500.0,0.508,1,0.3804,USGS Mineral Commodity Summaries 2026,source
-2024,Nigeria,NGA,False,390.0,False,2500.0,2500.0,0.156,2,0.0,USGS Mineral Commodity Summaries 2026,source
-2024,Rwanda,RWA,False,374.0,False,2500.0,2500.0,0.1496,3,0.0686,USGS Mineral Commodity Summaries 2026,source
-2024,Brésil,BRA,False,210.0,False,2500.0,2500.0,0.084,4,0.5217,USGS Mineral Commodity Summaries 2026,source
-2024,Chine,CHN,False,76.0,False,2500.0,2500.0,0.0304,5,-0.0256,USGS Mineral Commodity Summaries 2026,source
-2024,Mozambique,MOZ,False,55.0,False,2500.0,2500.0,0.022,6,0.0784,USGS Mineral Commodity Summaries 2026,source
-2024,Australie,AUS,False,52.0,False,2500.0,2500.0,0.0208,7,0.1818,USGS Mineral Commodity Summaries 2026,source
-2024,Éthiopie,ETH,False,40.0,False,2500.0,2500.0,0.016,8,0.0,USGS Mineral Commodity Summaries 2026,source
-2024,Russie,RUS,False,29.0,False,2500.0,2500.0,0.0116,9,0.2609,USGS Mineral Commodity Summaries 2026,source
-2024,Bolivie,BOL,False,2.0,False,2500.0,2500.0,0.0008,10,1.0,USGS Mineral Commodity Summaries 2026,source
-2024,Burundi,BDI,False,2.0,False,2500.0,2500.0,0.0008,10,1.0,USGS Mineral Commodity Summaries 2026,source
-2025,RD Congo,COD,True,1300.0,True,2485.0,2500.0,0.5231,1,0.0236,USGS Mineral Commodity Summaries 2026,source
-2025,Rwanda,RWA,False,400.0,True,2485.0,2500.0,0.161,2,0.0695,USGS Mineral Commodity Summaries 2026,source
-2025,Nigeria,NGA,False,390.0,True,2485.0,2500.0,0.1569,3,0.0,USGS Mineral Commodity Summaries 2026,source
-2025,Brésil,BRA,False,190.0,True,2485.0,2500.0,0.0765,4,-0.0952,USGS Mineral Commodity Summaries 2026,source
-2025,Chine,CHN,False,80.0,True,2485.0,2500.0,0.0322,5,0.0526,USGS Mineral Commodity Summaries 2026,source
-2025,Australie,AUS,False,50.0,True,2485.0,2500.0,0.0201,6,-0.0385,USGS Mineral Commodity Summaries 2026,source
-2025,Éthiopie,ETH,False,40.0,True,2485.0,2500.0,0.0161,7,0.0,USGS Mineral Commodity Summaries 2026,source
-2025,Russie,RUS,False,30.0,True,2485.0,2500.0,0.0121,8,0.0345,USGS Mineral Commodity Summaries 2026,source
-2025,Bolivie,BOL,False,2.0,True,2485.0,2500.0,0.0008,9,0.0,USGS Mineral Commodity Summaries 2026,source
-2025,Burundi,BDI,False,2.0,True,2485.0,2500.0,0.0008,9,0.0,USGS Mineral Commodity Summaries 2026,source
-2025,Mozambique,MOZ,False,1.0,True,2485.0,2500.0,0.0004,11,-0.9818,USGS Mineral Commodity Summaries 2026,source
+Year,Country_FR,ISO3,Is_DRC,Production_t,Is_Estimate,World_Total_t,USGS_World_Total_t,Share_World,Rank,YoY_Change,Source,Data_Status,Event_Label,Show_Event
+2005,Australie,AUS,False,730.0,False,1255.1,1260.0,0.5816,1,,USGS Mineral Commodity Summaries 2007,source,,False
+2005,Brésil,BRA,False,250.0,False,1255.1,1260.0,0.1992,2,,USGS Mineral Commodity Summaries 2007,source,,False
+2005,Mozambique,MOZ,False,81.0,False,1255.1,1260.0,0.0645,3,,USGS Mineral Commodity Summaries 2007,source,,False
+2005,Canada,CAN,False,70.0,False,1255.1,1260.0,0.0558,4,,USGS Mineral Commodity Summaries 2007,source,,False
+2005,Éthiopie,ETH,False,45.0,False,1255.1,1260.0,0.0359,5,,USGS Mineral Commodity Summaries 2007,source,,False
+2005,Rwanda,RWA,False,40.0,False,1255.1,1260.0,0.0319,6,,USGS Mineral Commodity Summaries 2007,source,,False
+2005,RD Congo,COD,True,25.0,False,1255.1,1260.0,0.0199,7,,USGS Mineral Commodity Summaries 2007,source,,False
+2005,Burundi,BDI,False,6.0,False,1255.1,1260.0,0.0048,8,,USGS Mineral Commodity Summaries 2007,source,,False
+2005,Nigeria,NGA,False,5.0,False,1255.1,1260.0,0.004,9,,USGS Mineral Commodity Summaries 2007,source,,False
+2005,Namibie,NAM,False,3.0,False,1255.1,1260.0,0.0024,10,,USGS Mineral Commodity Summaries 2007,source,,False
+2005,Ouganda,UGA,False,0.1,False,1255.1,1260.0,0.0001,11,,USGS Mineral Commodity Summaries 2007,source,,False
+2006,Australie,AUS,False,850.0,False,1402.0,1400.0,0.6063,1,0.1644,USGS Mineral Commodity Summaries 2008,source,,False
+2006,Brésil,BRA,False,250.0,False,1402.0,1400.0,0.1783,2,0.0,USGS Mineral Commodity Summaries 2008,source,,False
+2006,Éthiopie,ETH,False,70.0,False,1402.0,1400.0,0.0499,3,0.5556,USGS Mineral Commodity Summaries 2008,source,,False
+2006,Mozambique,MOZ,False,70.0,False,1402.0,1400.0,0.0499,3,-0.1358,USGS Mineral Commodity Summaries 2008,source,,False
+2006,Canada,CAN,False,68.0,False,1402.0,1400.0,0.0485,5,-0.0286,USGS Mineral Commodity Summaries 2008,source,,False
+2006,Rwanda,RWA,False,62.0,False,1402.0,1400.0,0.0442,6,0.55,USGS Mineral Commodity Summaries 2008,source,,False
+2006,Autres pays,OTH,False,32.0,False,1402.0,1400.0,0.0228,,,USGS Mineral Commodity Summaries 2008,source,,False
+2007,Australie,AUS,False,435.0,False,815.0,815.0,0.5337,1,-0.4882,USGS Mineral Commodity Summaries 2009,source,Smartphones,True
+2007,Brésil,BRA,False,180.0,False,815.0,815.0,0.2209,2,-0.28,USGS Mineral Commodity Summaries 2009,source,Smartphones,True
+2007,Éthiopie,ETH,False,77.0,False,815.0,815.0,0.0945,3,0.1,USGS Mineral Commodity Summaries 2009,source,Smartphones,True
+2007,Canada,CAN,False,45.0,False,815.0,815.0,0.0552,4,-0.3382,USGS Mineral Commodity Summaries 2009,source,Smartphones,True
+2007,Rwanda,RWA,False,42.0,False,815.0,815.0,0.0515,5,-0.3226,USGS Mineral Commodity Summaries 2009,source,Smartphones,True
+2007,Autres pays,OTH,False,36.0,False,815.0,815.0,0.0442,,0.125,USGS Mineral Commodity Summaries 2009,source,Smartphones,True
+2008,Australie,AUS,False,557.0,False,1165.0,1170.0,0.4781,1,0.2805,USGS Mineral Commodity Summaries 2010,source,,False
+2008,Autres pays,OTH,False,188.0,False,1165.0,1170.0,0.1614,,4.2222,USGS Mineral Commodity Summaries 2010,source,,False
+2008,Brésil,BRA,False,180.0,False,1165.0,1170.0,0.1545,2,0.0,USGS Mineral Commodity Summaries 2010,source,,False
+2008,RD Congo,COD,True,100.0,False,1165.0,1170.0,0.0858,3,,USGS Mineral Commodity Summaries 2010,source,,False
+2008,Rwanda,RWA,False,100.0,False,1165.0,1170.0,0.0858,3,1.381,USGS Mineral Commodity Summaries 2010,source,,False
+2008,Canada,CAN,False,40.0,False,1165.0,1170.0,0.0343,5,-0.1111,USGS Mineral Commodity Summaries 2010,source,,False
+2009,Brésil,BRA,False,180.0,False,665.0,665.0,0.2707,1,0.0,USGS Mineral Commodity Summaries 2011,source,,False
+2009,Autres pays,OTH,False,162.0,False,665.0,665.0,0.2436,,-0.1383,USGS Mineral Commodity Summaries 2011,source,,False
+2009,Mozambique,MOZ,False,113.0,False,665.0,665.0,0.1699,2,,USGS Mineral Commodity Summaries 2011,source,,False
+2009,Rwanda,RWA,False,104.0,False,665.0,665.0,0.1564,3,0.04,USGS Mineral Commodity Summaries 2011,source,,False
+2009,Australie,AUS,False,81.0,False,665.0,665.0,0.1218,4,-0.8546,USGS Mineral Commodity Summaries 2011,source,,False
+2009,Canada,CAN,False,25.0,False,665.0,665.0,0.0376,5,-0.375,USGS Mineral Commodity Summaries 2011,source,,False
+2010,Autres pays,OTH,False,271.0,False,681.0,681.0,0.3979,,0.6728,USGS Mineral Commodity Summaries 2012,source,Dodd-Frank,True
+2010,Brésil,BRA,False,180.0,False,681.0,681.0,0.2643,1,0.0,USGS Mineral Commodity Summaries 2012,source,Dodd-Frank,True
+2010,Mozambique,MOZ,False,120.0,False,681.0,681.0,0.1762,2,0.0619,USGS Mineral Commodity Summaries 2012,source,Dodd-Frank,True
+2010,Rwanda,RWA,False,110.0,False,681.0,681.0,0.1615,3,0.0577,USGS Mineral Commodity Summaries 2012,source,Dodd-Frank,True
+2011,Mozambique,MOZ,False,260.0,False,767.0,767.0,0.339,1,1.1667,USGS Mineral Commodity Summaries 2013,source,,False
+2011,Brésil,BRA,False,180.0,False,767.0,767.0,0.2347,2,0.0,USGS Mineral Commodity Summaries 2013,source,,False
+2011,RD Congo,COD,True,95.0,False,767.0,767.0,0.1239,3,,USGS Mineral Commodity Summaries 2013,source,,False
+2011,Rwanda,RWA,False,93.0,False,767.0,767.0,0.1213,4,-0.1545,USGS Mineral Commodity Summaries 2013,source,,False
+2011,Éthiopie,ETH,False,76.0,False,767.0,767.0,0.0991,5,,USGS Mineral Commodity Summaries 2013,source,,False
+2011,Nigeria,NGA,False,50.0,False,767.0,767.0,0.0652,6,,USGS Mineral Commodity Summaries 2013,source,,False
+2011,Burundi,BDI,False,13.0,False,767.0,767.0,0.0169,7,,USGS Mineral Commodity Summaries 2013,source,,False
+2012,Rwanda,RWA,False,150.0,False,670.0,670.0,0.2239,1,0.6129,USGS Mineral Commodity Summaries 2014,source,,False
+2012,Brésil,BRA,False,140.0,False,670.0,670.0,0.209,2,-0.2222,USGS Mineral Commodity Summaries 2014,source,,False
+2012,RD Congo,COD,True,100.0,False,670.0,670.0,0.1493,3,0.0526,USGS Mineral Commodity Summaries 2014,source,,False
+2012,Éthiopie,ETH,False,95.0,False,670.0,670.0,0.1418,4,0.25,USGS Mineral Commodity Summaries 2014,source,,False
+2012,Nigeria,NGA,False,63.0,False,670.0,670.0,0.094,5,0.26,USGS Mineral Commodity Summaries 2014,source,,False
+2012,Canada,CAN,False,50.0,False,670.0,670.0,0.0746,6,,USGS Mineral Commodity Summaries 2014,source,,False
+2012,Mozambique,MOZ,False,39.0,False,670.0,670.0,0.0582,7,-0.85,USGS Mineral Commodity Summaries 2014,source,,False
+2012,Burundi,BDI,False,33.0,False,670.0,670.0,0.0493,8,1.5385,USGS Mineral Commodity Summaries 2014,source,,False
+2013,Rwanda,RWA,False,600.0,False,1166.0,1170.0,0.5146,1,3.0,USGS Mineral Commodity Summaries 2015,source,,False
+2013,RD Congo,COD,True,200.0,False,1166.0,1170.0,0.1715,2,1.0,USGS Mineral Commodity Summaries 2015,source,,False
+2013,Mozambique,MOZ,False,115.0,False,1166.0,1170.0,0.0986,3,1.9487,USGS Mineral Commodity Summaries 2015,source,,False
+2013,Brésil,BRA,False,98.0,False,1166.0,1170.0,0.084,4,-0.3,USGS Mineral Commodity Summaries 2015,source,,False
+2013,Chine,CHN,False,60.0,False,1166.0,1170.0,0.0515,5,,USGS Mineral Commodity Summaries 2015,source,,False
+2013,Nigeria,NGA,False,60.0,False,1166.0,1170.0,0.0515,5,-0.0476,USGS Mineral Commodity Summaries 2015,source,,False
+2013,Burundi,BDI,False,20.0,False,1166.0,1170.0,0.0172,7,-0.3939,USGS Mineral Commodity Summaries 2015,source,,False
+2013,Éthiopie,ETH,False,8.0,False,1166.0,1170.0,0.0069,8,-0.9158,USGS Mineral Commodity Summaries 2015,source,,False
+2013,Canada,CAN,False,5.0,False,1166.0,1170.0,0.0043,9,-0.9,USGS Mineral Commodity Summaries 2015,source,,False
+2014,Rwanda,RWA,False,600.0,False,1200.0,1200.0,0.5,1,0.0,USGS Mineral Commodity Summaries 2016,source,,False
+2014,RD Congo,COD,True,200.0,False,1200.0,1200.0,0.1667,2,0.0,USGS Mineral Commodity Summaries 2016,source,,False
+2014,Brésil,BRA,False,150.0,False,1200.0,1200.0,0.125,3,0.5306,USGS Mineral Commodity Summaries 2016,source,,False
+2014,Autres pays,OTH,False,140.0,False,1200.0,1200.0,0.1167,,,USGS Mineral Commodity Summaries 2016,source,,False
+2014,Chine,CHN,False,60.0,False,1200.0,1200.0,0.05,4,0.0,USGS Mineral Commodity Summaries 2016,source,,False
+2014,Australie,AUS,False,50.0,False,1200.0,1200.0,0.0417,5,,USGS Mineral Commodity Summaries 2016,source,,False
+2015,Rwanda,RWA,False,410.0,False,1052.0,1100.0,0.3897,1,-0.3167,USGS Mineral Commodity Summaries 2017,source,,False
+2015,RD Congo,COD,True,350.0,False,1052.0,1100.0,0.3327,2,0.75,USGS Mineral Commodity Summaries 2017,source,,False
+2015,Autres pays,OTH,False,117.0,False,1052.0,1100.0,0.1112,,-0.1643,USGS Mineral Commodity Summaries 2017,source,,False
+2015,Brésil,BRA,False,115.0,False,1052.0,1100.0,0.1093,3,-0.2333,USGS Mineral Commodity Summaries 2017,source,,False
+2015,Chine,CHN,False,60.0,False,1052.0,1100.0,0.057,4,0.0,USGS Mineral Commodity Summaries 2017,source,,False
+2016,RD Congo,COD,True,370.0,False,1217.0,1220.0,0.304,1,0.0571,USGS Mineral Commodity Summaries 2018,source,,False
+2016,Rwanda,RWA,False,350.0,False,1217.0,1220.0,0.2876,2,-0.1463,USGS Mineral Commodity Summaries 2018,source,,False
+2016,Nigeria,NGA,False,192.0,False,1217.0,1220.0,0.1578,3,,USGS Mineral Commodity Summaries 2018,source,,False
+2016,Brésil,BRA,False,103.0,False,1217.0,1220.0,0.0846,4,-0.1043,USGS Mineral Commodity Summaries 2018,source,,False
+2016,Chine,CHN,False,94.0,False,1217.0,1220.0,0.0772,5,0.5667,USGS Mineral Commodity Summaries 2018,source,,False
+2016,Éthiopie,ETH,False,63.0,False,1217.0,1220.0,0.0518,6,,USGS Mineral Commodity Summaries 2018,source,,False
+2016,Autres pays,OTH,False,45.0,False,1217.0,1220.0,0.037,,-0.6154,USGS Mineral Commodity Summaries 2018,source,,False
+2017,RD Congo,COD,True,760.0,False,1805.0,1810.0,0.4211,1,1.0541,USGS Mineral Commodity Summaries 2019,source,,False
+2017,Rwanda,RWA,False,441.0,False,1805.0,1810.0,0.2443,2,0.26,USGS Mineral Commodity Summaries 2019,source,,False
+2017,Nigeria,NGA,False,153.0,False,1805.0,1810.0,0.0848,3,-0.2031,USGS Mineral Commodity Summaries 2019,source,,False
+2017,Brésil,BRA,False,110.0,False,1805.0,1810.0,0.0609,4,0.068,USGS Mineral Commodity Summaries 2019,source,,False
+2017,Chine,CHN,False,110.0,False,1805.0,1810.0,0.0609,4,0.1702,USGS Mineral Commodity Summaries 2019,source,,False
+2017,Australie,AUS,False,83.0,False,1805.0,1810.0,0.046,6,,USGS Mineral Commodity Summaries 2019,source,,False
+2017,Autres pays,OTH,False,83.0,False,1805.0,1810.0,0.046,,0.8444,USGS Mineral Commodity Summaries 2019,source,,False
+2017,Éthiopie,ETH,False,65.0,False,1805.0,1810.0,0.036,7,0.0317,USGS Mineral Commodity Summaries 2019,source,,False
+2018,RD Congo,COD,True,740.0,False,1895.0,1890.0,0.3905,1,-0.0263,USGS Mineral Commodity Summaries 2020,source,Pic 2018,True
+2018,Rwanda,RWA,False,421.0,False,1895.0,1890.0,0.2222,2,-0.0454,USGS Mineral Commodity Summaries 2020,source,Pic 2018,True
+2018,Brésil,BRA,False,250.0,False,1895.0,1890.0,0.1319,3,1.2727,USGS Mineral Commodity Summaries 2020,source,Pic 2018,True
+2018,Nigeria,NGA,False,200.0,False,1895.0,1890.0,0.1055,4,0.3072,USGS Mineral Commodity Summaries 2020,source,Pic 2018,True
+2018,Chine,CHN,False,90.0,False,1895.0,1890.0,0.0475,5,-0.1818,USGS Mineral Commodity Summaries 2020,source,Pic 2018,True
+2018,Éthiopie,ETH,False,70.0,False,1895.0,1890.0,0.0369,6,0.0769,USGS Mineral Commodity Summaries 2020,source,Pic 2018,True
+2018,Autres pays,OTH,False,40.0,False,1895.0,1890.0,0.0211,,-0.5181,USGS Mineral Commodity Summaries 2020,source,Pic 2018,True
+2018,Russie,RUS,False,38.0,False,1895.0,1890.0,0.0201,7,,USGS Mineral Commodity Summaries 2020,source,Pic 2018,True
+2018,Australie,AUS,False,23.0,False,1895.0,1890.0,0.0121,8,-0.7229,USGS Mineral Commodity Summaries 2020,source,Pic 2018,True
+2018,Burundi,BDI,False,23.0,False,1895.0,1890.0,0.0121,8,,USGS Mineral Commodity Summaries 2020,source,Pic 2018,True
+2019,RD Congo,COD,True,580.0,False,1848.0,1850.0,0.3139,1,-0.2162,USGS Mineral Commodity Summaries 2021,source,,False
+2019,Brésil,BRA,False,430.0,False,1848.0,1850.0,0.2327,2,0.72,USGS Mineral Commodity Summaries 2021,source,,False
+2019,Rwanda,RWA,False,336.0,False,1848.0,1850.0,0.1818,3,-0.2019,USGS Mineral Commodity Summaries 2021,source,,False
+2019,Nigeria,NGA,False,180.0,False,1848.0,1850.0,0.0974,4,-0.1,USGS Mineral Commodity Summaries 2021,source,,False
+2019,Chine,CHN,False,76.0,False,1848.0,1850.0,0.0411,5,-0.1556,USGS Mineral Commodity Summaries 2021,source,,False
+2019,Éthiopie,ETH,False,70.0,False,1848.0,1850.0,0.0379,6,0.0,USGS Mineral Commodity Summaries 2021,source,,False
+2019,Australie,AUS,False,67.0,False,1848.0,1850.0,0.0363,7,1.913,USGS Mineral Commodity Summaries 2021,source,,False
+2019,Autres pays,OTH,False,45.0,False,1848.0,1850.0,0.0244,,0.125,USGS Mineral Commodity Summaries 2021,source,,False
+2019,Burundi,BDI,False,38.0,False,1848.0,1850.0,0.0206,8,0.6522,USGS Mineral Commodity Summaries 2021,source,,False
+2019,Russie,RUS,False,26.0,False,1848.0,1850.0,0.0141,9,-0.3158,USGS Mineral Commodity Summaries 2021,source,,False
+2020,RD Congo,COD,True,780.0,False,2102.0,2100.0,0.3711,1,0.3448,USGS Mineral Commodity Summaries 2022,source,,False
+2020,Brésil,BRA,False,470.0,False,2102.0,2100.0,0.2236,2,0.093,USGS Mineral Commodity Summaries 2022,source,,False
+2020,Nigeria,NGA,False,260.0,False,2102.0,2100.0,0.1237,3,0.4444,USGS Mineral Commodity Summaries 2022,source,,False
+2020,Rwanda,RWA,False,254.0,False,2102.0,2100.0,0.1208,4,-0.244,USGS Mineral Commodity Summaries 2022,source,,False
+2020,Chine,CHN,False,74.0,False,2102.0,2100.0,0.0352,5,-0.0263,USGS Mineral Commodity Summaries 2022,source,,False
+2020,Éthiopie,ETH,False,69.0,False,2102.0,2100.0,0.0328,6,-0.0143,USGS Mineral Commodity Summaries 2022,source,,False
+2020,Russie,RUS,False,49.0,False,2102.0,2100.0,0.0233,7,0.8846,USGS Mineral Commodity Summaries 2022,source,,False
+2020,Mozambique,MOZ,False,43.0,False,2102.0,2100.0,0.0205,8,,USGS Mineral Commodity Summaries 2022,source,,False
+2020,Ouganda,UGA,False,38.0,False,2102.0,2100.0,0.0181,9,,USGS Mineral Commodity Summaries 2022,source,,False
+2020,Australie,AUS,False,34.0,False,2102.0,2100.0,0.0162,10,-0.4925,USGS Mineral Commodity Summaries 2022,source,,False
+2020,Burundi,BDI,False,24.0,False,2102.0,2100.0,0.0114,11,-0.3684,USGS Mineral Commodity Summaries 2022,source,,False
+2020,Bolivie,BOL,False,7.0,False,2102.0,2100.0,0.0033,12,,USGS Mineral Commodity Summaries 2022,source,,False
+2021,RD Congo,COD,True,790.0,False,1835.0,1840.0,0.4305,1,0.0128,USGS Mineral Commodity Summaries 2023,source,,False
+2021,Brésil,BRA,False,360.0,False,1835.0,1840.0,0.1962,2,-0.234,USGS Mineral Commodity Summaries 2023,source,,False
+2021,Rwanda,RWA,False,269.0,False,1835.0,1840.0,0.1466,3,0.0591,USGS Mineral Commodity Summaries 2023,source,,False
+2021,Nigeria,NGA,False,110.0,False,1835.0,1840.0,0.0599,4,-0.5769,USGS Mineral Commodity Summaries 2023,source,,False
+2021,Chine,CHN,False,76.0,False,1835.0,1840.0,0.0414,5,0.027,USGS Mineral Commodity Summaries 2023,source,,False
+2021,Australie,AUS,False,44.0,False,1835.0,1840.0,0.024,6,0.2941,USGS Mineral Commodity Summaries 2023,source,,False
+2021,Burundi,BDI,False,39.0,False,1835.0,1840.0,0.0213,7,0.625,USGS Mineral Commodity Summaries 2023,source,,False
+2021,Russie,RUS,False,39.0,False,1835.0,1840.0,0.0213,7,-0.2041,USGS Mineral Commodity Summaries 2023,source,,False
+2021,Ouganda,UGA,False,38.0,False,1835.0,1840.0,0.0207,9,0.0,USGS Mineral Commodity Summaries 2023,source,,False
+2021,Mozambique,MOZ,False,37.0,False,1835.0,1840.0,0.0202,10,-0.1395,USGS Mineral Commodity Summaries 2023,source,,False
+2021,Éthiopie,ETH,False,32.0,False,1835.0,1840.0,0.0174,11,-0.5362,USGS Mineral Commodity Summaries 2023,source,,False
+2021,Bolivie,BOL,False,1.0,False,1835.0,1840.0,0.0005,12,-0.8571,USGS Mineral Commodity Summaries 2023,source,,False
+2022,RD Congo,COD,True,890.0,False,2051.0,1990.0,0.4339,1,0.1266,USGS Mineral Commodity Summaries 2024,source,,False
+2022,Brésil,BRA,False,370.0,False,2051.0,1990.0,0.1804,2,0.0278,USGS Mineral Commodity Summaries 2024,source,,False
+2022,Rwanda,RWA,False,347.0,False,2051.0,1990.0,0.1692,3,0.29,USGS Mineral Commodity Summaries 2024,source,,False
+2022,Autres pays,OTH,False,120.0,False,2051.0,1990.0,0.0585,,,USGS Mineral Commodity Summaries 2024,source,,False
+2022,Nigeria,NGA,False,110.0,False,2051.0,1990.0,0.0536,4,0.0,USGS Mineral Commodity Summaries 2024,source,,False
+2022,Chine,CHN,False,78.0,False,2051.0,1990.0,0.038,5,0.0263,USGS Mineral Commodity Summaries 2024,source,,False
+2022,Burundi,BDI,False,59.0,False,2051.0,1990.0,0.0288,6,0.5128,USGS Mineral Commodity Summaries 2024,source,,False
+2022,Australie,AUS,False,46.0,False,2051.0,1990.0,0.0224,7,0.0455,USGS Mineral Commodity Summaries 2024,source,,False
+2022,Russie,RUS,False,31.0,False,2051.0,1990.0,0.0151,8,-0.2051,USGS Mineral Commodity Summaries 2024,source,,False
+2023,RD Congo,COD,True,920.0,False,2036.0,2040.0,0.4519,1,0.0337,USGS Mineral Commodity Summaries 2025,source,,False
+2023,Nigeria,NGA,False,390.0,False,2036.0,2040.0,0.1916,2,2.5455,USGS Mineral Commodity Summaries 2025,source,,False
+2023,Rwanda,RWA,False,350.0,False,2036.0,2040.0,0.1719,3,0.0086,USGS Mineral Commodity Summaries 2025,source,,False
+2023,Brésil,BRA,False,138.0,False,2036.0,2040.0,0.0678,4,-0.627,USGS Mineral Commodity Summaries 2025,source,,False
+2023,Chine,CHN,False,78.0,False,2036.0,2040.0,0.0383,5,0.0,USGS Mineral Commodity Summaries 2025,source,,False
+2023,Mozambique,MOZ,False,51.0,False,2036.0,2040.0,0.025,6,,USGS Mineral Commodity Summaries 2025,source,,False
+2023,Australie,AUS,False,44.0,False,2036.0,2040.0,0.0216,7,-0.0435,USGS Mineral Commodity Summaries 2025,source,,False
+2023,Éthiopie,ETH,False,40.0,False,2036.0,2040.0,0.0196,8,,USGS Mineral Commodity Summaries 2025,source,,False
+2023,Russie,RUS,False,23.0,False,2036.0,2040.0,0.0113,9,-0.2581,USGS Mineral Commodity Summaries 2025,source,,False
+2023,Bolivie,BOL,False,1.0,False,2036.0,2040.0,0.0005,10,,USGS Mineral Commodity Summaries 2025,source,,False
+2023,Burundi,BDI,False,1.0,False,2036.0,2040.0,0.0005,10,-0.9831,USGS Mineral Commodity Summaries 2025,source,,False
+2024,RD Congo,COD,True,1270.0,False,2500.0,2500.0,0.508,1,0.3804,USGS Mineral Commodity Summaries 2026,source,Rubaya,True
+2024,Nigeria,NGA,False,390.0,False,2500.0,2500.0,0.156,2,0.0,USGS Mineral Commodity Summaries 2026,source,Rubaya,True
+2024,Rwanda,RWA,False,374.0,False,2500.0,2500.0,0.1496,3,0.0686,USGS Mineral Commodity Summaries 2026,source,Rubaya,True
+2024,Brésil,BRA,False,210.0,False,2500.0,2500.0,0.084,4,0.5217,USGS Mineral Commodity Summaries 2026,source,Rubaya,True
+2024,Chine,CHN,False,76.0,False,2500.0,2500.0,0.0304,5,-0.0256,USGS Mineral Commodity Summaries 2026,source,Rubaya,True
+2024,Mozambique,MOZ,False,55.0,False,2500.0,2500.0,0.022,6,0.0784,USGS Mineral Commodity Summaries 2026,source,Rubaya,True
+2024,Australie,AUS,False,52.0,False,2500.0,2500.0,0.0208,7,0.1818,USGS Mineral Commodity Summaries 2026,source,Rubaya,True
+2024,Éthiopie,ETH,False,40.0,False,2500.0,2500.0,0.016,8,0.0,USGS Mineral Commodity Summaries 2026,source,Rubaya,True
+2024,Russie,RUS,False,29.0,False,2500.0,2500.0,0.0116,9,0.2609,USGS Mineral Commodity Summaries 2026,source,Rubaya,True
+2024,Bolivie,BOL,False,2.0,False,2500.0,2500.0,0.0008,10,1.0,USGS Mineral Commodity Summaries 2026,source,Rubaya,True
+2024,Burundi,BDI,False,2.0,False,2500.0,2500.0,0.0008,10,1.0,USGS Mineral Commodity Summaries 2026,source,Rubaya,True
+2025,RD Congo,COD,True,1300.0,True,2485.0,2500.0,0.5231,1,0.0236,USGS Mineral Commodity Summaries 2026,source,,False
+2025,Rwanda,RWA,False,400.0,True,2485.0,2500.0,0.161,2,0.0695,USGS Mineral Commodity Summaries 2026,source,,False
+2025,Nigeria,NGA,False,390.0,True,2485.0,2500.0,0.1569,3,0.0,USGS Mineral Commodity Summaries 2026,source,,False
+2025,Brésil,BRA,False,190.0,True,2485.0,2500.0,0.0765,4,-0.0952,USGS Mineral Commodity Summaries 2026,source,,False
+2025,Chine,CHN,False,80.0,True,2485.0,2500.0,0.0322,5,0.0526,USGS Mineral Commodity Summaries 2026,source,,False
+2025,Australie,AUS,False,50.0,True,2485.0,2500.0,0.0201,6,-0.0385,USGS Mineral Commodity Summaries 2026,source,,False
+2025,Éthiopie,ETH,False,40.0,True,2485.0,2500.0,0.0161,7,0.0,USGS Mineral Commodity Summaries 2026,source,,False
+2025,Russie,RUS,False,30.0,True,2485.0,2500.0,0.0121,8,0.0345,USGS Mineral Commodity Summaries 2026,source,,False
+2025,Bolivie,BOL,False,2.0,True,2485.0,2500.0,0.0008,9,0.0,USGS Mineral Commodity Summaries 2026,source,,False
+2025,Burundi,BDI,False,2.0,True,2485.0,2500.0,0.0008,9,0.0,USGS Mineral Commodity Summaries 2026,source,,False
+2025,Mozambique,MOZ,False,1.0,True,2485.0,2500.0,0.0004,11,-0.9818,USGS Mineral Commodity Summaries 2026,source,,False

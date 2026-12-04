@@ -1,0 +1,481 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook source-build="2020.1.0 (20201.20.0220.0225)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <preferences>
+    <color-palette name="Coltan RDC — catégoriel" type="regular">
+      <color>#C98B20</color>
+      <color>#C85A32</color>
+      <color>#E8B85A</color>
+      <color>#A39E93</color>
+      <color>#8A6A2E</color>
+      <color>#5F4519</color>
+    </color-palette>
+    <color-palette name="Coltan RDC — séquentiel or" type="ordered-sequential">
+      <color>#241E17</color>
+      <color>#5F4519</color>
+      <color>#C98B20</color>
+      <color>#E8B85A</color>
+    </color-palette>
+    <color-palette name="Coltan RDC — divergent" type="ordered-diverging">
+      <color>#C85A32</color>
+      <color>#241E17</color>
+      <color>#E8B85A</color>
+    </color-palette>
+  </preferences>
+  <datasources>
+    <datasource hasconnection="false" inline="true" name="Parameters" version="18.1">
+      <aliases enabled="yes" />
+      <column caption="Année" datatype="integer" name="[Parameter 1]" param-domain-type="list" role="measure" type="quantitative" value="2024">
+        <calculation class="tableau" formula="2024" />
+        <members>
+          <member value="2005" />
+          <member value="2006" />
+          <member value="2007" />
+          <member value="2008" />
+          <member value="2009" />
+          <member value="2010" />
+          <member value="2011" />
+          <member value="2012" />
+          <member value="2013" />
+          <member value="2014" />
+          <member value="2015" />
+          <member value="2016" />
+          <member value="2017" />
+          <member value="2018" />
+          <member value="2019" />
+          <member value="2020" />
+          <member value="2021" />
+          <member value="2022" />
+          <member value="2023" />
+          <member value="2024" />
+          <member value="2025" />
+        </members>
+      </column>
+      <column caption="Afficher Aide" datatype="boolean" name="[Parameter 2]" param-domain-type="list" role="measure" type="nominal" value="false">
+        <calculation class="tableau" formula="false" />
+        <members>
+          <member value="true" />
+          <member value="false" />
+        </members>
+      </column>
+      <column caption="Afficher Filtres" datatype="boolean" name="[Parameter 3]" param-domain-type="list" role="measure" type="nominal" value="false">
+        <calculation class="tableau" formula="false" />
+        <members>
+          <member value="true" />
+          <member value="false" />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption="Production" inline="true" name="federated.76e272da81b9459344b41cc20ee9" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="processed" name="textscan.5526389032b5581d70c3f6204f05">
+            <connection class="textscan" directory="C:/Users/Jankr_2/Documents/Coltan project/data/processed" filename="world_production.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.5526389032b5581d70c3f6204f05" name="world_production.csv" table="[world_production#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="integer" name="Year" ordinal="0" />
+            <column datatype="string" name="Country_FR" ordinal="1" />
+            <column datatype="string" name="ISO3" ordinal="2" />
+            <column datatype="boolean" name="Is_DRC" ordinal="3" />
+            <column datatype="real" name="Production_t" ordinal="4" />
+            <column datatype="boolean" name="Is_Estimate" ordinal="5" />
+            <column datatype="real" name="World_Total_t" ordinal="6" />
+            <column datatype="real" name="USGS_World_Total_t" ordinal="7" />
+            <column datatype="real" name="Share_World" ordinal="8" />
+            <column datatype="real" name="Rank" ordinal="9" />
+            <column datatype="real" name="YoY_Change" ordinal="10" />
+            <column datatype="string" name="Source" ordinal="11" />
+            <column datatype="string" name="Data_Status" ordinal="12" />
+            <column datatype="string" name="Event_Label" ordinal="13" />
+            <column datatype="boolean" name="Show_Event" ordinal="14" />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="Aide Bascule" datatype="boolean" name="[Calculation_8519840488638278945]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="NOT [Parameters].[Parameter 2]" />
+      </column>
+      <column caption="Filtres Bascule" datatype="boolean" name="[Calculation_1012458863581561155]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="NOT [Parameters].[Parameter 3]" />
+      </column>
+      <column caption="Vrai" datatype="boolean" name="[Calculation_0684950765005858740]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="TRUE" />
+      </column>
+      <column caption="Faux" datatype="boolean" name="[Calculation_1610133718946234404]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="FALSE" />
+      </column>
+      <column caption="Zone Bouton" datatype="integer" name="[Calculation_9718707584428192695]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MIN(1)" />
+      </column>
+      <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] THEN [Production_t] END)" />
+      </column>
+      <column caption="Prod RDC N-1" datatype="real" name="[Calculation_1549289981237445567]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] - 1 THEN [Production_t] END)" />
+      </column>
+      <column caption="Prod Monde" datatype="real" name="[Calculation_9057776857089651505]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] THEN [Production_t] END)" />
+      </column>
+      <column caption="Prod Monde N-1" datatype="real" name="[Calculation_9820099857518443003]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] - 1 THEN [Production_t] END)" />
+      </column>
+      <column caption="Part RDC" datatype="real" name="[Calculation_6150546152309128341]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_3890576328701957945] / [Calculation_9057776857089651505]" />
+      </column>
+      <column caption="Part RDC N-1" datatype="real" name="[Calculation_3282572075715995616]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[Calculation_1549289981237445567] / [Calculation_9820099857518443003]" />
+      </column>
+      <column caption="Var Prod RDC" datatype="real" name="[Calculation_6168476272459008160]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calculation_1549289981237445567] &gt; 0 THEN ([Calculation_3890576328701957945] - [Calculation_1549289981237445567]) / [Calculation_1549289981237445567] END" />
+      </column>
+      <column caption="Var Part RDC" datatype="real" name="[Calculation_8513605453571656489]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF NOT ISNULL([Calculation_3282572075715995616]) THEN ([Calculation_6150546152309128341] - [Calculation_3282572075715995616]) * 100 END" />
+      </column>
+      <column caption="Est Estimation" datatype="boolean" name="[Calculation_2743578174630566696]" role="measure" type="nominal">
+        <calculation class="tableau" formula="MAX(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] AND [Is_Estimate] THEN 1 ELSE 0 END) = 1" />
+      </column>
+      <column caption="KPI Var Texte" datatype="string" name="[Calculation_7567696783988268656]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF ISNULL([Calculation_6168476272459008160]) THEN &quot;—&quot;&#10;ELSEIF [Calculation_6168476272459008160] &gt;= 0 THEN &quot;▲ +&quot; + STR(ROUND([Calculation_6168476272459008160] * 100, 1)) + &quot;%&quot;&#10;ELSE &quot;▼ &quot; + STR(ROUND([Calculation_6168476272459008160] * 100, 1)) + &quot;%&quot;&#10;END" />
+      </column>
+      <column caption="KPI Var Couleur" datatype="string" name="[Calculation_7362503471294402557]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF [Calculation_6168476272459008160] &gt;= 0 THEN &quot;Hausse&quot; ELSE &quot;Baisse&quot; END" />
+      </column>
+      <column caption="Top 5 Filtre" datatype="boolean" name="[Calculation_7955366435699168274]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="[Year] = [Parameters].[Parameter 1] AND [Rank] &lt;= 5" />
+      </column>
+      <column caption="Zéro" datatype="integer" name="[Calculation_3343664427513886426]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MIN(0)" />
+      </column>
+      <column caption="Groupe Pays" datatype="string" name="[Calculation_1624205460029707072]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF [Is_DRC] THEN &quot;RD Congo&quot; ELSE &quot;Reste du monde&quot; END" />
+      </column>
+      <column caption="Repère Jalon" datatype="integer" name="[Calculation_6441362007522624302]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END" />
+      </column>
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+    <datasource caption="Waffle" inline="true" name="federated.40bd298a307f974124e1114994cf" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="processed" name="textscan.f4de1b3530cb2504a413e4c59525">
+            <connection class="textscan" directory="C:/Users/Jankr_2/Documents/Coltan project/data/processed" filename="waffle_by_year.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.f4de1b3530cb2504a413e4c59525" name="waffle_by_year.csv" table="[waffle_by_year#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="integer" name="Year" ordinal="0" />
+            <column datatype="integer" name="Row" ordinal="1" />
+            <column datatype="integer" name="Col" ordinal="2" />
+            <column datatype="real" name="Percentage" ordinal="3" />
+            <column datatype="real" name="DRC_Share" ordinal="4" />
+            <column datatype="real" name="DRC_Share_Rounded" ordinal="5" />
+            <column datatype="boolean" name="Is_DRC_Cell" ordinal="6" />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="Filtre Année Waffle" datatype="boolean" name="[Calculation_2797134175323929426]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="[Year] = [Parameters].[Parameter 1]" />
+      </column>
+      <column caption="Couleur Waffle" datatype="string" name="[Calculation_5217993220886735129]" role="measure" type="nominal">
+        <calculation class="tableau" formula="IF MIN([Percentage]) &lt;= MIN([DRC_Share_Rounded]) THEN &quot;RD Congo&quot; ELSE &quot;Reste du monde&quot; END" />
+      </column>
+      <column caption="Part RDC Waffle" datatype="real" name="[Calculation_4265324148828384262]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MIN([DRC_Share])" />
+      </column>
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+    <datasource caption="Exports" inline="true" name="federated.42efef85687a2f544a13d6da9dde" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="processed" name="textscan.01103f526859c0ef4f81f048c16a">
+            <connection class="textscan" directory="C:/Users/Jankr_2/Documents/Coltan project/data/processed" filename="drc_exports.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.01103f526859c0ef4f81f048c16a" name="drc_exports.csv" table="[drc_exports#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="integer" name="Year" ordinal="0" />
+            <column datatype="string" name="Flow_View" ordinal="1" />
+            <column datatype="integer" name="Partner_Code" ordinal="2" />
+            <column datatype="string" name="Partner_FR" ordinal="3" />
+            <column datatype="string" name="Partner_Role" ordinal="4" />
+            <column datatype="boolean" name="Is_Total" ordinal="5" />
+            <column datatype="real" name="Qty_t" ordinal="6" />
+            <column datatype="real" name="Value_USD" ordinal="7" />
+            <column datatype="integer" name="HS_Code" ordinal="8" />
+            <column datatype="real" name="Unit_Value_USD_kg" ordinal="9" />
+            <column datatype="real" name="Share_Of_Total" ordinal="10" />
+            <column datatype="string" name="Unit" ordinal="11" />
+            <column datatype="string" name="Source" ordinal="12" />
+            <column datatype="string" name="Data_Status" ordinal="13" />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="Valeur Export M USD" datatype="real" name="[Calculation_4706521110326386590]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total]&#10;    THEN [Value_USD] END) / 1000000" />
+      </column>
+      <column caption="Valeur Export N-1 M USD" datatype="real" name="[Calculation_7458998806090975319]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] - 1 AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total]&#10;    THEN [Value_USD] END) / 1000000" />
+      </column>
+      <column caption="Var Valeur Export" datatype="real" name="[Calculation_3298843854269486607]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Calculation_7458998806090975319] &gt; 0&#10;THEN ([Calculation_4706521110326386590] - [Calculation_7458998806090975319]) / [Calculation_7458998806090975319] END" />
+      </column>
+      <column caption="Prix Export USD/kg" datatype="real" name="[Calculation_0695675895302256637]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Value_USD] END)&#10;/ (SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Qty_t] END) * 1000)" />
+      </column>
+      <column caption="Écart Miroir" datatype="real" name="[Calculation_4683658321099756633]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND CONTAINS([Flow_View], &quot;miroir&quot;) AND [Is_Total] THEN [Qty_t] END)&#10;/ SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Qty_t] END)" />
+      </column>
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+    <datasource caption="Production coltan" inline="true" name="federated.a95e20ea9d2fee21defbf8ea437d" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="processed" name="textscan.3e2a1b6dd51562bc33eb9172c3be">
+            <connection class="textscan" directory="C:/Users/Jankr_2/Documents/Coltan project/data/processed" filename="coltan_production_mode.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.3e2a1b6dd51562bc33eb9172c3be" name="coltan_production_mode.csv" table="[coltan_production_mode#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="integer" name="Year" ordinal="0" />
+            <column datatype="string" name="Mode" ordinal="1" />
+            <column datatype="string" name="Province" ordinal="2" />
+            <column datatype="string" name="Operator" ordinal="3" />
+            <column datatype="real" name="Production_t" ordinal="4" />
+            <column datatype="real" name="Share_Total" ordinal="5" />
+            <column datatype="string" name="Unit" ordinal="6" />
+            <column datatype="string" name="Source" ordinal="7" />
+            <column datatype="string" name="Data_Status" ordinal="8" />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled="yes" />
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+    <datasource caption="Chaîne de valeur" inline="true" name="federated.4bb325a7a4f26badb5a60e7bef51" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="processed" name="textscan.143dff77e167aa1845b06bfb0489">
+            <connection class="textscan" directory="C:/Users/Jankr_2/Documents/Coltan project/data/processed" filename="value_chain.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.143dff77e167aa1845b06bfb0489" name="value_chain.csv" table="[value_chain#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="integer" name="Year" ordinal="0" />
+            <column datatype="integer" name="Step" ordinal="1" />
+            <column datatype="string" name="Stage" ordinal="2" />
+            <column datatype="real" name="Value" ordinal="3" />
+            <column datatype="string" name="Unit" ordinal="4" />
+            <column datatype="string" name="Source" ordinal="5" />
+            <column datatype="string" name="Note" ordinal="6" />
+            <column datatype="string" name="Data_Status" ordinal="7" />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="Valeur Étape 1" datatype="real" name="[Calculation_5527389850706019165]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MAX(IF [Step] = 1 THEN [Value] END)" />
+      </column>
+      <column caption="Valeur Étape 2" datatype="real" name="[Calculation_4961420807285048475]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MAX(IF [Step] = 2 THEN [Value] END)" />
+      </column>
+      <column caption="Valeur Étape 3" datatype="real" name="[Calculation_1083159539955979685]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MAX(IF [Step] = 3 THEN [Value] END)" />
+      </column>
+      <column caption="Valeur Étape 4" datatype="real" name="[Calculation_9840739966539365683]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MAX(IF [Step] = 4 THEN [Value] END)" />
+      </column>
+      <column caption="Valeur Étape 5" datatype="real" name="[Calculation_4134425657674509496]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MAX(IF [Step] = 5 THEN [Value] END)" />
+      </column>
+      <column caption="Valeur Étape 6" datatype="real" name="[Calculation_4537345206963620840]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="MAX(IF [Step] = 6 THEN [Value] END)" />
+      </column>
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+    <datasource caption="Prix" inline="true" name="federated.26b04075f45ce4e8d23e5cd5ef16" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="processed" name="textscan.1caaa9ba26d51a9095c7523d4753">
+            <connection class="textscan" directory="C:/Users/Jankr_2/Documents/Coltan project/data/processed" filename="tantalum_prices.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.1caaa9ba26d51a9095c7523d4753" name="tantalum_prices.csv" table="[tantalum_prices#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="integer" name="Year" ordinal="0" />
+            <column datatype="real" name="Price_USD_kg_Ta2O5" ordinal="1" />
+            <column datatype="string" name="Reported_Unit" ordinal="2" />
+            <column datatype="integer" name="Edition" ordinal="3" />
+            <column datatype="boolean" name="Is_Estimate" ordinal="4" />
+            <column datatype="string" name="Source" ordinal="5" />
+            <column datatype="string" name="Data_Status" ordinal="6" />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled="yes" />
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+    <datasource caption="Mines IPIS" inline="true" name="federated.91becb81d28066a606c4bf1e237c" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="processed" name="textscan.00d94cd13a0c91718dd38e06d1f6">
+            <connection class="textscan" directory="C:/Users/Jankr_2/Documents/Coltan project/data/processed" filename="ipis_mines_rdc.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.00d94cd13a0c91718dd38e06d1f6" name="ipis_mines_rdc.csv" table="[ipis_mines_rdc#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="Site_ID" ordinal="0" />
+            <column datatype="string" name="Site_Name" ordinal="1" />
+            <column datatype="string" name="Province" ordinal="2" />
+            <column datatype="string" name="Territory" ordinal="3" />
+            <column datatype="boolean" name="Is_Focus_Province" ordinal="4" />
+            <column datatype="real" name="Latitude" ordinal="5" />
+            <column datatype="real" name="Longitude" ordinal="6" />
+            <column datatype="string" name="Primary_Mineral" ordinal="7" />
+            <column datatype="boolean" name="Is_Coltan" ordinal="8" />
+            <column datatype="boolean" name="Is_3T" ordinal="9" />
+            <column datatype="real" name="Workers" ordinal="10" />
+            <column datatype="string" name="Workers_Band" ordinal="11" />
+            <column datatype="boolean" name="Armed_Presence" ordinal="12" />
+            <column datatype="boolean" name="Armed_Any_Presence" ordinal="13" />
+            <column datatype="string" name="Armed_Actor_Type" ordinal="14" />
+            <column datatype="string" name="Armed_Groups" ordinal="15" />
+            <column datatype="string" name="Traceability_Scheme" ordinal="16" />
+            <column datatype="boolean" name="Is_Traced" ordinal="17" />
+            <column datatype="string" name="Qualification" ordinal="18" />
+            <column datatype="integer" name="Visit_Year" ordinal="19" />
+            <column datatype="integer" name="First_Visit_Year" ordinal="20" />
+            <column datatype="integer" name="N_Visits" ordinal="21" />
+            <column datatype="boolean" name="Visit_Onsite" ordinal="22" />
+            <column datatype="string" name="Data_Origin" ordinal="23" />
+            <column datatype="string" name="Location_Origin" ordinal="24" />
+            <column datatype="string" name="Source" ordinal="25" />
+            <column datatype="string" name="Data_Status" ordinal="26" />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="Nb Sites" datatype="integer" name="[Calculation_2980534839406752084]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="COUNTD([Site_ID])" />
+      </column>
+      <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
+      </column>
+      <column caption="Visite Récente" datatype="boolean" name="[Calculation_9309766415889525607]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="[Visit_Year] &gt;= 2020" />
+      </column>
+      <column caption="Province Groupe" datatype="string" name="[Calculation_5935688546733988631]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF [Is_Focus_Province] THEN [Province] ELSE &quot;Autres provinces&quot; END" />
+      </column>
+      <column caption="Jitter" datatype="real" name="[Calculation_4383119797212128637]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="([Longitude] * 1000 - FLOOR([Longitude] * 1000)) - 0.5" />
+      </column>
+      <column caption="% Sites Présence Armée" datatype="real" name="[Calculation_7153253109808173211]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IIF([Armed_Presence], 1, 0)) / COUNT([Site_ID])" />
+      </column>
+      <column caption="% Sites Coltan Tracés" datatype="real" name="[Calculation_6949914709464632354]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IIF([Is_Coltan] AND [Is_Traced], 1, 0)) / SUM(IIF([Is_Coltan], 1, 0))" />
+      </column>
+      <column caption="% Sites 3T Tracés" datatype="real" name="[Calculation_4668835881944414987]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IIF([Is_3T] AND [Is_Traced], 1, 0)) / SUM(IIF([Is_3T], 1, 0))" />
+      </column>
+      <column caption="Creuseurs Total" datatype="real" name="[Calculation_1771447223179735790]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([Workers])" />
+      </column>
+      <column caption="Creuseurs Zones Armées" datatype="real" name="[Calculation_2688346700732919887]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM(IF [Armed_Presence] THEN [Workers] END) / SUM([Workers])" />
+      </column>
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+    <datasource caption="Sankey" inline="true" name="federated.57d8e34fec88524c1558ad7700b0" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="processed" name="textscan.7bd76503edcd15973ed35bb7ca8a">
+            <connection class="textscan" directory="C:/Users/Jankr_2/Documents/Coltan project/data/processed" filename="trade_sankey.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.7bd76503edcd15973ed35bb7ca8a" name="trade_sankey.csv" table="[trade_sankey#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="Element_Type" ordinal="0" />
+            <column datatype="string" name="Path_ID" ordinal="1" />
+            <column datatype="integer" name="Stage" ordinal="2" />
+            <column datatype="string" name="Source" ordinal="3" />
+            <column datatype="string" name="Target" ordinal="4" />
+            <column datatype="string" name="Node" ordinal="5" />
+            <column datatype="real" name="Value_t" ordinal="6" />
+            <column datatype="real" name="Share_Of_Source" ordinal="7" />
+            <column datatype="string" name="Data_Status" ordinal="8" />
+            <column datatype="integer" name="Point_Order" ordinal="9" />
+            <column datatype="string" name="Edge" ordinal="10" />
+            <column datatype="real" name="T" ordinal="11" />
+            <column datatype="real" name="Sigmoid" ordinal="12" />
+            <column datatype="real" name="X" ordinal="13" />
+            <column datatype="real" name="Y" ordinal="14" />
+            <column datatype="string" name="Unit" ordinal="15" />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="Couleur Sankey" datatype="string" name="[Calculation_5522010489696603769]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; THEN &quot;Nœud&quot;&#10;ELSEIF [Data_Status] = &quot;estimation&quot; THEN &quot;Usages finaux (répartition mondiale)&quot;&#10;ELSE [Target]&#10;END" />
+      </column>
+      <column caption="Statut Lien" datatype="string" name="[Calculation_3745485147853072135]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF [Data_Status] = &quot;estimation&quot;&#10;THEN &quot;Estimation : répartition mondiale des usages en 2020 (USGS) appliquée à cette destination&quot;&#10;ELSE &quot;Exports déclarés par la RDC — UN Comtrade&quot;&#10;END" />
+      </column>
+      <column caption="X Libellé" datatype="real" name="[Calculation_3079685219697434429]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN [X] + 0.015 END" />
+      </column>
+      <column caption="Y Libellé" datatype="real" name="[Calculation_4277917494977760380]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN {FIXED [Path_ID] : AVG([Y])} END" />
+      </column>
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Contrôle">
+      <table>
+        <view>
+          <datasources />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+  </worksheets>
+  <windows source-height="30">
+    <window class="worksheet" maximized="true" name="Contrôle">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+  </windows>
+</workbook>

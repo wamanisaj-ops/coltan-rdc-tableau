@@ -575,6 +575,11 @@ def build_key_events(year_min: int, year_max: int) -> pd.DataFrame:
 def main() -> None:
     PROCESSED.mkdir(parents=True, exist_ok=True)
     wp = build_world_production()
+    # Jalons pré-joints à la production (évite une relation dans Tableau) : 1 libellé par année affichée
+    events = build_key_events(int(wp["Year"].min()), int(wp["Year"].max()))
+    shown = events[events["Show_On_Chart"].astype(bool)].groupby("Year")["Label"].first()
+    wp["Event_Label"] = wp["Year"].map(shown).fillna("")
+    wp["Show_Event"] = wp["Year"].isin(shown.index)
     exports = build_drc_exports()
     prices = build_tantalum_prices()
     outputs = {
@@ -584,7 +589,7 @@ def main() -> None:
         "tantalum_prices.csv": prices,
         "value_chain.csv": build_value_chain(exports, prices),
         "ipis_mines_rdc.csv": build_ipis_mines(),
-        "key_events.csv": build_key_events(int(wp["Year"].min()), int(wp["Year"].max())),
+        "key_events.csv": events,
     }
     for name, df in outputs.items():
         if df is None:

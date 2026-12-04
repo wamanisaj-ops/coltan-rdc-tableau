@@ -235,6 +235,56 @@ DERIV = {"none": "None", "sum": "Sum", "avg": "Avg", "min": "Min", "max": "Max",
          "ctd": "CountD", "usr": "User", "attr": "Attribute"}
 FTYPE = {"nk": "nominal", "ok": "ordinal", "qk": "quantitative"}
 
+# Couleurs par valeur (Design System, FORMULAS.md §5 à §10) — source -> champ -> {valeur: couleur}
+GOLD, GOLD_L, EARTH, COPPER, GREY, BRONZE, IVORY = ("#C98B20", "#E8B85A", "#C85A32", "#5F4519",
+                                                     "#A39E93", "#8A6A2E", "#F4F2EE")
+COLORS = {
+    "Production": {
+        "none:Is_DRC:nk": {True: GOLD, False: GREY},
+        "none:Groupe Pays:nk": {"RD Congo": GOLD, "Reste du monde": COPPER},
+    },
+    "Waffle": {"usr:Couleur Waffle:nk": {"RD Congo": GOLD, "Reste du monde": COPPER}},
+    "Production coltan": {
+        "none:Province:nk": {"Tanganyika": GOLD, "Maniema": GOLD_L, "Haut-Lomami": EARTH,
+                             "Sud-Kivu": BRONZE, "Nord-Kivu": COPPER},
+        "none:Mode:nk": {"Artisanale": GOLD, "Industrielle": COPPER},
+    },
+    "Mines IPIS": {"none:Statut Traçabilité:nk": {
+        "Ingérence armée · non tracé": EARTH, "Ingérence armée · tracé": GOLD_L,
+        "Sans ingérence · tracé": GOLD, "Sans ingérence · non tracé": GREY}},
+    "Sankey": {"none:Couleur Sankey:nk": {
+        "Nœud": IVORY, "Chine (raffinage)": GOLD, "Émirats arabes unis (négoce)": EARTH,
+        "Maurice (négoce)": GOLD_L, "Mauritanie": GREY, "Autres destinations": COPPER,
+        "Usages finaux (répartition mondiale)": "#4A443C"}},
+}
+
+# Formats des nombres (FORMULAS.md §4 et §9) — « * » = format personnalisé Tableau
+VAR_PCT = "*▲ +0.0%;▼ -0.0%;● 0.0%"
+FORMATS = {
+    ("Production", "Production_t"): '*#,##0" t"',
+    ("Production", "Prod RDC"): '*#,##0" t"',
+    ("Production", "Part RDC"): "p0.0%",
+    ("Production", "Var Prod RDC"): VAR_PCT,
+    ("Production", "Var Part RDC"): '*▲ +0.0" pts";▼ -0.0" pts";● 0.0" pts"',
+    ("Waffle", "Part RDC Waffle"): "p0.0%",
+    ("Exports", "Valeur Export M USD"): '*#,##0.0" M$"',
+    ("Exports", "Var Valeur Export"): VAR_PCT,
+    ("Exports", "Prix Export USD/kg"): '*#,##0.00" $/kg"',
+    ("Production coltan", "Production_t"): '*#,##0.0" t"',
+    ("Chaîne de valeur", "Valeur Étape 1"): '*#,##0.00" $/kg"',
+    ("Chaîne de valeur", "Valeur Étape 3"): '*#,##0" $/kg"',
+    ("Chaîne de valeur", "Valeur Étape 4"): '*"≈ "0" mg"',
+    ("Chaîne de valeur", "Valeur Étape 5"): '*0.00" ¢"',
+    ("Chaîne de valeur", "Valeur Étape 6"): '*"× "0',
+    ("Mines IPIS", "Nb Sites"): "n#,##0",
+    ("Mines IPIS", "% Sites Présence Armée"): "p0.0%",
+    ("Mines IPIS", "% Sites Coltan Tracés"): "p0.0%",
+    ("Mines IPIS", "% Sites 3T Tracés"): "p0.0%",
+    ("Mines IPIS", "Creuseurs Zones Armées"): "p0.0%",
+    ("Mines IPIS", "Creuseurs Total"): "n#,##0",
+    ("Sankey", "Value_t"): '*#,##0" t"',
+}
+
 ANNEE_WAFFLE = ("none:Filtre Année Waffle:nk", "true")
 BOUTON = ["none:Vrai:nk", "none:Faux:nk"]
 
@@ -458,9 +508,11 @@ def build() -> ET.ElementTree:
                      "type": "quantitative" if role == M else ("ordinal" if dt == "integer" else "nominal")}
             if c in GEO_ROLES:
                 attrs["semantic-role"] = GEO_ROLES[c]
+            if (caption, c) in FORMATS:
+                attrs["default-format"] = FORMATS[(caption, c)]
             raw[c] = attrs
-            if c in GEO_ROLES or c in DIMENSION_NUMERICS:     # rôle non standard : déclaré dans la source
-                ET.SubElement(ds, "column", attrs)
+            if c in GEO_ROLES or c in DIMENSION_NUMERICS or (caption, c) in FORMATS:
+                ET.SubElement(ds, "column", attrs)            # réglage non standard : déclaré dans la source
 
         calc_ids = {cap: f"Calculation_{int(short_id('calc', caption, cap), 16) % 10**19:019d}"
                     for cap, *_ in calcs}
@@ -470,6 +522,8 @@ def build() -> ET.ElementTree:
             ctype = "quantitative" if dtype in ("real", "integer") and role == M else "nominal"
             col = ET.SubElement(ds, "column", {"caption": cap, "datatype": dtype,
                                                "name": f"[{calc_ids[cap]}]", "role": role, "type": ctype})
+            if (caption, cap) in FORMATS:
+                col.set("default-format", FORMATS[(caption, cap)])
             ET.SubElement(col, "calculation", {"class": "tableau", "formula": f})
             calc_cols[cap] = col
             n_calcs += 1
@@ -497,6 +551,14 @@ def build() -> ET.ElementTree:
         ET.SubElement(ds, "layout", {"dim-ordering": "alphabetic", "dim-percentage": "0.5",
                                      "measure-ordering": "alphabetic", "measure-percentage": "0.4",
                                      "show-structure": "true"})
+        if COLORS.get(caption):                               # palettes par valeur
+            rule = ET.SubElement(ET.SubElement(ds, "style"), "style-rule", {"element": "mark"})
+            for fspec, buckets in COLORS[caption].items():
+                _, inst, _ = field_instance(fspec, info[caption])
+                enc = ET.SubElement(rule, "encoding", {"attr": "color", "field": inst, "type": "palette"})
+                for value, color in buckets.items():
+                    bucket = str(value).lower() if isinstance(value, bool) else f'"{value}"'
+                    ET.SubElement(ET.SubElement(enc, "map", {"to": color}), "bucket").text = bucket
         log(f"source « {caption} » : {filename}, {len(df.columns)} colonnes, {len(calcs)} champs calculés")
 
     # Feuilles

@@ -470,7 +470,7 @@ Construction :
 
 1. Colonnes : `AVG([X])` · Lignes : `AVG([Y])`.
 2. Marque **Polygone** · Détail : `[Path_ID]` · Chemin : `[Point_Order]` (en dimension).
-3. Couleur : `[Couleur Sankey]`, opacité 70 %. `Nœud` = `#E8B85A` à 100 %.
+3. Couleur : `[Couleur Sankey]`, opacité 70 %. `Nœud` = `#F4F2EE` à 100 % (générée par le script).
 4. Axes fixes : X de `-0.02` à `2.45` (place pour les libellés à droite), Y de `0` à `1`. Axes et quadrillage masqués.
 5. Infobulle : `<[Source]> → <[Target]> : <AVG([Value_t])> t de concentré (<AVG([Share_Of_Source])> du flux sortant) · <[Statut Lien]>`.
 
@@ -512,7 +512,7 @@ Couleurs des intermédiaires :
 | Maurice (négoce) | `#E8B85A` |
 | Mauritanie | `#A39E93` |
 | Autres destinations | `#5F4519` |
-| Usages finaux (répartition mondiale) | `#A39E93` à 30 % d'opacité |
+| Usages finaux (répartition mondiale) | `#4A443C` |
 
 Nœuds d'usages finaux (USGS 2020, part mondiale) : Condensateurs 41 % · Chimie 19 % ·
 Cibles de pulvérisation 17 % · Superalliages 11 % · Produits laminés 8 % · Carbures cémentés 4 %.

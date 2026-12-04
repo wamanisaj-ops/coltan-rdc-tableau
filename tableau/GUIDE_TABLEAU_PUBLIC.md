@@ -84,8 +84,8 @@ Il reste la **mise en forme**, à faire à la main, feuille par feuille :
 
 | À faire à la main | Feuilles | Détail |
 | :--- | :--- | :--- |
-| Couleurs | Carte, Bulles, Waffle, Top 5, Courbe, Donuts, Sankey | Palettes de `FORMULAS.md` §5 à §10 (clic sur *Couleur* → *Modifier les couleurs*) |
-| Formats des nombres | KPI, Prix, Synthèse | `FORMULAS.md` §4 et §9 |
+| ~~Couleurs~~ | — | ✅ **Générées par le script** (palettes de `FORMULAS.md` §5 à §10) |
+| ~~Formats des nombres~~ | — | ✅ **Générés par le script** (`▲ +0.0%`, `#,##0 t`, `$/kg`…) |
 | Mise en page des textes | KPI, Légendes, Synthèse | Clic sur *Texte* → `…` : tailles et couleurs (`TEXTES.md`) |
 | Axes fixes et masqués | Sankey et Libellés (X de −0,02 à 2,45 ; Y de 0 à 1), Bulles (axe Y de −0,6 à 0,6) | Clic droit sur l'axe → *Modifier l'axe* |
 | Axe logarithmique | Bulles (axe X des creuseurs) | *Modifier l'axe* → *Logarithmique* |

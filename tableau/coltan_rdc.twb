@@ -94,6 +94,7 @@
       </connection>
       <aliases enabled="yes" />
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Production_t]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;" />
       <column datatype="real" name="[Rank]" role="dimension" type="nominal" />
       <column caption="Aide Bascule" datatype="boolean" name="[Calculation_8519840488638278945]" role="dimension" type="nominal">
               <calculation class="tableau" formula="NOT [Parameters].[Parameter 2]" />
@@ -110,7 +111,7 @@
             <column caption="Zone Bouton" datatype="integer" name="[Calculation_9718707584428192695]" role="measure" type="quantitative">
               <calculation class="tableau" formula="MIN(1)" />
             </column>
-            <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative">
+            <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;">
               <calculation class="tableau" formula="SUM(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] THEN [Production_t] END)" />
             </column>
             <column caption="Prod RDC N-1" datatype="real" name="[Calculation_1549289981237445567]" role="measure" type="quantitative">
@@ -122,16 +123,16 @@
       <column caption="Prod Monde N-1" datatype="real" name="[Calculation_9820099857518443003]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] - 1 THEN [Production_t] END)" />
       </column>
-      <column caption="Part RDC" datatype="real" name="[Calculation_6150546152309128341]" role="measure" type="quantitative">
+      <column caption="Part RDC" datatype="real" name="[Calculation_6150546152309128341]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="[Calculation_3890576328701957945] / [Calculation_9057776857089651505]" />
             </column>
             <column caption="Part RDC N-1" datatype="real" name="[Calculation_3282572075715995616]" role="measure" type="quantitative">
         <calculation class="tableau" formula="[Calculation_1549289981237445567] / [Calculation_9820099857518443003]" />
       </column>
-      <column caption="Var Prod RDC" datatype="real" name="[Calculation_6168476272459008160]" role="measure" type="quantitative">
+      <column caption="Var Prod RDC" datatype="real" name="[Calculation_6168476272459008160]" role="measure" type="quantitative" default-format="*▲ +0.0%;▼ -0.0%;● 0.0%">
               <calculation class="tableau" formula="IF [Calculation_1549289981237445567] &gt; 0 THEN ([Calculation_3890576328701957945] - [Calculation_1549289981237445567]) / [Calculation_1549289981237445567] END" />
             </column>
-            <column caption="Var Part RDC" datatype="real" name="[Calculation_8513605453571656489]" role="measure" type="quantitative">
+            <column caption="Var Part RDC" datatype="real" name="[Calculation_8513605453571656489]" role="measure" type="quantitative" default-format="*▲ +0.0&quot; pts&quot;;▼ -0.0&quot; pts&quot;;● 0.0&quot; pts&quot;">
               <calculation class="tableau" formula="IF NOT ISNULL([Calculation_3282572075715995616]) THEN ([Calculation_6150546152309128341] - [Calculation_3282572075715995616]) * 100 END" />
             </column>
             <column caption="Est Estimation" datatype="boolean" name="[Calculation_2743578174630566696]" role="measure" type="nominal">
@@ -156,11 +157,31 @@
               <calculation class="tableau" formula="IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END" />
             </column>
             <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <style>
+        <style-rule element="mark">
+          <encoding attr="color" field="[none:Is_DRC:nk]" type="palette">
+            <map to="#C98B20">
+              <bucket>true</bucket>
+            </map>
+            <map to="#A39E93">
+              <bucket>false</bucket>
+            </map>
+          </encoding>
+          <encoding attr="color" field="[none:Calculation_1624205460029707072:nk]" type="palette">
+            <map to="#C98B20">
+              <bucket>"RD Congo"</bucket>
+            </map>
+            <map to="#5F4519">
+              <bucket>"Reste du monde"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
     </datasource>
     <datasource caption="Waffle" inline="true" name="federated.40bd298a307f974124e1114994cf" version="18.1">
       <connection class="federated">
@@ -191,18 +212,30 @@
             <column caption="Couleur Waffle" datatype="string" name="[Calculation_5217993220886735129]" role="measure" type="nominal">
               <calculation class="tableau" formula="IF MIN([Percentage]) &lt;= MIN([DRC_Share_Rounded]) THEN &quot;RD Congo&quot; ELSE &quot;Reste du monde&quot; END" />
             </column>
-            <column caption="Part RDC Waffle" datatype="real" name="[Calculation_4265324148828384262]" role="measure" type="quantitative">
+            <column caption="Part RDC Waffle" datatype="real" name="[Calculation_4265324148828384262]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="MIN([DRC_Share])" />
             </column>
             <column caption="Ligne Affichage" datatype="integer" name="[Calculation_9660691660796197216]" role="dimension" type="nominal">
               <calculation class="tableau" formula="11 - [Row]" />
             </column>
             <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <style>
+        <style-rule element="mark">
+          <encoding attr="color" field="[usr:Calculation_5217993220886735129:nk]" type="palette">
+            <map to="#C98B20">
+              <bucket>"RD Congo"</bucket>
+            </map>
+            <map to="#5F4519">
+              <bucket>"Reste du monde"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
     </datasource>
     <datasource caption="Exports" inline="true" name="federated.42efef85687a2f544a13d6da9dde" version="18.1">
       <connection class="federated">
@@ -232,23 +265,23 @@
       </connection>
       <aliases enabled="yes" />
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
-      <column caption="Valeur Export M USD" datatype="real" name="[Calculation_4706521110326386590]" role="measure" type="quantitative">
+      <column caption="Valeur Export M USD" datatype="real" name="[Calculation_4706521110326386590]" role="measure" type="quantitative" default-format="*#,##0.0&quot; M$&quot;">
               <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total]&#10;    THEN [Value_USD] END) / 1000000" />
             </column>
             <column caption="Valeur Export N-1 M USD" datatype="real" name="[Calculation_7458998806090975319]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] - 1 AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total]&#10;    THEN [Value_USD] END) / 1000000" />
       </column>
-      <column caption="Var Valeur Export" datatype="real" name="[Calculation_3298843854269486607]" role="measure" type="quantitative">
+      <column caption="Var Valeur Export" datatype="real" name="[Calculation_3298843854269486607]" role="measure" type="quantitative" default-format="*▲ +0.0%;▼ -0.0%;● 0.0%">
               <calculation class="tableau" formula="IF [Calculation_7458998806090975319] &gt; 0&#10;THEN ([Calculation_4706521110326386590] - [Calculation_7458998806090975319]) / [Calculation_7458998806090975319] END" />
             </column>
-            <column caption="Prix Export USD/kg" datatype="real" name="[Calculation_0695675895302256637]" role="measure" type="quantitative">
+            <column caption="Prix Export USD/kg" datatype="real" name="[Calculation_0695675895302256637]" role="measure" type="quantitative" default-format="*#,##0.00&quot; $/kg&quot;">
         <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Value_USD] END)&#10;/ (SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Qty_t] END) * 1000)" />
       </column>
       <column caption="Écart Miroir" datatype="real" name="[Calculation_4683658321099756633]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND CONTAINS([Flow_View], &quot;miroir&quot;) AND [Is_Total] THEN [Qty_t] END)&#10;/ SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Qty_t] END)" />
       </column>
       <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -277,12 +310,42 @@
       </connection>
       <aliases enabled="yes" />
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Production_t]" role="measure" type="quantitative" default-format="*#,##0.0&quot; t&quot;" />
       <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <style>
+        <style-rule element="mark">
+          <encoding attr="color" field="[none:Province:nk]" type="palette">
+            <map to="#C98B20">
+              <bucket>"Tanganyika"</bucket>
+            </map>
+            <map to="#E8B85A">
+              <bucket>"Maniema"</bucket>
+            </map>
+            <map to="#C85A32">
+              <bucket>"Haut-Lomami"</bucket>
+            </map>
+            <map to="#8A6A2E">
+              <bucket>"Sud-Kivu"</bucket>
+            </map>
+            <map to="#5F4519">
+              <bucket>"Nord-Kivu"</bucket>
+            </map>
+          </encoding>
+          <encoding attr="color" field="[none:Mode:nk]" type="palette">
+            <map to="#C98B20">
+              <bucket>"Artisanale"</bucket>
+            </map>
+            <map to="#5F4519">
+              <bucket>"Industrielle"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
     </datasource>
     <datasource caption="Chaîne de valeur" inline="true" name="federated.4bb325a7a4f26badb5a60e7bef51" version="18.1">
       <connection class="federated">
@@ -307,26 +370,26 @@
       <aliases enabled="yes" />
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <column datatype="integer" name="[Step]" role="dimension" type="ordinal" />
-      <column caption="Valeur Étape 1" datatype="real" name="[Calculation_5527389850706019165]" role="measure" type="quantitative">
+      <column caption="Valeur Étape 1" datatype="real" name="[Calculation_5527389850706019165]" role="measure" type="quantitative" default-format="*#,##0.00&quot; $/kg&quot;">
               <calculation class="tableau" formula="MAX(IF [Step] = 1 THEN [Value] END)" />
             </column>
             <column caption="Valeur Étape 2" datatype="real" name="[Calculation_4961420807285048475]" role="measure" type="quantitative">
         <calculation class="tableau" formula="MAX(IF [Step] = 2 THEN [Value] END)" />
       </column>
-      <column caption="Valeur Étape 3" datatype="real" name="[Calculation_1083159539955979685]" role="measure" type="quantitative">
+      <column caption="Valeur Étape 3" datatype="real" name="[Calculation_1083159539955979685]" role="measure" type="quantitative" default-format="*#,##0&quot; $/kg&quot;">
               <calculation class="tableau" formula="MAX(IF [Step] = 3 THEN [Value] END)" />
             </column>
-            <column caption="Valeur Étape 4" datatype="real" name="[Calculation_9840739966539365683]" role="measure" type="quantitative">
+            <column caption="Valeur Étape 4" datatype="real" name="[Calculation_9840739966539365683]" role="measure" type="quantitative" default-format="*&quot;≈ &quot;0&quot; mg&quot;">
               <calculation class="tableau" formula="MAX(IF [Step] = 4 THEN [Value] END)" />
             </column>
-            <column caption="Valeur Étape 5" datatype="real" name="[Calculation_4134425657674509496]" role="measure" type="quantitative">
+            <column caption="Valeur Étape 5" datatype="real" name="[Calculation_4134425657674509496]" role="measure" type="quantitative" default-format="*0.00&quot; ¢&quot;">
               <calculation class="tableau" formula="MAX(IF [Step] = 5 THEN [Value] END)" />
             </column>
-            <column caption="Valeur Étape 6" datatype="real" name="[Calculation_4537345206963620840]" role="measure" type="quantitative">
+            <column caption="Valeur Étape 6" datatype="real" name="[Calculation_4537345206963620840]" role="measure" type="quantitative" default-format="*&quot;× &quot;0">
               <calculation class="tableau" formula="MAX(IF [Step] = 6 THEN [Value] END)" />
             </column>
             <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -354,7 +417,7 @@
       <aliases enabled="yes" />
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -403,7 +466,7 @@
       <column datatype="real" name="[Latitude]" role="measure" type="quantitative" semantic-role="[Geographical].[Latitude]" />
       <column datatype="real" name="[Longitude]" role="measure" type="quantitative" semantic-role="[Geographical].[Longitude]" />
       <column datatype="integer" name="[Visit_Year]" role="dimension" type="ordinal" />
-      <column caption="Nb Sites" datatype="integer" name="[Calculation_2980534839406752084]" role="measure" type="quantitative">
+      <column caption="Nb Sites" datatype="integer" name="[Calculation_2980534839406752084]" role="measure" type="quantitative" default-format="n#,##0">
               <calculation class="tableau" formula="COUNTD([Site_ID])" />
             </column>
             <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
@@ -418,27 +481,45 @@
       <column caption="Jitter" datatype="real" name="[Calculation_4383119797212128637]" role="measure" type="quantitative">
               <calculation class="tableau" formula="([Longitude] * 1000 - FLOOR([Longitude] * 1000)) - 0.5" />
             </column>
-            <column caption="% Sites Présence Armée" datatype="real" name="[Calculation_7153253109808173211]" role="measure" type="quantitative">
+            <column caption="% Sites Présence Armée" datatype="real" name="[Calculation_7153253109808173211]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="SUM(IIF([Armed_Presence], 1, 0)) / COUNT([Site_ID])" />
             </column>
-            <column caption="% Sites Coltan Tracés" datatype="real" name="[Calculation_6949914709464632354]" role="measure" type="quantitative">
+            <column caption="% Sites Coltan Tracés" datatype="real" name="[Calculation_6949914709464632354]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="SUM(IIF([Is_Coltan] AND [Is_Traced], 1, 0)) / SUM(IIF([Is_Coltan], 1, 0))" />
             </column>
-            <column caption="% Sites 3T Tracés" datatype="real" name="[Calculation_4668835881944414987]" role="measure" type="quantitative">
+            <column caption="% Sites 3T Tracés" datatype="real" name="[Calculation_4668835881944414987]" role="measure" type="quantitative" default-format="p0.0%">
         <calculation class="tableau" formula="SUM(IIF([Is_3T] AND [Is_Traced], 1, 0)) / SUM(IIF([Is_3T], 1, 0))" />
       </column>
-      <column caption="Creuseurs Total" datatype="real" name="[Calculation_1771447223179735790]" role="measure" type="quantitative">
+      <column caption="Creuseurs Total" datatype="real" name="[Calculation_1771447223179735790]" role="measure" type="quantitative" default-format="n#,##0">
         <calculation class="tableau" formula="SUM([Workers])" />
       </column>
-      <column caption="Creuseurs Zones Armées" datatype="real" name="[Calculation_2688346700732919887]" role="measure" type="quantitative">
+      <column caption="Creuseurs Zones Armées" datatype="real" name="[Calculation_2688346700732919887]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="SUM(IF [Armed_Presence] THEN [Workers] END) / SUM([Workers])" />
             </column>
             <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <style>
+        <style-rule element="mark">
+          <encoding attr="color" field="[none:Calculation_7387896455455625362:nk]" type="palette">
+            <map to="#C85A32">
+              <bucket>"Ingérence armée · non tracé"</bucket>
+            </map>
+            <map to="#E8B85A">
+              <bucket>"Ingérence armée · tracé"</bucket>
+            </map>
+            <map to="#C98B20">
+              <bucket>"Sans ingérence · tracé"</bucket>
+            </map>
+            <map to="#A39E93">
+              <bucket>"Sans ingérence · non tracé"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
     </datasource>
     <datasource caption="Sankey" inline="true" name="federated.57d8e34fec88524c1558ad7700b0" version="18.1">
       <connection class="federated">
@@ -469,6 +550,7 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
+      <column datatype="real" name="[Value_t]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;" />
       <column datatype="integer" name="[Point_Order]" role="dimension" type="ordinal" />
       <column caption="Couleur Sankey" datatype="string" name="[Calculation_5522010489696603769]" role="dimension" type="nominal">
               <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; THEN &quot;Nœud&quot;&#10;ELSEIF [Data_Status] = &quot;estimation&quot; THEN &quot;Usages finaux (répartition mondiale)&quot;&#10;ELSE [Target]&#10;END" />
@@ -483,11 +565,38 @@
               <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN {FIXED [Path_ID] : AVG([Y])} END" />
             </column>
             <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:28:50 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+      <style>
+        <style-rule element="mark">
+          <encoding attr="color" field="[none:Calculation_5522010489696603769:nk]" type="palette">
+            <map to="#F4F2EE">
+              <bucket>"Nœud"</bucket>
+            </map>
+            <map to="#C98B20">
+              <bucket>"Chine (raffinage)"</bucket>
+            </map>
+            <map to="#C85A32">
+              <bucket>"Émirats arabes unis (négoce)"</bucket>
+            </map>
+            <map to="#E8B85A">
+              <bucket>"Maurice (négoce)"</bucket>
+            </map>
+            <map to="#A39E93">
+              <bucket>"Mauritanie"</bucket>
+            </map>
+            <map to="#5F4519">
+              <bucket>"Autres destinations"</bucket>
+            </map>
+            <map to="#4A443C">
+              <bucket>"Usages finaux (répartition mondiale)"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
     </datasource>
   </datasources>
   <worksheets>
@@ -517,10 +626,10 @@
             <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
           </datasources>
           <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
-            <column caption="Part RDC" datatype="real" name="[Calculation_6150546152309128341]" role="measure" type="quantitative">
+            <column caption="Part RDC" datatype="real" name="[Calculation_6150546152309128341]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="[Calculation_3890576328701957945] / [Calculation_9057776857089651505]" />
             </column>
-            <column caption="Var Part RDC" datatype="real" name="[Calculation_8513605453571656489]" role="measure" type="quantitative">
+            <column caption="Var Part RDC" datatype="real" name="[Calculation_8513605453571656489]" role="measure" type="quantitative" default-format="*▲ +0.0&quot; pts&quot;;▼ -0.0&quot; pts&quot;;● 0.0&quot; pts&quot;">
               <calculation class="tableau" formula="IF NOT ISNULL([Calculation_3282572075715995616]) THEN ([Calculation_6150546152309128341] - [Calculation_3282572075715995616]) * 100 END" />
             </column>
             <column-instance column="[Calculation_6150546152309128341]" derivation="User" name="[usr:Calculation_6150546152309128341:qk]" pivot="key" type="quantitative" />
@@ -552,10 +661,10 @@
             <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
           </datasources>
           <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
-            <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative">
+            <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;">
               <calculation class="tableau" formula="SUM(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] THEN [Production_t] END)" />
             </column>
-            <column caption="Var Prod RDC" datatype="real" name="[Calculation_6168476272459008160]" role="measure" type="quantitative">
+            <column caption="Var Prod RDC" datatype="real" name="[Calculation_6168476272459008160]" role="measure" type="quantitative" default-format="*▲ +0.0%;▼ -0.0%;● 0.0%">
               <calculation class="tableau" formula="IF [Calculation_1549289981237445567] &gt; 0 THEN ([Calculation_3890576328701957945] - [Calculation_1549289981237445567]) / [Calculation_1549289981237445567] END" />
             </column>
             <column-instance column="[Calculation_3890576328701957945]" derivation="User" name="[usr:Calculation_3890576328701957945:qk]" pivot="key" type="quantitative" />
@@ -587,10 +696,10 @@
             <datasource caption="Exports" name="federated.42efef85687a2f544a13d6da9dde" />
           </datasources>
           <datasource-dependencies datasource="federated.42efef85687a2f544a13d6da9dde">
-            <column caption="Var Valeur Export" datatype="real" name="[Calculation_3298843854269486607]" role="measure" type="quantitative">
+            <column caption="Var Valeur Export" datatype="real" name="[Calculation_3298843854269486607]" role="measure" type="quantitative" default-format="*▲ +0.0%;▼ -0.0%;● 0.0%">
               <calculation class="tableau" formula="IF [Calculation_7458998806090975319] &gt; 0&#10;THEN ([Calculation_4706521110326386590] - [Calculation_7458998806090975319]) / [Calculation_7458998806090975319] END" />
             </column>
-            <column caption="Valeur Export M USD" datatype="real" name="[Calculation_4706521110326386590]" role="measure" type="quantitative">
+            <column caption="Valeur Export M USD" datatype="real" name="[Calculation_4706521110326386590]" role="measure" type="quantitative" default-format="*#,##0.0&quot; M$&quot;">
               <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total]&#10;    THEN [Value_USD] END) / 1000000" />
             </column>
             <column-instance column="[Calculation_3298843854269486607]" derivation="User" name="[usr:Calculation_3298843854269486607:qk]" pivot="key" type="quantitative" />
@@ -622,7 +731,7 @@
             <datasource caption="Mines IPIS" name="federated.91becb81d28066a606c4bf1e237c" />
           </datasources>
           <datasource-dependencies datasource="federated.91becb81d28066a606c4bf1e237c">
-            <column caption="Nb Sites" datatype="integer" name="[Calculation_2980534839406752084]" role="measure" type="quantitative">
+            <column caption="Nb Sites" datatype="integer" name="[Calculation_2980534839406752084]" role="measure" type="quantitative" default-format="n#,##0">
               <calculation class="tableau" formula="COUNTD([Site_ID])" />
             </column>
             <column-instance column="[Calculation_2980534839406752084]" derivation="User" name="[usr:Calculation_2980534839406752084:qk]" pivot="key" type="quantitative" />
@@ -753,7 +862,7 @@
             <column caption="Filtre Année Waffle" datatype="boolean" name="[Calculation_2797134175323929426]" role="dimension" type="nominal">
               <calculation class="tableau" formula="[Year] = [Parameters].[Parameter 1]" />
             </column>
-            <column caption="Part RDC Waffle" datatype="real" name="[Calculation_4265324148828384262]" role="measure" type="quantitative">
+            <column caption="Part RDC Waffle" datatype="real" name="[Calculation_4265324148828384262]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="MIN([DRC_Share])" />
             </column>
             <column-instance column="[Calculation_2797134175323929426]" derivation="None" name="[none:Calculation_2797134175323929426:nk]" pivot="key" type="nominal" />
@@ -795,7 +904,7 @@
             </column>
             <column datatype="string" name="[Country_FR]" role="dimension" type="nominal" />
             <column datatype="boolean" name="[Is_DRC]" role="dimension" type="nominal" />
-            <column datatype="real" name="[Production_t]" role="measure" type="quantitative" />
+            <column datatype="real" name="[Production_t]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;" />
             <column datatype="real" name="[Rank]" role="dimension" type="nominal" />
             <column-instance column="[Calculation_7955366435699168274]" derivation="None" name="[none:Calculation_7955366435699168274:nk]" pivot="key" type="nominal" />
             <column-instance column="[Country_FR]" derivation="None" name="[none:Country_FR:nk]" pivot="key" type="nominal" />
@@ -838,7 +947,7 @@
             <column caption="Groupe Pays" datatype="string" name="[Calculation_1624205460029707072]" role="dimension" type="nominal">
               <calculation class="tableau" formula="IF [Is_DRC] THEN &quot;RD Congo&quot; ELSE &quot;Reste du monde&quot; END" />
             </column>
-            <column datatype="real" name="[Production_t]" role="measure" type="quantitative" />
+            <column datatype="real" name="[Production_t]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;" />
             <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
             <column-instance column="[Calculation_1624205460029707072]" derivation="None" name="[none:Calculation_1624205460029707072:nk]" pivot="key" type="nominal" />
             <column-instance column="[Year]" derivation="None" name="[none:Year:qk]" pivot="key" type="quantitative" />
@@ -903,7 +1012,7 @@
             <datasource caption="Production coltan" name="federated.a95e20ea9d2fee21defbf8ea437d" />
           </datasources>
           <datasource-dependencies datasource="federated.a95e20ea9d2fee21defbf8ea437d">
-            <column datatype="real" name="[Production_t]" role="measure" type="quantitative" />
+            <column datatype="real" name="[Production_t]" role="measure" type="quantitative" default-format="*#,##0.0&quot; t&quot;" />
             <column datatype="string" name="[Province]" role="dimension" type="nominal" />
             <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
             <column-instance column="[Production_t]" derivation="Sum" name="[sum:Production_t:qk]" pivot="key" type="quantitative" />
@@ -936,7 +1045,7 @@
           </datasources>
           <datasource-dependencies datasource="federated.a95e20ea9d2fee21defbf8ea437d">
             <column datatype="string" name="[Mode]" role="dimension" type="nominal" />
-            <column datatype="real" name="[Production_t]" role="measure" type="quantitative" />
+            <column datatype="real" name="[Production_t]" role="measure" type="quantitative" default-format="*#,##0.0&quot; t&quot;" />
             <column-instance column="[Mode]" derivation="None" name="[none:Mode:nk]" pivot="key" type="nominal" />
             <column-instance column="[Production_t]" derivation="Sum" name="[sum:Production_t:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
@@ -967,13 +1076,13 @@
             <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
           </datasources>
           <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
-            <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative">
+            <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;">
               <calculation class="tableau" formula="SUM(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] THEN [Production_t] END)" />
             </column>
-            <column caption="Part RDC" datatype="real" name="[Calculation_6150546152309128341]" role="measure" type="quantitative">
+            <column caption="Part RDC" datatype="real" name="[Calculation_6150546152309128341]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="[Calculation_3890576328701957945] / [Calculation_9057776857089651505]" />
             </column>
-            <column caption="Var Prod RDC" datatype="real" name="[Calculation_6168476272459008160]" role="measure" type="quantitative">
+            <column caption="Var Prod RDC" datatype="real" name="[Calculation_6168476272459008160]" role="measure" type="quantitative" default-format="*▲ +0.0%;▼ -0.0%;● 0.0%">
               <calculation class="tableau" formula="IF [Calculation_1549289981237445567] &gt; 0 THEN ([Calculation_3890576328701957945] - [Calculation_1549289981237445567]) / [Calculation_1549289981237445567] END" />
             </column>
             <column-instance column="[Calculation_3890576328701957945]" derivation="User" name="[usr:Calculation_3890576328701957945:qk]" pivot="key" type="quantitative" />
@@ -1017,7 +1126,7 @@
             <column datatype="integer" name="[Point_Order]" role="dimension" type="ordinal" />
             <column datatype="string" name="[Source]" role="dimension" type="nominal" />
             <column datatype="string" name="[Target]" role="dimension" type="nominal" />
-            <column datatype="real" name="[Value_t]" role="measure" type="quantitative" />
+            <column datatype="real" name="[Value_t]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;" />
             <column datatype="real" name="[X]" role="measure" type="quantitative" />
             <column datatype="real" name="[Y]" role="measure" type="quantitative" />
             <column-instance column="[Calculation_3745485147853072135]" derivation="Attribute" name="[attr:Calculation_3745485147853072135:nk]" pivot="key" type="nominal" />
@@ -1068,7 +1177,7 @@
               <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN {FIXED [Path_ID] : AVG([Y])} END" />
             </column>
             <column datatype="string" name="[Node]" role="dimension" type="nominal" />
-            <column datatype="real" name="[Value_t]" role="measure" type="quantitative" />
+            <column datatype="real" name="[Value_t]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;" />
             <column-instance column="[Calculation_3079685219697434429]" derivation="Avg" name="[avg:Calculation_3079685219697434429:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_4277917494977760380]" derivation="Avg" name="[avg:Calculation_4277917494977760380:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Value_t]" derivation="Avg" name="[avg:Value_t:qk]" pivot="key" type="quantitative" />
@@ -1101,7 +1210,7 @@
             <datasource caption="Chaîne de valeur" name="federated.4bb325a7a4f26badb5a60e7bef51" />
           </datasources>
           <datasource-dependencies datasource="federated.4bb325a7a4f26badb5a60e7bef51">
-            <column caption="Valeur Étape 1" datatype="real" name="[Calculation_5527389850706019165]" role="measure" type="quantitative">
+            <column caption="Valeur Étape 1" datatype="real" name="[Calculation_5527389850706019165]" role="measure" type="quantitative" default-format="*#,##0.00&quot; $/kg&quot;">
               <calculation class="tableau" formula="MAX(IF [Step] = 1 THEN [Value] END)" />
             </column>
             <column-instance column="[Calculation_5527389850706019165]" derivation="User" name="[usr:Calculation_5527389850706019165:qk]" pivot="key" type="quantitative" />
@@ -1131,7 +1240,7 @@
             <datasource caption="Chaîne de valeur" name="federated.4bb325a7a4f26badb5a60e7bef51" />
           </datasources>
           <datasource-dependencies datasource="federated.4bb325a7a4f26badb5a60e7bef51">
-            <column caption="Valeur Étape 3" datatype="real" name="[Calculation_1083159539955979685]" role="measure" type="quantitative">
+            <column caption="Valeur Étape 3" datatype="real" name="[Calculation_1083159539955979685]" role="measure" type="quantitative" default-format="*#,##0&quot; $/kg&quot;">
               <calculation class="tableau" formula="MAX(IF [Step] = 3 THEN [Value] END)" />
             </column>
             <column-instance column="[Calculation_1083159539955979685]" derivation="User" name="[usr:Calculation_1083159539955979685:qk]" pivot="key" type="quantitative" />
@@ -1161,10 +1270,10 @@
             <datasource caption="Chaîne de valeur" name="federated.4bb325a7a4f26badb5a60e7bef51" />
           </datasources>
           <datasource-dependencies datasource="federated.4bb325a7a4f26badb5a60e7bef51">
-            <column caption="Valeur Étape 5" datatype="real" name="[Calculation_4134425657674509496]" role="measure" type="quantitative">
+            <column caption="Valeur Étape 5" datatype="real" name="[Calculation_4134425657674509496]" role="measure" type="quantitative" default-format="*0.00&quot; ¢&quot;">
               <calculation class="tableau" formula="MAX(IF [Step] = 5 THEN [Value] END)" />
             </column>
-            <column caption="Valeur Étape 4" datatype="real" name="[Calculation_9840739966539365683]" role="measure" type="quantitative">
+            <column caption="Valeur Étape 4" datatype="real" name="[Calculation_9840739966539365683]" role="measure" type="quantitative" default-format="*&quot;≈ &quot;0&quot; mg&quot;">
               <calculation class="tableau" formula="MAX(IF [Step] = 4 THEN [Value] END)" />
             </column>
             <column-instance column="[Calculation_4134425657674509496]" derivation="User" name="[usr:Calculation_4134425657674509496:qk]" pivot="key" type="quantitative" />
@@ -1196,7 +1305,7 @@
             <datasource caption="Chaîne de valeur" name="federated.4bb325a7a4f26badb5a60e7bef51" />
           </datasources>
           <datasource-dependencies datasource="federated.4bb325a7a4f26badb5a60e7bef51">
-            <column caption="Valeur Étape 6" datatype="real" name="[Calculation_4537345206963620840]" role="measure" type="quantitative">
+            <column caption="Valeur Étape 6" datatype="real" name="[Calculation_4537345206963620840]" role="measure" type="quantitative" default-format="*&quot;× &quot;0">
               <calculation class="tableau" formula="MAX(IF [Step] = 6 THEN [Value] END)" />
             </column>
             <column-instance column="[Calculation_4537345206963620840]" derivation="User" name="[usr:Calculation_4537345206963620840:qk]" pivot="key" type="quantitative" />
@@ -1276,16 +1385,16 @@
             <datasource caption="Mines IPIS" name="federated.91becb81d28066a606c4bf1e237c" />
           </datasources>
           <datasource-dependencies datasource="federated.91becb81d28066a606c4bf1e237c">
-            <column caption="Creuseurs Zones Armées" datatype="real" name="[Calculation_2688346700732919887]" role="measure" type="quantitative">
+            <column caption="Creuseurs Zones Armées" datatype="real" name="[Calculation_2688346700732919887]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="SUM(IF [Armed_Presence] THEN [Workers] END) / SUM([Workers])" />
             </column>
-            <column caption="Nb Sites" datatype="integer" name="[Calculation_2980534839406752084]" role="measure" type="quantitative">
+            <column caption="Nb Sites" datatype="integer" name="[Calculation_2980534839406752084]" role="measure" type="quantitative" default-format="n#,##0">
               <calculation class="tableau" formula="COUNTD([Site_ID])" />
             </column>
-            <column caption="% Sites Coltan Tracés" datatype="real" name="[Calculation_6949914709464632354]" role="measure" type="quantitative">
+            <column caption="% Sites Coltan Tracés" datatype="real" name="[Calculation_6949914709464632354]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="SUM(IIF([Is_Coltan] AND [Is_Traced], 1, 0)) / SUM(IIF([Is_Coltan], 1, 0))" />
             </column>
-            <column caption="% Sites Présence Armée" datatype="real" name="[Calculation_7153253109808173211]" role="measure" type="quantitative">
+            <column caption="% Sites Présence Armée" datatype="real" name="[Calculation_7153253109808173211]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="SUM(IIF([Armed_Presence], 1, 0)) / COUNT([Site_ID])" />
             </column>
             <column datatype="boolean" name="[Is_Coltan]" role="dimension" type="nominal" />

@@ -9,3 +9,6 @@ assets/backgrounds_png/_debug/
 # Système
 Thumbs.db
 .DS_Store
+
+# Journal de Hyper API (tableauhyperapi)
+hyperd*.log

@@ -16,3 +16,6 @@ hyperd*.log
 # Classeurs de référence enregistrés depuis Tableau (contiennent des identifiants de compte et de machine)
 tableau/reference_*.twb
 tableau/reference_*.twbx
+
+# Fichiers de récupération automatique de Tableau
+*.twbr

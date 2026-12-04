@@ -319,6 +319,10 @@ def field_instance(spec_field: str, I: dict) -> tuple[str, str, ET.Element]:
 
 
 def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
+    # Un champ non agrégé en infobulle doit passer par ATTR() (sinon avertissement dans la feuille)
+    spec = dict(spec)
+    spec["tooltip"] = [("attr:" + f.split(":", 1)[1]) if f.startswith("none:") else f
+                       for f in spec.get("tooltip", [])]
     ws = ET.SubElement(wss, "worksheet", {"name": spec["name"]})
     tbl = ET.SubElement(ws, "table")
     view = ET.SubElement(tbl, "view")

@@ -156,7 +156,7 @@
               <calculation class="tableau" formula="IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END" />
             </column>
             <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -198,7 +198,7 @@
               <calculation class="tableau" formula="11 - [Row]" />
             </column>
             <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -248,7 +248,7 @@
         <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND CONTAINS([Flow_View], &quot;miroir&quot;) AND [Is_Total] THEN [Qty_t] END)&#10;/ SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Qty_t] END)" />
       </column>
       <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -278,7 +278,7 @@
       <aliases enabled="yes" />
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -326,7 +326,7 @@
               <calculation class="tableau" formula="MAX(IF [Step] = 6 THEN [Value] END)" />
             </column>
             <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -354,7 +354,7 @@
       <aliases enabled="yes" />
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -434,7 +434,7 @@
               <calculation class="tableau" formula="SUM(IF [Armed_Presence] THEN [Workers] END) / SUM([Workers])" />
             </column>
             <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -483,7 +483,7 @@
               <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN {FIXED [Path_ID] : AVG([Y])} END" />
             </column>
             <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:18:14 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -663,14 +663,14 @@
             <column datatype="string" name="[Site_Name]" role="dimension" type="nominal" />
             <column datatype="integer" name="[Visit_Year]" role="dimension" type="ordinal" />
             <column datatype="real" name="[Workers]" role="measure" type="quantitative" />
+            <column-instance column="[Primary_Mineral]" derivation="Attribute" name="[attr:Primary_Mineral:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Province]" derivation="Attribute" name="[attr:Province:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Site_Name]" derivation="Attribute" name="[attr:Site_Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Visit_Year]" derivation="Attribute" name="[attr:Visit_Year:ok]" pivot="key" type="ordinal" />
             <column-instance column="[Latitude]" derivation="Avg" name="[avg:Latitude:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Longitude]" derivation="Avg" name="[avg:Longitude:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Primary_Mineral]" derivation="None" name="[none:Primary_Mineral:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
             <column-instance column="[Site_ID]" derivation="None" name="[none:Site_ID:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Site_Name]" derivation="None" name="[none:Site_Name:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Visit_Year]" derivation="None" name="[none:Visit_Year:ok]" pivot="key" type="ordinal" />
             <column-instance column="[Workers]" derivation="Sum" name="[sum:Workers:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
           <aggregation value="true" />
@@ -686,10 +686,10 @@
               <color column="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]" />
               <size column="[federated.91becb81d28066a606c4bf1e237c].[sum:Workers:qk]" />
               <lod column="[federated.91becb81d28066a606c4bf1e237c].[none:Site_ID:nk]" />
-              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Site_Name:nk]" />
-              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]" />
-              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]" />
-              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Visit_Year:ok]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Site_Name:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Province:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Primary_Mineral:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Visit_Year:ok]" />
             </encodings>
           </pane>
         </panes>
@@ -1020,15 +1020,15 @@
             <column datatype="real" name="[Value_t]" role="measure" type="quantitative" />
             <column datatype="real" name="[X]" role="measure" type="quantitative" />
             <column datatype="real" name="[Y]" role="measure" type="quantitative" />
+            <column-instance column="[Calculation_3745485147853072135]" derivation="Attribute" name="[attr:Calculation_3745485147853072135:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Source]" derivation="Attribute" name="[attr:Source:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Target]" derivation="Attribute" name="[attr:Target:nk]" pivot="key" type="nominal" />
             <column-instance column="[Value_t]" derivation="Avg" name="[avg:Value_t:qk]" pivot="key" type="quantitative" />
             <column-instance column="[X]" derivation="Avg" name="[avg:X:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Y]" derivation="Avg" name="[avg:Y:qk]" pivot="key" type="quantitative" />
-            <column-instance column="[Calculation_3745485147853072135]" derivation="None" name="[none:Calculation_3745485147853072135:nk]" pivot="key" type="nominal" />
             <column-instance column="[Calculation_5522010489696603769]" derivation="None" name="[none:Calculation_5522010489696603769:nk]" pivot="key" type="nominal" />
             <column-instance column="[Path_ID]" derivation="None" name="[none:Path_ID:nk]" pivot="key" type="nominal" />
             <column-instance column="[Point_Order]" derivation="None" name="[none:Point_Order:ok]" pivot="key" type="ordinal" />
-            <column-instance column="[Source]" derivation="None" name="[none:Source:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Target]" derivation="None" name="[none:Target:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
@@ -1043,10 +1043,10 @@
               <color column="[federated.57d8e34fec88524c1558ad7700b0].[none:Calculation_5522010489696603769:nk]" />
               <lod column="[federated.57d8e34fec88524c1558ad7700b0].[none:Path_ID:nk]" />
               <path column="[federated.57d8e34fec88524c1558ad7700b0].[none:Point_Order:ok]" />
-              <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[none:Source:nk]" />
-              <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[none:Target:nk]" />
+              <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[attr:Source:nk]" />
+              <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[attr:Target:nk]" />
               <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[avg:Value_t:qk]" />
-              <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[none:Calculation_3745485147853072135:nk]" />
+              <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[attr:Calculation_3745485147853072135:nk]" />
             </encodings>
           </pane>
         </panes>
@@ -1237,13 +1237,13 @@
             <column datatype="string" name="[Site_ID]" role="dimension" type="nominal" />
             <column datatype="string" name="[Site_Name]" role="dimension" type="nominal" />
             <column datatype="real" name="[Workers]" role="measure" type="quantitative" />
+            <column-instance column="[Armed_Actor_Type]" derivation="Attribute" name="[attr:Armed_Actor_Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Province]" derivation="Attribute" name="[attr:Province:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Site_Name]" derivation="Attribute" name="[attr:Site_Name:nk]" pivot="key" type="nominal" />
             <column-instance column="[Calculation_4383119797212128637]" derivation="Avg" name="[avg:Calculation_4383119797212128637:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Workers]" derivation="Avg" name="[avg:Workers:qk]" pivot="key" type="quantitative" />
-            <column-instance column="[Armed_Actor_Type]" derivation="None" name="[none:Armed_Actor_Type:nk]" pivot="key" type="nominal" />
             <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
             <column-instance column="[Site_ID]" derivation="None" name="[none:Site_ID:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Site_Name]" derivation="None" name="[none:Site_Name:nk]" pivot="key" type="nominal" />
             <column-instance column="[Workers]" derivation="Sum" name="[sum:Workers:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
           <aggregation value="true" />
@@ -1259,9 +1259,9 @@
               <color column="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]" />
               <size column="[federated.91becb81d28066a606c4bf1e237c].[sum:Workers:qk]" />
               <lod column="[federated.91becb81d28066a606c4bf1e237c].[none:Site_ID:nk]" />
-              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Site_Name:nk]" />
-              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]" />
-              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Armed_Actor_Type:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Site_Name:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Province:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Armed_Actor_Type:nk]" />
             </encodings>
           </pane>
         </panes>

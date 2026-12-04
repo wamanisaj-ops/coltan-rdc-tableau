@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>04 · Enjeux & Mines</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .body-grid { grid-template-columns: 814px 542px; grid-template-rows: 684px; }
+    .right-col { display: grid; grid-template-rows: 332px 332px; gap: var(--gutter); min-height: 0; }
+    .stack { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; margin: 0 var(--card-pad) var(--card-pad); }
+    .stack > .zone { margin: 0; }
+    .legend-zone { flex: 0 0 32px; }
+  </style>
+</head>
+<body data-page="4">
+
+  <header class="page-header">
+    <div>
+      <h1>Creuseurs, groupes armés et <span class="gold">traçabilité</span></h1>
+      <div class="subtitle">Sites miniers artisanaux de l'est de la RDC : taille, présence armée et couverture des systèmes de traçabilité</div>
+    </div>
+    <div class="badges"></div>
+  </header>
+
+  <main class="body-grid">
+    <section class="card">
+      <header class="card-head">
+        <div class="titles"><span class="marker"></span>
+          <div><h2>Taille des sites et présence armée</h2><div class="hint">Chaque bulle = un site · taille = nombre de creuseurs · couleur = statut de traçabilité</div></div>
+        </div>
+        <span class="icon" data-icon="users"></span>
+      </header>
+      <div class="stack">
+        <div class="zone" data-zone="p4_bubbles" data-type="Graphique" data-label="Graphique à bulles (ipis_mines_rdc.csv)"></div>
+        <div class="zone legend-zone" data-zone="p4_bubbles_legend" data-type="Légende" data-label="Légende couleur / taille"></div>
+      </div>
+    </section>
+
+    <div class="right-col">
+      <section class="card">
+        <header class="card-head">
+          <div class="titles"><span class="marker"></span>
+            <div><h2>Synthèse factuelle</h2><div class="hint">Ce que disent les données</div></div>
+          </div>
+          <span class="icon" data-icon="shield"></span>
+        </header>
+        <div class="zone" data-zone="p4_summary" data-type="Texte" data-label="Synthèse (texte dynamique + mini-KPIs)"></div>
+      </section>
+      <section class="card">
+        <header class="card-head">
+          <div class="titles"><span class="marker"></span>
+            <div><h2>Méthodologie & limites</h2><div class="hint">Sources ouvertes et zones d'ombre</div></div>
+          </div>
+          <span class="icon" data-icon="info"></span>
+        </header>
+        <div class="source-chips">
+          <span class="chip"><span data-icon="database"></span>USGS</span>
+          <span class="chip"><span data-icon="pin"></span>IPIS</span>
+          <span class="chip"><span data-icon="flow"></span>UN Comtrade</span>
+          <span class="chip"><span data-icon="book"></span>CTCPM</span>
+          <span class="chip" style="border-color:var(--earth-a40);color:#E58A66"><span data-icon="alert" style="color:#E58A66"></span>Commerce informel</span>
+        </div>
+        <div class="zone" data-zone="p4_method" data-type="Texte" data-label="Texte méthodologique et limites"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>01 · Poids Mondial</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .body-grid { grid-template-columns: 746px 610px; grid-template-rows: 115px 549px; }
+    .kpi-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 329px); gap: var(--gutter); }
+    .right-col { display: grid; grid-template-rows: 265px 264px; gap: var(--gutter); min-height: 0; }
+    .waffle-square { flex: 0 0 191px; }
+  </style>
+</head>
+<body data-page="1">
+
+  <header class="page-header">
+    <div>
+      <h1>Le <span class="gold">coltan</span> congolais, poids lourd mondial</h1>
+      <div class="subtitle">Part de la RD Congo dans la production minière de tantale et géographie des sites artisanaux de l'Est</div>
+    </div>
+    <div class="badges"></div>
+  </header>
+
+  <main class="body-grid">
+    <div class="kpi-row">
+      <section class="card kpi hero">
+        <div class="kpi-label"><span data-icon="globe"></span>Part de la production mondiale</div>
+        <div class="zone" data-zone="p1_kpi_1" data-type="KPI" data-label="Part RDC dans la production mondiale (%) + variation"></div>
+      </section>
+      <section class="card kpi">
+        <div class="kpi-label"><span data-icon="weight"></span>Production annuelle RDC</div>
+        <div class="zone" data-zone="p1_kpi_2" data-type="KPI" data-label="Production RDC (t de tantale) + variation"></div>
+      </section>
+      <section class="card kpi">
+        <div class="kpi-label"><span data-icon="value"></span>Valeur des exports déclarés</div>
+        <div class="zone" data-zone="p1_kpi_3" data-type="KPI" data-label="Valeur des exports déclarés par la RDC, HS 261590 (M USD, drc_exports.csv) + variation"></div>
+      </section>
+      <section class="card kpi">
+        <div class="kpi-label"><span data-icon="mine"></span>Sites artisanaux recensés</div>
+        <div class="zone" data-zone="p1_kpi_4" data-type="KPI" data-label="Nombre de sites miniers IPIS"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <header class="card-head">
+        <div class="titles"><span class="marker"></span>
+          <div><h2>Les sites miniers de l'Est</h2><div class="hint">Sites artisanaux de l'est de la RDC — état à la dernière visite IPIS</div></div>
+        </div>
+        <span class="icon" data-icon="pin"></span>
+      </header>
+      <div class="zone" data-zone="p1_map" data-type="Carte" data-label="Carte Mapbox sombre des sites (ipis_mines_rdc.csv)"></div>
+    </section>
+
+    <div class="right-col">
+      <section class="card">
+        <header class="card-head">
+          <div class="titles"><span class="marker"></span>
+            <div><h2>Le poids de la RDC, carré par carré</h2><div class="hint">Chaque carré = 1 % de la production mondiale de tantale</div></div>
+          </div>
+          <span class="icon" data-icon="grid"></span>
+        </header>
+        <div class="zone-row">
+          <div class="zone waffle-square" data-zone="p1_waffle" data-type="Graphique" data-label="Waffle 10x10 (waffle_grid.csv)"></div>
+          <div class="zone" data-zone="p1_waffle_legend" data-type="Texte" data-label="Part RDC en grand + légende RDC / Reste du monde"></div>
+        </div>
+      </section>
+      <section class="card">
+        <header class="card-head">
+          <div class="titles"><span class="marker"></span>
+            <div><h2>Top 5 des pays producteurs</h2><div class="hint">Production minière de tantale, tonnes de Ta contenu</div></div>
+          </div>
+          <span class="icon" data-icon="bars"></span>
+        </header>
+        <div class="zone" data-zone="p1_top5" data-type="Graphique" data-label="Barres horizontales arrondies (world_production.csv)"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="shell.js"></script>
+</body>
+</html>

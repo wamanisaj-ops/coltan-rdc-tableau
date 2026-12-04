@@ -1,0 +1,7 @@
+Year,Step,Stage,Value,Unit,Source,Note,Data_Status
+2024,1,Export déclaré RDC,24.48,USD/kg de concentré,"UN Comtrade 2024, HS 261590, exports déclarés par la RDC",,source
+2024,2,Minerai sur le marché (tantalite),167.0,USD/kg de Ta2O5 contenu,USGS Mineral Commodity Summaries 2026,Prix moyen annuel,source
+2024,3,Tantale brut ou en poudre,390.2,USD/kg de tantale,"UN Comtrade 2024, HS 810320, valeur unitaire des importations des États-Unis",Indicateur du prix du tantale transformé (pas un cours officiel),source
+2024,4,Tantale dans un smartphone,20.0,mg par appareil,"Université de Plymouth (2019), rapporté par NotebookCheck","Un seul iPhone analysé : ordre de grandeur, non représentatif",estimation
+2024,5,Valeur du tantale d'un smartphone,0.78,centimes USD par appareil,Calcul : teneur (étape 4) × prix du tantale brut (étape 3),Ordre de grandeur,estimation
+2024,6,Multiplicateur export → tantale brut,15.9,× (USD/kg de produit),Calcul : étape 3 ÷ étape 1,Compare le prix au kg de deux produits différents (concentré vs métal),source

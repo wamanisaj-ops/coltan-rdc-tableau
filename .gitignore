@@ -1,0 +1,11 @@
+# Environnement Python (recréable : uv venv + requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+
+# Rendus de contrôle (régénérés par scripts/03_render_backgrounds.py)
+assets/backgrounds_png/_debug/
+
+# Système
+Thumbs.db
+.DS_Store

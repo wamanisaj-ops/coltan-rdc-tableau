@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>03 · Chaîne de Valeur</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .body-grid { grid-template-columns: 1376px; grid-template-rows: 465px 199px; }
+    .value-row { display: grid; grid-template-columns: repeat(4, 329px); gap: var(--gutter); min-height: 0; }
+    /* chevrons centrés dans les gouttières de la rangée basse (repère : .body-grid) */
+    .chevron { top: 574px; }
+  </style>
+</head>
+<body data-page="3">
+
+  <header class="page-header">
+    <div>
+      <h1>De la mine au <span class="gold">smartphone</span></h1>
+      <div class="subtitle">Où part le tantale extrait en RD Congo, et à quel maillon de la chaîne se crée sa valeur</div>
+    </div>
+    <div class="badges"></div>
+  </header>
+
+  <main class="body-grid">
+    <section class="card">
+      <header class="card-head">
+        <div class="titles"><span class="marker"></span>
+          <div><h2>Flux mondiaux du tantale congolais</h2><div class="hint">Tonnes de concentré · exports déclarés par la RDC (UN Comtrade) → destination → usages finaux (répartition mondiale USGS 2020)</div></div>
+        </div>
+        <span class="icon" data-icon="flow"></span>
+      </header>
+      <div class="zone" data-zone="p3_sankey" data-type="Graphique" data-label="Sankey polygones (trade_sankey.csv)"></div>
+    </section>
+
+    <div class="value-row">
+      <section class="card kpi">
+        <div class="kpi-label"><span data-icon="mine"></span>Export déclaré · prix au kilo</div>
+        <div class="zone" data-zone="p3_value_mine" data-type="KPI" data-label="Valeur unitaire des exports déclarés par la RDC (USD/kg de concentré, drc_exports.csv)"></div>
+      </section>
+      <section class="card kpi">
+        <div class="kpi-label"><span data-icon="factory"></span>Tantale brut · prix au kilo</div>
+        <div class="zone" data-zone="p3_value_refined" data-type="KPI" data-label="Valeur unitaire des imports US de tantale brut / poudre, HS 810320 (value_chain.csv, étape 3)"></div>
+      </section>
+      <section class="card kpi">
+        <div class="kpi-label"><span data-icon="phone"></span>Dans un smartphone</div>
+        <div class="zone" data-zone="p3_value_phone" data-type="KPI" data-label="Teneur en tantale d'un smartphone (~20 mg) et sa valeur (value_chain.csv, étapes 4-5)"></div>
+      </section>
+      <section class="card kpi hero">
+        <div class="kpi-label"><span data-icon="scale"></span>Multiplicateur de valeur</div>
+        <div class="zone" data-zone="p3_value_ratio" data-type="KPI" data-label="Multiplicateur export déclaré → tantale brut (×N, value_chain.csv étape 6) + phrase de lecture"></div>
+      </section>
+    </div>
+
+    <span class="chevron" style="left:329px" data-icon="chevron"></span>
+    <span class="chevron" style="left:678px" data-icon="chevron"></span>
+    <span class="chevron" style="left:1027px" data-icon="chevron"></span>
+  </main>
+
+  <script src="shell.js"></script>
+</body>
+</html>

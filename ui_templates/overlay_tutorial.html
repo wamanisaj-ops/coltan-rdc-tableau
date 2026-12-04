@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Overlay · Mode guidé</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Fond transparent : exporté en PNG avec canal alpha (omit_background) */
+    html, body { background: transparent !important; }
+    #stage { position: absolute; inset: 0; }
+    svg.layer { position: absolute; inset: 0; width: 1440px; height: 900px; overflow: visible; }
+    .callout {
+      position: absolute;
+      padding: 12px 14px 13px;
+      background: rgba(36, 30, 23, 0.97);
+      border: 1px solid var(--gold-a32);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .callout .head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .callout .num {
+      width: 20px; height: 20px; flex: 0 0 20px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font: 700 11px/1 var(--font-tech);
+      color: #17120A;
+      background: var(--accent-gold-light);
+    }
+    .callout .title { font: 600 13px/18px var(--font-ui); color: var(--accent-gold-light); }
+    .callout .text { font: 400 12px/17px var(--font-ui); color: var(--text-primary); }
+    .callout .text em { font-style: normal; color: var(--accent-gold-light); font-weight: 600; }
+    .marker-badge {
+      position: absolute;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font: 700 12px/1 var(--font-tech);
+      color: #17120A;
+      background: var(--accent-gold-light);
+      border: 2px solid #0F1012;
+    }
+    .guide-title { /* bandeau opaque : masque le H1 de la page sous l'overlay */
+      position: absolute;
+      left: 0; top: 68px;
+      width: 1440px; height: 98px;
+      padding: 0 32px 22px;
+      display: flex; align-items: flex-end; gap: 12px;
+      background: linear-gradient(180deg, rgba(15, 16, 18, 0.97) 80%, rgba(15, 16, 18, 0));
+    }
+    .guide-title .label { font: 600 28px/34px var(--font-display); color: var(--text-primary); letter-spacing: 0.02em; }
+    .guide-title .pill {
+      height: 26px; padding: 0 12px;
+      display: flex; align-items: center;
+      border-radius: var(--radius-pill);
+      font: 600 11px/1 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase;
+      color: #17120A; background: var(--accent-gold-light);
+    }
+    #error { position: absolute; left: 40px; top: 40px; font: 600 16px var(--font-ui); color: #E58A66; }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <script src="zones.js" onerror="window.ZONES = null"></script>
+  <script>
+  /* --------------------------------------------------------------------
+     Callouts par page.
+       targets : zones mises en lumière (union)
+       box     : position du callout — ref (zone), ax/ay (fraction 0–1 de la
+                 zone de référence), dx/dy (décalage px), w (largeur)
+       arrow   : [côté de départ du callout, côté d'arrivée sur la cible]
+                 côtés : top | bottom | left | right — null = pas de flèche
+     -------------------------------------------------------------------- */
+  const SHARED = {
+    targets: ["btn_filters", "btn_help"],
+    title: "Filtres & aide",
+    text: "<em>Filtres</em> ouvre le panneau année / province / minerai. Cliquez de nouveau sur <em>Aide</em> pour fermer ce guide.",
+    box: { ref: "btn_help", ax: 1, ay: 1, dx: -300, dy: 44, w: 300 },
+    arrow: ["top", "bottom"],
+  };
+
+  const PAGES = {
+    1: { title: "Lire la vue d'ensemble", callouts: [
+      { targets: ["nav_tab_1", "nav_tab_2", "nav_tab_3", "nav_tab_4"], title: "4 chapitres",
+        text: "Naviguez entre les pages : poids mondial, production, chaîne de valeur, enjeux humains.",
+        box: { ref: "nav_tab_3", ax: 0, ay: 1, dx: 0, dy: 44, w: 290 }, arrow: ["top", "bottom"] },
+      { targets: ["p1_kpi_1", "p1_kpi_2", "p1_kpi_3", "p1_kpi_4"], title: "Chiffres clés",
+        text: "Valeurs de l'année sélectionnée. <em>▲ / ▼</em> : variation par rapport à l'année précédente.",
+        box: { ref: "p1_map", ax: 0, ay: 0, dx: 24, dy: 26, w: 300 }, arrow: ["top", "bottom"] },
+      { targets: ["p1_map"], title: "Carte des sites",
+        text: "Chaque point est un site minier artisanal. <em>Taille</em> = nombre de creuseurs, <em>couleur</em> = ingérence armée et traçabilité. Survolez pour le détail.",
+        box: { ref: "p1_map", ax: 0, ay: 1, dx: 24, dy: -128, w: 330 }, arrow: null },
+      { targets: ["p1_waffle"], title: "Waffle 10 × 10",
+        text: "100 carrés = la production mondiale. Les carrés <em>dorés</em> représentent la part de la RDC.",
+        box: { ref: "p1_waffle_legend", ax: 0, ay: 0, dx: 24, dy: 18, w: 300 }, arrow: ["left", "right"] },
+      { targets: ["p1_top5"], title: "Classement",
+        text: "Top 5 des producteurs. Cliquez sur une barre pour filtrer la page.",
+        box: { ref: "p1_top5", ax: 1, ay: 1, dx: -284, dy: -86, w: 270 }, arrow: null },
+    ]},
+    2: { title: "Lire la production", callouts: [
+      { targets: ["p2_timeline"], title: "Vingt ans de production",
+        text: "L'aire dorée suit la RDC, l'aire sombre le reste du monde. Les <em>lignes verticales</em> marquent les jalons : smartphones, Dodd-Frank, pic 2018, Rubaya.",
+        box: { ref: "p2_timeline", ax: 0, ay: 0, dx: 24, dy: 24, w: 360 }, arrow: null },
+      { targets: ["p2_donut_province"], title: "Par province",
+        text: "Production officielle de coltan en 2025 par province (CTCPM). Le Nord-Kivu, en partie sous contrôle du M23, n'y pèse presque plus rien.",
+        box: { ref: "p2_donut_province", ax: 0, ay: 0, dx: -340, dy: 30, w: 290 }, arrow: ["right", "left"] },
+      { targets: ["p2_donut_mode"], title: "Mode d'extraction",
+        text: "Part artisanale vs industrielle de la production de coltan (CTCPM 2025).",
+        box: { ref: "p2_donut_mode", ax: 0, ay: 0, dx: -340, dy: 50, w: 290 }, arrow: ["right", "left"] },
+      { targets: ["p2_narrative"], title: "À retenir",
+        text: "Le résumé s'adapte à la période et aux filtres choisis.",
+        box: { ref: "p2_narrative", ax: 0, ay: 0, dx: -340, dy: -8, w: 290 }, arrow: ["right", "left"] },
+    ]},
+    3: { title: "Lire la chaîne de valeur", callouts: [
+      { targets: ["p3_sankey"], title: "Flux du tantale",
+        text: "De gauche à droite : exports déclarés par la RDC, pays de destination, usages finaux (répartition mondiale USGS). <em>Épaisseur</em> = tonnes de concentré.",
+        box: { ref: "p3_sankey", ax: 0.5, ay: 0, dx: -190, dy: 24, w: 380 }, arrow: null },
+      { targets: ["p3_value_mine", "p3_value_refined", "p3_value_phone", "p3_value_ratio"], title: "Où se crée la valeur",
+        text: "Prix au kilo à chaque maillon : de l'export déclaré au tantale raffiné, jusqu'au produit fini.",
+        box: { ref: "p3_sankey", ax: 0.5, ay: 1, dx: -170, dy: -112, w: 340 }, arrow: ["bottom", "top"] },
+    ]},
+    4: { title: "Lire les enjeux humains", callouts: [
+      { targets: ["p4_bubbles"], title: "Un site = une bulle",
+        text: "<em>Taille</em> = nombre de creuseurs. <em>Couleur</em> = statut de traçabilité. Les sites en <em>terre cuite</em> signalent une ingérence armée sans traçabilité.",
+        box: { ref: "p4_bubbles", ax: 0, ay: 0, dx: 24, dy: 24, w: 360 }, arrow: null },
+      { targets: ["p4_bubbles_legend"], title: "Légende",
+        text: "Couleurs et tailles de bulles.",
+        box: { ref: "p4_bubbles_legend", ax: 0, ay: 0, dx: 24, dy: -110, w: 240 }, arrow: ["bottom", "top"] },
+      { targets: ["p4_summary"], title: "Synthèse",
+        text: "Les chiffres essentiels, recalculés selon les filtres.",
+        box: { ref: "p4_summary", ax: 0, ay: 0, dx: -330, dy: 40, w: 280 }, arrow: ["right", "left"] },
+      { targets: ["p4_method"], title: "Méthodologie",
+        text: "Sources, couverture des données et limites liées au commerce informel.",
+        box: { ref: "p4_method", ax: 0, ay: 0, dx: -330, dy: 30, w: 280 }, arrow: ["right", "left"] },
+    ]},
+  };
+
+  const PAD = 6;
+  const GOLD = "#E8B85A";
+
+  function union(ids, zones) {
+    const rs = ids.map((id) => zones[id]).filter(Boolean);
+    const x = Math.min(...rs.map((r) => r.x)), y = Math.min(...rs.map((r) => r.y));
+    return { x, y, w: Math.max(...rs.map((r) => r.x + r.w)) - x, h: Math.max(...rs.map((r) => r.y + r.h)) - y };
+  }
+  const grow = (r, p) => ({ x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p });
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function sidePoint(r, side, toward) {
+    switch (side) {
+      case "top": return { x: clamp(toward.x, r.x + 16, r.x + r.w - 16), y: r.y };
+      case "bottom": return { x: clamp(toward.x, r.x + 16, r.x + r.w - 16), y: r.y + r.h };
+      case "left": return { x: r.x, y: clamp(toward.y, r.y + 16, r.y + r.h - 16) };
+      default: return { x: r.x + r.w, y: clamp(toward.y, r.y + 16, r.y + r.h - 16) };
+    }
+  }
+  const NORMAL = { top: [0, -1], bottom: [0, 1], left: [-1, 0], right: [1, 0] };
+
+  function render(pageNum, zones) {
+    const stage = document.getElementById("stage");
+    const page = PAGES[pageNum];
+    const callouts = [...page.callouts, SHARED];
+    const rects = callouts.map((c) => grow(union(c.targets, zones), PAD));
+
+    // 1. voile + découpes + contours
+    const holes = rects.map((r) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="12" fill="black"/>`).join("");
+    const outlines = rects.map((r) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="12" fill="none" stroke="${GOLD}" stroke-width="1.5" stroke-dasharray="6 5"/>`).join("");
+    stage.insertAdjacentHTML("beforeend", `
+      <svg class="layer" viewBox="0 0 1440 900">
+        <defs><mask id="m"><rect width="1440" height="900" fill="white"/>${holes}</mask></defs>
+        <rect width="1440" height="900" fill="rgba(15,16,18,0.72)" mask="url(#m)"/>
+        ${outlines}
+      </svg>`);
+
+    // 2. titre du guide
+    stage.insertAdjacentHTML("beforeend",
+      `<div class="guide-title"><span class="pill">Mode guidé</span><span class="label">${page.title}</span></div>`);
+
+    // 3. badges numérotés + callouts
+    callouts.forEach((c, i) => {
+      const r = rects[i];
+      stage.insertAdjacentHTML("beforeend",
+        `<div class="marker-badge" style="left:${r.x - 10}px; top:${r.y - 10}px">${i + 1}</div>`);
+      const ref = zones[c.box.ref];
+      const x = Math.round(ref.x + ref.w * c.box.ax + c.box.dx);
+      const y = Math.round(ref.y + ref.h * c.box.ay + c.box.dy);
+      stage.insertAdjacentHTML("beforeend", `
+        <div class="callout" data-i="${i}" style="left:${x}px; top:${y}px; width:${c.box.w}px">
+          <div class="head"><span class="num">${i + 1}</span><span class="title">${c.title}</span></div>
+          <div class="text">${c.text}</div>
+        </div>`);
+    });
+
+    // 4. flèches (après mesure de la hauteur réelle des callouts)
+    let paths = "";
+    callouts.forEach((c, i) => {
+      if (!c.arrow) return;
+      const el = stage.querySelector(`.callout[data-i="${i}"]`);
+      const b = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+      const t = rects[i];
+      const tc = { x: t.x + t.w / 2, y: t.y + t.h / 2 };
+      const start = sidePoint(b, c.arrow[0], tc);
+      const end = sidePoint(t, c.arrow[1], start);
+      const d = Math.hypot(end.x - start.x, end.y - start.y) * 0.45;
+      const [n1x, n1y] = NORMAL[c.arrow[0]], [n2x, n2y] = NORMAL[c.arrow[1]];
+      const endIn = { x: end.x + n2x * 6, y: end.y + n2y * 6 }; // pointe juste au bord de la cible
+      paths += `<path d="M${start.x},${start.y} C${start.x + n1x * d},${start.y + n1y * d} ${endIn.x + n2x * d},${endIn.y + n2y * d} ${endIn.x},${endIn.y}"
+        fill="none" stroke="${GOLD}" stroke-width="2" stroke-linecap="round" marker-end="url(#ah)"/>
+        <circle cx="${start.x}" cy="${start.y}" r="3.5" fill="${GOLD}"/>`;
+    });
+    stage.insertAdjacentHTML("beforeend", `
+      <svg class="layer" viewBox="0 0 1440 900" style="z-index:5">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="${GOLD}"/></marker></defs>
+        ${paths}
+      </svg>`);
+  }
+
+  (function init() {
+    const pageNum = Number(new URLSearchParams(location.search).get("page") || 1);
+    if (!window.ZONES || !window.ZONES[pageNum]) {
+      document.getElementById("stage").innerHTML =
+        '<div id="error">zones.js manquant : lancer d\'abord scripts/03_render_backgrounds.py</div>';
+    } else {
+      render(pageNum, window.ZONES[pageNum]);
+    }
+    document.fonts.ready.then(() => { document.body.dataset.ready = "1"; });
+  })();
+  </script>
+</body>
+</html>

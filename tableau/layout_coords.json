@@ -1,0 +1,487 @@
+{
+  "page1": [
+    {
+      "id": "nav_tab_1",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 1 (Poids Mondial)",
+      "x": 276,
+      "y": 16,
+      "w": 152,
+      "h": 36
+    },
+    {
+      "id": "nav_tab_2",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 2 (Production)",
+      "x": 434,
+      "y": 16,
+      "w": 136,
+      "h": 36
+    },
+    {
+      "id": "nav_tab_3",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 3 (Chaîne de Valeur)",
+      "x": 576,
+      "y": 16,
+      "w": 172,
+      "h": 36
+    },
+    {
+      "id": "nav_tab_4",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 4 (Enjeux & Mines)",
+      "x": 754,
+      "y": 16,
+      "w": 160,
+      "h": 36
+    },
+    {
+      "id": "btn_filters",
+      "type": "Bouton DZV",
+      "label": "Bascule du paramètre [Afficher Filtres]",
+      "x": 1214,
+      "y": 16,
+      "w": 96,
+      "h": 36
+    },
+    {
+      "id": "btn_help",
+      "type": "Bouton DZV",
+      "label": "Bascule du paramètre [Afficher Aide] (au-dessus de l'overlay)",
+      "x": 1320,
+      "y": 16,
+      "w": 88,
+      "h": 36
+    },
+    {
+      "id": "p1_kpi_1",
+      "type": "KPI",
+      "label": "Part RDC dans la production mondiale (%) + variation",
+      "x": 53,
+      "y": 215,
+      "w": 287,
+      "h": 47
+    },
+    {
+      "id": "p1_kpi_2",
+      "type": "KPI",
+      "label": "Production RDC (t de tantale) + variation",
+      "x": 402,
+      "y": 215,
+      "w": 287,
+      "h": 47
+    },
+    {
+      "id": "p1_kpi_3",
+      "type": "KPI",
+      "label": "Valeur des exports déclarés par la RDC, HS 261590 (M USD, drc_exports.csv) + variation",
+      "x": 751,
+      "y": 215,
+      "w": 287,
+      "h": 47
+    },
+    {
+      "id": "p1_kpi_4",
+      "type": "KPI",
+      "label": "Nombre de sites miniers IPIS",
+      "x": 1100,
+      "y": 215,
+      "w": 287,
+      "h": 47
+    },
+    {
+      "id": "p1_map",
+      "type": "Carte",
+      "label": "Carte Mapbox sombre des sites (ipis_mines_rdc.csv)",
+      "x": 49,
+      "y": 358,
+      "w": 712,
+      "h": 475
+    },
+    {
+      "id": "p1_waffle",
+      "type": "Graphique",
+      "label": "Waffle 10x10 (waffle_grid.csv)",
+      "x": 815,
+      "y": 358,
+      "w": 191,
+      "h": 191
+    },
+    {
+      "id": "p1_waffle_legend",
+      "type": "Texte",
+      "label": "Part RDC en grand + légende RDC / Reste du monde",
+      "x": 1026,
+      "y": 358,
+      "w": 365,
+      "h": 191
+    },
+    {
+      "id": "p1_top5",
+      "type": "Graphique",
+      "label": "Barres horizontales arrondies (world_production.csv)",
+      "x": 815,
+      "y": 643,
+      "w": 576,
+      "h": 190
+    },
+    {
+      "id": "dzv_filters_panel",
+      "type": "Conteneur DZV",
+      "label": "Panneau Filtres flottant (visible si [Afficher Filtres] = Vrai)",
+      "x": 1088,
+      "y": 76,
+      "w": 320,
+      "h": 440
+    },
+    {
+      "id": "dzv_help_overlay",
+      "type": "Image DZV",
+      "label": "Image overlay_tutorial_pN.png (visible si [Afficher Aide] = Vrai)",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    }
+  ],
+  "page2": [
+    {
+      "id": "nav_tab_1",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 1 (Poids Mondial)",
+      "x": 276,
+      "y": 16,
+      "w": 152,
+      "h": 36
+    },
+    {
+      "id": "nav_tab_2",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 2 (Production)",
+      "x": 434,
+      "y": 16,
+      "w": 136,
+      "h": 36
+    },
+    {
+      "id": "nav_tab_3",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 3 (Chaîne de Valeur)",
+      "x": 576,
+      "y": 16,
+      "w": 172,
+      "h": 36
+    },
+    {
+      "id": "nav_tab_4",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 4 (Enjeux & Mines)",
+      "x": 754,
+      "y": 16,
+      "w": 160,
+      "h": 36
+    },
+    {
+      "id": "btn_filters",
+      "type": "Bouton DZV",
+      "label": "Bascule du paramètre [Afficher Filtres]",
+      "x": 1214,
+      "y": 16,
+      "w": 96,
+      "h": 36
+    },
+    {
+      "id": "btn_help",
+      "type": "Bouton DZV",
+      "label": "Bascule du paramètre [Afficher Aide] (au-dessus de l'overlay)",
+      "x": 1320,
+      "y": 16,
+      "w": 88,
+      "h": 36
+    },
+    {
+      "id": "p2_timeline",
+      "type": "Graphique",
+      "label": "Aire lissée 20 ans + lignes de référence (world_production.csv, key_events.csv)",
+      "x": 49,
+      "y": 223,
+      "w": 847,
+      "h": 610
+    },
+    {
+      "id": "p2_donut_province",
+      "type": "Graphique",
+      "label": "Donut production de coltan par province (coltan_production_mode.csv)",
+      "x": 950,
+      "y": 223,
+      "w": 441,
+      "h": 176
+    },
+    {
+      "id": "p2_donut_mode",
+      "type": "Graphique",
+      "label": "Donut artisanal vs industriel (coltan_production_mode.csv)",
+      "x": 950,
+      "y": 493,
+      "w": 441,
+      "h": 176
+    },
+    {
+      "id": "p2_narrative",
+      "type": "Texte",
+      "label": "Encart narratif (texte dynamique)",
+      "x": 950,
+      "y": 763,
+      "w": 441,
+      "h": 70
+    },
+    {
+      "id": "dzv_filters_panel",
+      "type": "Conteneur DZV",
+      "label": "Panneau Filtres flottant (visible si [Afficher Filtres] = Vrai)",
+      "x": 1088,
+      "y": 76,
+      "w": 320,
+      "h": 440
+    },
+    {
+      "id": "dzv_help_overlay",
+      "type": "Image DZV",
+      "label": "Image overlay_tutorial_pN.png (visible si [Afficher Aide] = Vrai)",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    }
+  ],
+  "page3": [
+    {
+      "id": "nav_tab_1",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 1 (Poids Mondial)",
+      "x": 276,
+      "y": 16,
+      "w": 152,
+      "h": 36
+    },
+    {
+      "id": "nav_tab_2",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 2 (Production)",
+      "x": 434,
+      "y": 16,
+      "w": 136,
+      "h": 36
+    },
+    {
+      "id": "nav_tab_3",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 3 (Chaîne de Valeur)",
+      "x": 576,
+      "y": 16,
+      "w": 172,
+      "h": 36
+    },
+    {
+      "id": "nav_tab_4",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 4 (Enjeux & Mines)",
+      "x": 754,
+      "y": 16,
+      "w": 160,
+      "h": 36
+    },
+    {
+      "id": "btn_filters",
+      "type": "Bouton DZV",
+      "label": "Bascule du paramètre [Afficher Filtres]",
+      "x": 1214,
+      "y": 16,
+      "w": 96,
+      "h": 36
+    },
+    {
+      "id": "btn_help",
+      "type": "Bouton DZV",
+      "label": "Bascule du paramètre [Afficher Aide] (au-dessus de l'overlay)",
+      "x": 1320,
+      "y": 16,
+      "w": 88,
+      "h": 36
+    },
+    {
+      "id": "p3_sankey",
+      "type": "Graphique",
+      "label": "Sankey polygones (trade_sankey.csv)",
+      "x": 49,
+      "y": 223,
+      "w": 1342,
+      "h": 391
+    },
+    {
+      "id": "p3_value_mine",
+      "type": "KPI",
+      "label": "Valeur unitaire des exports déclarés par la RDC (USD/kg de concentré, drc_exports.csv)",
+      "x": 53,
+      "y": 700,
+      "w": 287,
+      "h": 131
+    },
+    {
+      "id": "p3_value_refined",
+      "type": "KPI",
+      "label": "Valeur unitaire des imports US de tantale brut / poudre, HS 810320 (value_chain.csv, étape 3)",
+      "x": 402,
+      "y": 700,
+      "w": 287,
+      "h": 131
+    },
+    {
+      "id": "p3_value_phone",
+      "type": "KPI",
+      "label": "Teneur en tantale d'un smartphone (~20 mg) et sa valeur (value_chain.csv, étapes 4-5)",
+      "x": 751,
+      "y": 700,
+      "w": 287,
+      "h": 131
+    },
+    {
+      "id": "p3_value_ratio",
+      "type": "KPI",
+      "label": "Multiplicateur export déclaré → tantale brut (×N, value_chain.csv étape 6) + phrase de lecture",
+      "x": 1100,
+      "y": 700,
+      "w": 287,
+      "h": 131
+    },
+    {
+      "id": "dzv_filters_panel",
+      "type": "Conteneur DZV",
+      "label": "Panneau Filtres flottant (visible si [Afficher Filtres] = Vrai)",
+      "x": 1088,
+      "y": 76,
+      "w": 320,
+      "h": 440
+    },
+    {
+      "id": "dzv_help_overlay",
+      "type": "Image DZV",
+      "label": "Image overlay_tutorial_pN.png (visible si [Afficher Aide] = Vrai)",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    }
+  ],
+  "page4": [
+    {
+      "id": "nav_tab_1",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 1 (Poids Mondial)",
+      "x": 276,
+      "y": 16,
+      "w": 152,
+      "h": 36
+    },
+    {
+      "id": "nav_tab_2",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 2 (Production)",
+      "x": 434,
+      "y": 16,
+      "w": 136,
+      "h": 36
+    },
+    {
+      "id": "nav_tab_3",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 3 (Chaîne de Valeur)",
+      "x": 576,
+      "y": 16,
+      "w": 172,
+      "h": 36
+    },
+    {
+      "id": "nav_tab_4",
+      "type": "Navigation",
+      "label": "Bouton de navigation vers la page 4 (Enjeux & Mines)",
+      "x": 754,
+      "y": 16,
+      "w": 160,
+      "h": 36
+    },
+    {
+      "id": "btn_filters",
+      "type": "Bouton DZV",
+      "label": "Bascule du paramètre [Afficher Filtres]",
+      "x": 1214,
+      "y": 16,
+      "w": 96,
+      "h": 36
+    },
+    {
+      "id": "btn_help",
+      "type": "Bouton DZV",
+      "label": "Bascule du paramètre [Afficher Aide] (au-dessus de l'overlay)",
+      "x": 1320,
+      "y": 16,
+      "w": 88,
+      "h": 36
+    },
+    {
+      "id": "p4_bubbles",
+      "type": "Graphique",
+      "label": "Graphique à bulles (ipis_mines_rdc.csv)",
+      "x": 49,
+      "y": 223,
+      "w": 780,
+      "h": 566
+    },
+    {
+      "id": "p4_bubbles_legend",
+      "type": "Légende",
+      "label": "Légende couleur / taille",
+      "x": 49,
+      "y": 801,
+      "w": 780,
+      "h": 32
+    },
+    {
+      "id": "p4_summary",
+      "type": "Texte",
+      "label": "Synthèse (texte dynamique + mini-KPIs)",
+      "x": 883,
+      "y": 223,
+      "w": 508,
+      "h": 258
+    },
+    {
+      "id": "p4_method",
+      "type": "Texte",
+      "label": "Texte méthodologique et limites",
+      "x": 883,
+      "y": 613,
+      "w": 508,
+      "h": 220
+    },
+    {
+      "id": "dzv_filters_panel",
+      "type": "Conteneur DZV",
+      "label": "Panneau Filtres flottant (visible si [Afficher Filtres] = Vrai)",
+      "x": 1088,
+      "y": 76,
+      "w": 320,
+      "h": 440
+    },
+    {
+      "id": "dzv_help_overlay",
+      "type": "Image DZV",
+      "label": "Image overlay_tutorial_pN.png (visible si [Afficher Aide] = Vrai)",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+Event_ID,Date,Year,Label,Description,Category,Show_On_Chart,In_Series_Range
+EV01,2000-12-01,2000,Boom du tantale,Flambée des prix du tantale portée par la téléphonie mobile et les consoles.,Marché,False,False
+EV02,2001-04-12,2001,Rapport ONU,Premier rapport du Panel d'experts ONU sur l'exploitation illégale des ressources de la RDC.,Régulation,False,False
+EV03,2007-06-29,2007,Smartphones,Lancement de l'iPhone : accélération de la demande en condensateurs au tantale.,Technologie,True,True
+EV04,2010-07-21,2010,Dodd-Frank,Section 1502 de la loi Dodd-Frank (États-Unis) sur les minerais de conflit.,Régulation,True,True
+EV05,2010-09-11,2010,Suspension minière,"Suspension par le président Kabila de l'exploitation et de l'exportation des minerais au Nord-Kivu, Sud-Kivu et Maniema (11 sept. 2010 – 10 mars 2011).",Régulation,False,True
+EV06,2011-05-25,2011,Guide OCDE,Guide OCDE sur le devoir de diligence pour des chaînes d'approvisionnement responsables.,Régulation,False,True
+EV07,2012-11-20,2012,M23 à Goma,Le M23 prend brièvement le contrôle de Goma.,Conflit,False,True
+EV08,2017-05-17,2017,Règlement UE,Adoption du règlement (UE) 2017/821 sur les minerais de conflit.,Régulation,False,True
+EV09,2018-03-09,2018,Code minier,Promulgation du nouveau Code minier de la RDC.,Régulation,False,True
+EV10,2018-06-30,2018,Pic 2018,"Production mondiale record pour l'époque (1 890 t) et rebond du prix de la tantalite à 214 $/kg de Ta2O5, plus haut depuis 2014 (USGS).",Marché,True,True
+EV11,2021-01-01,2021,UE en vigueur,Entrée en application du règlement européen sur les minerais de conflit.,Régulation,False,True
+EV12,2021-11-07,2021,Retour du M23,Résurgence du M23 dans le Nord-Kivu.,Conflit,False,True
+EV13,2024-04-30,2024,Rubaya,Le M23 prend le contrôle de la zone minière de Rubaya (Masisi).,Conflit,True,True
+EV14,2025-01-27,2025,Chute de Goma,Le M23 et ses soutiens prennent Goma.,Conflit,False,True

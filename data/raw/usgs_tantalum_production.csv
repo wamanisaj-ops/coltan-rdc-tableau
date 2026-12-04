@@ -1,0 +1,229 @@
+Year,Country,Production_t,Edition,Is_Estimate
+2005,Australia,730.0,2007,False
+2005,Brazil,250.0,2007,False
+2005,Burundi,6.0,2007,False
+2005,Canada,70.0,2007,False
+2005,Congo (Kinshasa),25.0,2007,False
+2005,Ethiopia,45.0,2007,False
+2005,Mozambique,81.0,2007,False
+2005,Namibia,3.0,2007,False
+2005,Nigeria,5.0,2007,False
+2005,Other countries,,2007,False
+2005,Rwanda,40.0,2007,False
+2005,Uganda,0.1,2007,False
+2005,United States,0.0,2007,False
+2005,World total,1260.0,2007,False
+2005,Zimbabwe,,2007,False
+2006,Australia,850.0,2008,False
+2006,Brazil,250.0,2008,False
+2006,Canada,68.0,2008,False
+2006,Ethiopia,70.0,2008,False
+2006,Mozambique,70.0,2008,False
+2006,Other countries,32.0,2008,False
+2006,Rwanda,62.0,2008,False
+2006,United States,0.0,2008,False
+2006,World total,1400.0,2008,False
+2007,Australia,435.0,2009,False
+2007,Brazil,180.0,2009,False
+2007,Canada,45.0,2009,False
+2007,Ethiopia,77.0,2009,False
+2007,Other countries,36.0,2009,False
+2007,Rwanda,42.0,2009,False
+2007,United States,0.0,2009,False
+2007,World total,815.0,2009,False
+2008,Australia,557.0,2010,False
+2008,Brazil,180.0,2010,False
+2008,Canada,40.0,2010,False
+2008,Congo (Kinshasa),100.0,2010,False
+2008,Other countries,188.0,2010,False
+2008,Rwanda,100.0,2010,False
+2008,United States,0.0,2010,False
+2008,World total,1170.0,2010,False
+2009,Australia,81.0,2011,False
+2009,Brazil,180.0,2011,False
+2009,Canada,25.0,2011,False
+2009,Mozambique,113.0,2011,False
+2009,Other countries,162.0,2011,False
+2009,Rwanda,104.0,2011,False
+2009,United States,0.0,2011,False
+2009,World total,665.0,2011,False
+2010,Australia,0.0,2012,False
+2010,Brazil,180.0,2012,False
+2010,Canada,0.0,2012,False
+2010,Mozambique,120.0,2012,False
+2010,Other countries,271.0,2012,False
+2010,Rwanda,110.0,2012,False
+2010,United States,0.0,2012,False
+2010,World total,681.0,2012,False
+2011,Australia,0.0,2013,False
+2011,Brazil,180.0,2013,False
+2011,Burundi,13.0,2013,False
+2011,Canada,0.0,2013,False
+2011,Congo (Kinshasa),95.0,2013,False
+2011,Ethiopia,76.0,2013,False
+2011,Mozambique,260.0,2013,False
+2011,Nigeria,50.0,2013,False
+2011,Rwanda,93.0,2013,False
+2011,United States,0.0,2013,False
+2011,World total,767.0,2013,False
+2012,Australia,0.0,2014,False
+2012,Brazil,140.0,2014,False
+2012,Burundi,33.0,2014,False
+2012,Canada,50.0,2014,False
+2012,Congo (Kinshasa),100.0,2014,False
+2012,Ethiopia,95.0,2014,False
+2012,Mozambique,39.0,2014,False
+2012,Nigeria,63.0,2014,False
+2012,Rwanda,150.0,2014,False
+2012,United States,0.0,2014,False
+2012,World total,670.0,2014,False
+2013,Australia,0.0,2015,False
+2013,Brazil,98.0,2015,False
+2013,Burundi,20.0,2015,False
+2013,Canada,5.0,2015,False
+2013,China,60.0,2015,False
+2013,Congo (Kinshasa),200.0,2015,False
+2013,Ethiopia,8.0,2015,False
+2013,Mozambique,115.0,2015,False
+2013,Nigeria,60.0,2015,False
+2013,Rwanda,600.0,2015,False
+2013,United States,0.0,2015,False
+2013,World total,1170.0,2015,False
+2014,Australia,50.0,2016,False
+2014,Brazil,150.0,2016,False
+2014,China,60.0,2016,False
+2014,Congo (Kinshasa),200.0,2016,False
+2014,Other countries,140.0,2016,False
+2014,Rwanda,600.0,2016,False
+2014,United States,0.0,2016,False
+2014,World total,1200.0,2016,False
+2015,Australia,,2017,False
+2015,Brazil,115.0,2017,False
+2015,China,60.0,2017,False
+2015,Congo (Kinshasa),350.0,2017,False
+2015,Other countries,117.0,2017,False
+2015,Rwanda,410.0,2017,False
+2015,United States,0.0,2017,False
+2015,World total,1100.0,2017,False
+2016,Australia,,2018,False
+2016,Brazil,103.0,2018,False
+2016,China,94.0,2018,False
+2016,Congo (Kinshasa),370.0,2018,False
+2016,Ethiopia,63.0,2018,False
+2016,Nigeria,192.0,2018,False
+2016,Other countries,45.0,2018,False
+2016,Rwanda,350.0,2018,False
+2016,United States,0.0,2018,False
+2016,World total,1220.0,2018,False
+2017,Australia,83.0,2019,False
+2017,Brazil,110.0,2019,False
+2017,China,110.0,2019,False
+2017,Congo (Kinshasa),760.0,2019,False
+2017,Ethiopia,65.0,2019,False
+2017,Nigeria,153.0,2019,False
+2017,Other countries,83.0,2019,False
+2017,Rwanda,441.0,2019,False
+2017,United States,0.0,2019,False
+2017,World total,1810.0,2019,False
+2018,Australia,23.0,2020,False
+2018,Brazil,250.0,2020,False
+2018,Burundi,23.0,2020,False
+2018,China,90.0,2020,False
+2018,Congo (Kinshasa),740.0,2020,False
+2018,Ethiopia,70.0,2020,False
+2018,Nigeria,200.0,2020,False
+2018,Other countries,40.0,2020,False
+2018,Russia,38.0,2020,False
+2018,Rwanda,421.0,2020,False
+2018,United States,0.0,2020,False
+2018,World total,1890.0,2020,False
+2019,Australia,67.0,2021,False
+2019,Brazil,430.0,2021,False
+2019,Burundi,38.0,2021,False
+2019,China,76.0,2021,False
+2019,Congo (Kinshasa),580.0,2021,False
+2019,Ethiopia,70.0,2021,False
+2019,Nigeria,180.0,2021,False
+2019,Other countries,45.0,2021,False
+2019,Russia,26.0,2021,False
+2019,Rwanda,336.0,2021,False
+2019,United States,0.0,2021,False
+2019,World total,1850.0,2021,False
+2020,Australia,34.0,2022,False
+2020,Bolivia,7.0,2022,False
+2020,Brazil,470.0,2022,False
+2020,Burundi,24.0,2022,False
+2020,China,74.0,2022,False
+2020,Congo (Kinshasa),780.0,2022,False
+2020,Ethiopia,69.0,2022,False
+2020,Mozambique,43.0,2022,False
+2020,Nigeria,260.0,2022,False
+2020,Russia,49.0,2022,False
+2020,Rwanda,254.0,2022,False
+2020,Uganda,38.0,2022,False
+2020,United States,0.0,2022,False
+2020,World total,2100.0,2022,False
+2021,Australia,44.0,2023,False
+2021,Bolivia,1.0,2023,False
+2021,Brazil,360.0,2023,False
+2021,Burundi,39.0,2023,False
+2021,China,76.0,2023,False
+2021,Congo (Kinshasa),790.0,2023,False
+2021,Ethiopia,32.0,2023,False
+2021,Mozambique,37.0,2023,False
+2021,Nigeria,110.0,2023,False
+2021,Russia,39.0,2023,False
+2021,Rwanda,269.0,2023,False
+2021,Uganda,38.0,2023,False
+2021,United States,0.0,2023,False
+2021,World total,1840.0,2023,False
+2022,Australia,46.0,2024,False
+2022,Brazil,370.0,2024,False
+2022,Burundi,59.0,2024,False
+2022,China,78.0,2024,False
+2022,Congo (Kinshasa),890.0,2024,False
+2022,Nigeria,110.0,2024,False
+2022,Other countries,120.0,2024,False
+2022,Russia,31.0,2024,False
+2022,Rwanda,347.0,2024,False
+2022,United States,0.0,2024,False
+2022,World total,1990.0,2024,False
+2023,Australia,44.0,2025,False
+2023,Bolivia,1.0,2025,False
+2023,Brazil,138.0,2025,False
+2023,Burundi,1.0,2025,False
+2023,China,78.0,2025,False
+2023,Congo (Kinshasa),920.0,2025,False
+2023,Ethiopia,40.0,2025,False
+2023,Mozambique,51.0,2025,False
+2023,Nigeria,390.0,2025,False
+2023,Russia,23.0,2025,False
+2023,Rwanda,350.0,2025,False
+2023,United States,0.0,2025,False
+2023,World total,2040.0,2025,False
+2024,Australia,52.0,2026,False
+2024,Bolivia,2.0,2026,False
+2024,Brazil,210.0,2026,False
+2024,Burundi,2.0,2026,False
+2024,China,76.0,2026,False
+2024,Congo (Kinshasa),1270.0,2026,False
+2024,Ethiopia,40.0,2026,False
+2024,Mozambique,55.0,2026,False
+2024,Nigeria,390.0,2026,False
+2024,Russia,29.0,2026,False
+2024,Rwanda,374.0,2026,False
+2024,United States,0.0,2026,False
+2024,World total,2500.0,2026,False
+2025,Australia,50.0,2026,True
+2025,Bolivia,2.0,2026,True
+2025,Brazil,190.0,2026,True
+2025,Burundi,2.0,2026,True
+2025,China,80.0,2026,True
+2025,Congo (Kinshasa),1300.0,2026,True
+2025,Ethiopia,40.0,2026,True
+2025,Mozambique,1.0,2026,True
+2025,Nigeria,390.0,2026,True
+2025,Russia,30.0,2026,True
+2025,Rwanda,400.0,2026,True
+2025,United States,0.0,2026,True
+2025,World total,2500.0,2026,True

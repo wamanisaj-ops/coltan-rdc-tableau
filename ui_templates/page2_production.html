@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>02 · Production</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .body-grid { grid-template-columns: 881px 475px; grid-template-rows: 684px; }
+    .right-col { display: grid; grid-template-rows: 250px 250px 144px; gap: var(--gutter); min-height: 0; }
+  </style>
+</head>
+<body data-page="2">
+
+  <header class="page-header">
+    <div>
+      <h1>Vingt ans de <span class="gold">production</span></h1>
+      <div class="subtitle">Production minière de tantale 2005–2025 : la RD Congo face au reste du monde, entre ruptures réglementaires et conflits</div>
+    </div>
+    <div class="badges"></div>
+  </header>
+
+  <main class="body-grid">
+    <section class="card">
+      <header class="card-head">
+        <div class="titles"><span class="marker"></span>
+          <div><h2>Production de tantale, RD Congo vs reste du monde</h2><div class="hint">Tonnes de Ta contenu par an (USGS) · repères : smartphones, Dodd-Frank, pic 2018, Rubaya</div></div>
+        </div>
+        <span class="icon" data-icon="trend"></span>
+      </header>
+      <div class="zone" data-zone="p2_timeline" data-type="Graphique" data-label="Aire lissée 20 ans + lignes de référence (world_production.csv, key_events.csv)"></div>
+    </section>
+
+    <div class="right-col">
+      <section class="card">
+        <header class="card-head">
+          <div class="titles"><span class="marker"></span>
+            <div><h2>Répartition par province</h2><div class="hint">Production de coltan 2025, t de concentré (CTCPM)</div></div>
+          </div>
+          <span class="icon" data-icon="donut"></span>
+        </header>
+        <div class="zone" data-zone="p2_donut_province" data-type="Graphique" data-label="Donut production de coltan par province (coltan_production_mode.csv)"></div>
+      </section>
+      <section class="card">
+        <header class="card-head">
+          <div class="titles"><span class="marker"></span>
+            <div><h2>Artisanal ou industriel ?</h2><div class="hint">Production de coltan 2025 par mode d'exploitation (CTCPM)</div></div>
+          </div>
+          <span class="icon" data-icon="donut"></span>
+        </header>
+        <div class="zone" data-zone="p2_donut_mode" data-type="Graphique" data-label="Donut artisanal vs industriel (coltan_production_mode.csv)"></div>
+      </section>
+      <section class="card">
+        <header class="card-head">
+          <div class="titles"><span class="marker"></span>
+            <div><h2>À retenir</h2><div class="hint">Lecture de la période</div></div>
+          </div>
+          <span class="icon" data-icon="book"></span>
+        </header>
+        <div class="zone" data-zone="p2_narrative" data-type="Texte" data-label="Encart narratif (texte dynamique)"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="shell.js"></script>
+</body>
+</html>

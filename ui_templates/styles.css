@@ -90,8 +90,7 @@ body {
   position: absolute;
   inset: 0;
   background: url("../assets/ai_textures/mineral_texture.jpg") center / cover no-repeat;
-  opacity: 0.22;
-  mix-blend-mode: luminosity;
+  opacity: 0.6;   /* mélange normal : conserve l'or des veines (visible surtout dans les gouttières) */
 }
 /* Grain minéral procédural (fonctionne sans texture) */
 .ambient::after {

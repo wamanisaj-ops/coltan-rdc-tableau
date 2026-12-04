@@ -34,7 +34,7 @@ Fichiers utiles, à garder ouverts à côté de Tableau :
 ## Étape 1 — Ouvrir le classeur prêt à l'emploi (≈ 10 min)
 
 Le classeur `tableau/coltan_rdc.twb` contient déjà les **8 sources de données**, le paramètre `[Année]`,
-les **44 champs calculés** de `FORMULAS.md`, les **22 feuilles** et les **4 tableaux de bord**.
+les **52 champs calculés** de `FORMULAS.md`, les **22 feuilles** et les **4 tableaux de bord**.
 Les formules et les types sont déjà réglés.
 Pour le régénérer après une modification des données ou des formules :
 `python scripts/04_build_twb.py`.
@@ -71,35 +71,43 @@ Les paramètres et les champs calculés sont déjà dans le classeur. Il reste s
 
 ---
 
-## Étape 3 — Les feuilles (générées) et leurs finitions (≈ 1 h 30)
+## Étape 3 — Les feuilles (générées, finitions comprises) (≈ 10 min de contrôle)
 
-Les **22 feuilles** ci-dessous sont **déjà dans le classeur** : lignes, colonnes, type de marque,
-couleur, taille, texte, détail, infobulle et filtres sont réglés. Elles sont générées par
-`scripts/04_build_twb.py`, et chacune a été testée dans Tableau Public 2026.3 (rendu sans erreur).
-Il reste la **mise en forme**, à faire à la main, feuille par feuille :
+Les **22 feuilles** ci-dessous sont **déjà dans le classeur**, finitions comprises. Elles sont générées par
+`scripts/04_build_twb.py` (finitions : module `scripts/twb_finish.py`) et contrôlées dans
+Tableau Public 2026.3 sur les 4 tableaux de bord.
 
-- ~~*Format → Ombrage* : fond de la feuille **Aucun**~~ ✅ généré (fond transparent) ;
-- *Format → Bordures* et *Lignes* : **Aucune** (quadrillage blanc visible sur la courbe, le Sankey et les bulles) ;
-- ~~titre masqué~~ ✅ généré (titres masqués dans les tableaux de bord) ;
-- polices *Tableau Book* / *Semibold* / *Bold* selon `FORMULAS.md` §12.
-
-| À faire à la main | Feuilles | Détail |
+| Finition | Feuilles | État |
 | :--- | :--- | :--- |
-| ~~Couleurs~~ | — | ✅ **Générées par le script** (palettes de `FORMULAS.md` §5 à §10) |
-| ~~Formats des nombres~~ | — | ✅ **Générés par le script** (`▲ +0.0%`, `#,##0 t`, `$/kg`…) |
-| ~~Fond de carte~~ | `P1 Carte` | ✅ **Généré par le script** (Mapbox *Foncé*, voile 0 %) |
-| Mise en page des textes | KPI, Légendes, Synthèse | Clic sur *Texte* → `…` : tailles et couleurs (`TEXTES.md`) |
-| Axes fixes et masqués | Sankey et Libellés (X de −0,02 à 2,45 ; Y de 0 à 1), Bulles (axe Y de −0,6 à 0,6) | Clic droit sur l'axe → *Modifier l'axe* |
-| Axe logarithmique | Bulles (axe X des creuseurs) | *Modifier l'axe* → *Logarithmique* |
-| En-têtes masqués | Waffle (lignes et colonnes), Top 5 (`Rank`) | Clic droit sur l'en-tête → décocher *Afficher l'en-tête* |
-| Trou des donuts | Donuts | Optionnel : axe double avec un cercle `#181A1E` (`FORMULAS.md` §8) |
-| Jalons sur la courbe | `P2 Jalons` | Superposer à `P2 Courbe` (même position) avec le même axe X fixe, ou fusionner en axe double (§8) |
-| Barres arrondies | Top 5 | Optionnel : astuce des lignes épaisses (§6) ; la feuille utilise des barres simples |
-| Indicateur « N valeurs null » | `P2 Jalons`, `P3 Sankey`, `P4 Bulles` | Clic sur l'indicateur → *Masquer l'indicateur* |
+| Ombrage de la feuille : *Aucun* (fond transparent) | Toutes | ✅ généré |
+| Couleurs (palettes de `FORMULAS.md` §5 à §10) | Toutes | ✅ généré |
+| Formats des nombres (`▲ +0.0%`, `#,##0 t`, `$/kg`…) | Toutes | ✅ généré |
+| Fond de carte Mapbox *Foncé*, voile 0 % | `P1 Carte` | ✅ généré |
+| Polices *Tableau Book* 9 pt `#A39E93` (axes, en-têtes, légendes) | Toutes | ✅ généré (`FORMULAS.md` §12) |
+| Quadrillage, lignes de zéro, séparateurs, règles et graduations d'axe : *Aucun* | Toutes | ✅ généré |
+| Libellés de champs (« Rank », « Col »…) masqués | Toutes | ✅ généré |
+| Indicateur « N valeurs null » masqué | Toutes (`P2 Jalons`, `P3 Sankey`, `P4 Bulles`…) | ✅ généré |
+| Textes mis en forme (tailles, couleurs, variation colorée selon le signe) | KPI, Waffle Légende, À retenir, cartes de la page 3, Synthèse | ✅ généré (`TEXTES.md`) |
+| Axes fixes et masqués (X de −0,02 à 2,45 ; Y de 0 à 1) | `P3 Sankey`, `P3 Sankey Libellés` | ✅ généré |
+| Libellés à droite des nœuds, sur une ligne (`Nœud · tonnage`) | `P3 Sankey Libellés` | ✅ généré |
+| Axe Y fixe de −0,6 à 0,6 et masqué ; axe X logarithmique « Nombre de creuseurs » | `P4 Bulles` | ✅ généré |
+| En-têtes masqués | `P1 Waffle` (lignes et colonnes), `P1 Top 5` (`Rank`) | ✅ généré |
+| Axe masqué, valeurs en étiquette | `P1 Top 5` | ✅ généré |
+| Cases du Waffle à ≈ 85 % de la cellule | `P1 Waffle` | ✅ généré |
+| Infobulles (texte, source, sans boutons de commande) | Toutes (aucune sur les feuilles de texte) | ✅ généré (`TEXTES.md`) |
+| Jalons superposés à la courbe (mêmes axes fixes : 2004–2025, 0–2 800 t) | `P2 Courbe`, `P2 Jalons` | ✅ généré (`FORMULAS.md` §8) |
+| Taille des secteurs et noms des provinces / modes en étiquette | Donuts | ✅ généré |
+| Trou des donuts | Donuts | Optionnel, à la main : axe double avec un cercle `#181A1E` (`FORMULAS.md` §8) |
+| Barres arrondies | `P1 Top 5` | Optionnel, à la main : astuce des lignes épaisses (§6) ; la feuille utilise des barres simples |
 
-> Ne modifie pas la structure des feuilles (lignes, colonnes, filtres) : relancer le script
-> régénérerait le classeur et écraserait tes finitions. Si une modification de structure est
-> nécessaire, demande-la plutôt dans le script.
+> **Écran réglé à 150 %** (Paramètres Windows → Affichage → Échelle) : Tableau Desktop y dessine les
+> polices 1,5 fois plus grandes par rapport à la mise en page, ce qui peut afficher `####` dans les
+> textes. Ce n'est pas le rendu en ligne. Pour en juger, ouvre `tableau/apercu_150.twb`
+> (`python scripts/04_build_twb.py --apercu`) : polices et marques y sont réduites d'un tiers.
+
+> Ne modifie pas les feuilles à la main : relancer le script régénère le classeur et écrase les
+> modifications. Pour un changement durable (taille, couleur, texte), modifie `scripts/twb_finish.py`
+> ou `scripts/04_build_twb.py`.
 
 | Feuille | Zone | Source | Construction |
 | :--- | :--- | :--- | :--- |
@@ -178,15 +186,17 @@ Passe en **mode Présentation** (*F7*) et vérifie :
 
 ## Étape 6 — Finitions (≈ 30 min)
 
-- [ ] **Infobulles** : mise en forme (fond `#241E17`, texte `#F4F2EE`) et sources (`TEXTES.md`).
+- [x] **Infobulles** : ✅ **générées par le script** (`TOOLTIP` dans `scripts/twb_finish.py`) : texte
+      et source de chaque feuille (`TEXTES.md`), sans boutons de commande, aucune sur les feuilles de texte.
+      Tableau ne permet pas de changer le fond de l'infobulle (clair) : le texte est donc sombre.
 - [x] **Fond de carte** (page 1) : ✅ **généré par le script** (fond Mapbox *Foncé*, voile 0 %).
       Pour un style Mapbox personnalisé avec ton propre jeton :
       *Carte → Cartes d'arrière-plan → Ajouter une carte Mapbox…*.
       Si la carte s'affiche un jour comme un nuage de points avec des axes « Longitude moy. /
       Latitude moy. », c'est que la source de carte est désactivée : *Carte → Cartes d'arrière-plan → Foncé*.
-- [ ] **Nom d'auteur** : il reste « Votre nom » dans le pied de page des fonds. Pour le changer,
-      modifier `ui_templates/shell.js`, relancer `scripts/03_render_backgrounds.py`, puis remplacer
-      les 4 images de fond dans Tableau.
+- [x] **Nom d'auteur** : ✅ « Jean-Christopher Wamanisa » dans le pied de page des fonds. Pour le changer,
+      modifier `ui_templates/shell.js`, puis relancer `scripts/03_render_backgrounds.py` et
+      `scripts/04_build_twb.py`.
 
 ---
 
@@ -214,4 +224,5 @@ Passe en **mode Présentation** (*F7*) et vérifie :
 | Un clic sur Aide ou Filtres ne fait rien | Image du bouton entièrement transparente (alpha 0) | Utiliser `button_transparent.png` (alpha 1/255), qui capte le clic |
 | Le Waffle n'a pas 51 cases en 2024 | Filtre d'année absent | Filtre `[Filtre Année Waffle]` = Vrai (`FORMULAS.md` §5) |
 | « Les classeurs … doivent utiliser des extraits » | Extraits absents ou classeur ancien | Relancer `python scripts/04_build_twb.py`, puis rouvrir le classeur |
+| Textes en `####` ou trop grands dans Tableau Desktop | Écran réglé à 150 % : polices agrandies, pas la mise en page | Juger sur `tableau/apercu_150.twb` (étape 3) ; le rendu en ligne n'est pas concerné |
 | Formule en erreur « champ inconnu » | Champ renommé par Tableau | Adapter le nom entre crochets (étape 1.3) |

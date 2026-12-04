@@ -235,14 +235,28 @@ IF [Var Prod RDC] >= 0 THEN "Hausse" ELSE "Baisse" END
 
 Couleurs : `Hausse` = `#E8B85A` (`--accent-gold-light`) · `Baisse` = `#C85A32` (`--accent-earth`).
 
-### Construction d'une feuille KPI (zones `p1_kpi_1` à `p1_kpi_4`, 287 × 47 px)
+Pour colorer la variation selon son signe **dans un même texte**, chaque variation est scindée en deux
+champs, dont un seul est non nul (générés pour `[Var Prod RDC]`, `[Var Part RDC]` et `[Var Valeur Export]`) :
 
-- Marque **Texte**, aucun champ sur Lignes et Colonnes.
-- Texte : `<[Prod RDC]>   <[Var Prod RDC]>`, sur une seule ligne, aligné à gauche et centré verticalement.
-  - `[Prod RDC]` : *Tableau Bold* 34 px, `#F4F2EE` (`#E8B85A` pour le KPI héros `p1_kpi_1`).
-  - `[Var Prod RDC]` : *Tableau Semibold* 13 px, avec la couleur de `[KPI Var Couleur]`. Pour une couleur par
-    signe dans un même texte, créer deux champs (`IF [Var Prod RDC] >= 0 THEN [Var Prod RDC] END` et l'inverse)
-    et colorer chacun dans l'éditeur de texte.
+```
+// [Var Prod RDC Hausse]   (format : "  "▲ +0.0%;"  "▼ -0.0%;"  "● 0.0%)
+IF [Var Prod RDC] >= 0 THEN [Var Prod RDC] END
+```
+
+```
+// [Var Prod RDC Baisse]
+IF [Var Prod RDC] < 0 THEN [Var Prod RDC] END
+```
+
+Les deux espaces insécables en tête du format écartent la variation du chiffre : dans un texte de
+feuille, Tableau ignore un segment qui ne contient que des espaces.
+
+### Construction d'une feuille KPI (zones `p1_kpi_1` à `p1_kpi_4`, 287 × 47 px) — ✅ générée
+
+- Marque **Texte**, aucun champ sur Lignes et Colonnes, texte aligné à gauche et centré verticalement.
+- Texte : `<[Prod RDC]><[Var Prod RDC Hausse]><[Var Prod RDC Baisse]>`, sur une seule ligne.
+  - `[Prod RDC]` : *Tableau Bold* 24 pt, `#F4F2EE` (`#E8B85A` pour le KPI héros `p1_kpi_1`).
+  - `[… Hausse]` en *Tableau Semibold* 11 pt `#E8B85A`, `[… Baisse]` en *Tableau Semibold* 11 pt `#C85A32`.
 - Fond de feuille *Aucun*, infobulle utile : formule de calcul + source.
 
 ---
@@ -273,13 +287,21 @@ Construction :
 1. Colonnes : `[Col]` (dimension **discrète**).
 2. Lignes : `[Row]` (dimension discrète) **triée par ordre décroissant**. La case 1 % est alors en bas à
    gauche et le remplissage monte ligne par ligne.
-3. Marque **Carré**, taille ≈ 85 % (laisse une gouttière entre les cases), bordure aucune.
+3. Marque **Carré**, taille fixe 1,5 (≈ 85 % de la case, laisse une gouttière), bordure aucune.
 4. Couleur `[Couleur Waffle]` : `RD Congo` = `#C98B20` · `Reste du monde` = `#5F4519` à 45 % d'opacité.
 5. En-têtes masqués, quadrillage *Aucun*, feuille 191 × 191 px (carrée).
 6. Contrôle : 2024 → **51 cases** dorées · 2025 → **52 cases** · 2023 → **45 cases**.
 
-Feuille `p1_waffle_legend` (Texte, source `Waffle` avec le même filtre) : `<[Part RDC Waffle]>` en *Tableau Bold* 34 px `#E8B85A`, puis
-« de la production mondiale de tantale en <[Année]> » en *Tableau Book* 11 px `#A39E93`.
+Feuille `p1_waffle_legend` (Texte, source `Waffle` avec le même filtre) : `<[Part RDC Waffle]>` en *Tableau Bold* 24 pt `#E8B85A`, puis
+« de la production minière mondiale de tantale vient de RD Congo en <[Année Waffle]>. » en *Tableau Book* 10 pt `#F4F2EE`.
+
+```
+// [Année Waffle]   (format : 0, sans séparateur de milliers)
+MIN([Year])
+```
+
+> Un paramètre inséré tel quel dans le texte d'une feuille (`<[Année]>`) reste **vide** dans
+> Tableau Public 2026.3 : passer par un champ calculé (`[Année Waffle]` ici, `[Année Choisie]` en page 2).
 
 ---
 
@@ -367,14 +389,18 @@ IF [Is_DRC] THEN "RD Congo" ELSE "Reste du monde" END
 ### Lignes de jalons (colonnes `Event_Label` / `Show_Event` de `world_production.csv`)
 
 ```
-// [Repère Jalon]  — barre verticale pleine hauteur pour les jalons retenus
-IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END
+// [Repère Jalon]  — barre verticale pleine hauteur pour les jalons retenus (format : #,##0" t")
+IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 2800 END
 ```
 
-1. Ajouter `[Repère Jalon]` en 2ᵉ mesure sur Lignes → **Axe double**, non synchronisé.
-2. Axe secondaire fixe de `0` à `1`, masqué.
-3. Carte de marques du repère : **Barre**, taille minimale, couleur `#E8B85A` à 50 % d'opacité, sans `[Groupe Pays]`.
-4. Étiquette : `MIN([Event_Label])` en haut de barre, *Tableau Semibold* 10 px `#E8B85A`.
+Construction générée : une 2ᵉ feuille `P2 Jalons` **superposée** à `P2 Courbe` (même position), plutôt
+qu'un axe double.
+
+1. Les deux feuilles ont les **mêmes axes fixes** : X (`Year`) de `2004` à `2025`, Y de `0` à `2800` t, titres
+   d'axe vides. `[Repère Jalon]` vaut le haut de l'axe Y et porte le même format que `Production_t` : les
+   deux axes Y sont identiques et se superposent exactement.
+2. Marque **Barre**, taille minimale, couleur `#E8B85A` à 55 % d'opacité.
+3. Étiquette : `ATTR([Event_Label])` en haut de barre, *Tableau Semibold* 9 pt `#E8B85A`.
 5. Jalons affichés : 2007 Smartphones · 2010 Dodd-Frank · 2018 Pic 2018 · 2024 Rubaya (`Show_Event` = Vrai).
    Pour changer les jalons, modifier `Show_On_Chart` dans `key_events.csv` (ou dans `scripts/01_fetch_and_clean.py`)
    et relancer les scripts 01, 02 et 04.
@@ -416,7 +442,12 @@ Infobulle : `<[Operator]> · <SUM([Production_t])> t · <[Source]>`.
 ### Encart narratif (zone `p2_narrative`)
 
 Feuille Texte (source `Production`) :
-`En <[Année]>, la RD Congo a produit <[Prod RDC]> de tantale, soit <[Part RDC]> de la production mondiale (<[Var Prod RDC]> sur un an).`
+`En <[Année Choisie]>, la RD Congo a produit <[Prod RDC]> de tantale, soit <[Part RDC]> de l'offre mondiale (<[Var Prod RDC]> sur un an).`
+
+```
+// [Année Choisie]   (format : 0) — le paramètre [Année], utilisable dans un texte
+MIN([Year]) * 0 + [Année]
+```
 
 ---
 
@@ -469,7 +500,7 @@ IF [Element_Type] = "Node" AND [Point_Order] = 2 THEN {FIXED [Path_ID] : AVG([Y]
 fond *Aucun*.
 
 - Colonnes `AVG([X Libellé])` · Lignes `AVG([Y Libellé])` · Détail `[Node]`.
-- Marque **Texte** = `[Node]` + `SUM([Value_t])`, alignée à gauche, *Tableau Semibold* 11 px `#F4F2EE`.
+- Marque **Cercle** invisible (opacité 0, taille minimale), étiquette `<[Node]> · <AVG([Value_t])>` alignée **à droite** (sur un cercle, le texte se place alors à droite du point), *Tableau Semibold* 9 pt `#F4F2EE` puis *Tableau Book* 9 pt `#A39E93`. Une marque Texte reste centrée sur son point, quel que soit l'alignement.
 
 Couleurs des intermédiaires :
 
@@ -605,16 +636,27 @@ Valeurs attendues (IPIS, sans filtre) :
 
 ---
 
-## 12. Typographie Tableau (rappel du Design System)
+## 12. Typographie Tableau (rappel du Design System) — ✅ générée
+
+Tableau mesure les polices en **points** (1 pt = 1,33 px). Les tailles du Design System en px sont
+converties et arrondies (34 px → 24 pt, 13 px → 10 pt…).
 
 | Usage | Police | Taille | Couleur |
 | :--- | :--- | :--- | :--- |
-| KPI héros | Tableau Bold | 34 px | `#F4F2EE` / `#E8B85A` (KPI 1) |
-| Titre H2 dynamique | Tableau Semibold | 15 px | `#F4F2EE` |
-| Étiquettes, variations | Tableau Semibold | 11–13 px | selon le signe |
-| Axes, légendes | Tableau Book | 10–11 px | `#A39E93` |
-| Infobulles | Tableau Book | 11 px | `#F4F2EE` sur fond `#241E17` |
+| KPI héros, valeurs des cartes de la page 3 | Tableau Bold | 24 pt | `#F4F2EE` / `#E8B85A` (KPI 1, multiplicateur, part du Waffle) |
+| Chiffres de la synthèse (page 4) | Tableau Bold | 15 pt | `#E8B85A` |
+| Variations | Tableau Semibold | 11 pt | `#E8B85A` hausse · `#C85A32` baisse |
+| Texte courant des feuilles Texte | Tableau Book | 10 pt | `#F4F2EE` (valeurs citées en *Semibold* `#E8B85A`) |
+| Notes, sources | Tableau Book | 9 pt | `#A39E93` |
+| Libellés du Sankey, des barres, des jalons | Tableau Semibold | 9 pt | `#F4F2EE` (jalons `#E8B85A`) |
+| Axes, en-têtes, légendes (police de chaque feuille) | Tableau Book | 9 pt | `#A39E93` |
+| Infobulles | Tableau Book / Semibold | 8–10 pt | `#333333`, source en `#787878` : le fond de l'infobulle est fixé par Tableau (clair) ; générées par `scripts/twb_finish.py` (`TOOLTIP`) |
 
-**Mise en forme globale** : *Format → Classeur*. Toutes les polices en *Tableau Book*, de couleur `#A39E93`.
-Lignes de quadrillage et de zéro à *Aucun*. Fonds des feuilles et du tableau de bord à *Aucun*
-(le PNG de fond fait tout le décor).
+**Lignes** (générées pour chaque feuille) : quadrillage, lignes de zéro, séparateurs de lignes et de colonnes,
+règles et graduations des axes à *Aucun* ; libellés de champs (« Rank », « Col »…) masqués ; indicateur
+« N valeurs null » masqué. Fonds des feuilles et du tableau de bord à *Aucun* (le PNG de fond fait tout le décor).
+
+> **Écran à 150 %** : Tableau Desktop y agrandit les polices et les marques (en points) mais pas la mise
+> en page (en pixels). Les textes y paraissent 1,5 fois trop grands, jusqu'à afficher `####`. Pour juger
+> du rendu en ligne, ouvrir l'aperçu `tableau/apercu_150.twb` (`python scripts/04_build_twb.py --apercu`),
+> où polices et tailles de marques sont réduites d'un tiers. Ne pas publier cet aperçu.

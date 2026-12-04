@@ -19,6 +19,9 @@ Le script vérifie que chaque formule ne référence que des colonnes, champs ca
 paramètres existants dans sa source.
 
 Usage : python scripts/04_build_twb.py      (après 01 et 02)
+        python scripts/04_build_twb.py --apercu   -> tableau/apercu_150.twb : sur un écran réglé à 150 %,
+        Tableau Desktop agrandit les polices mais pas la mise en page ; cet aperçu les réduit d'autant
+        pour juger du rendu de Tableau Public en ligne (ne pas publier ce fichier).
 """
 
 from __future__ import annotations
@@ -34,6 +37,7 @@ from pathlib import Path
 import pandas as pd
 
 import twb_dashboards as dash
+import twb_finish as finish
 
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed"
@@ -91,6 +95,13 @@ PARAMS = {
 # ---------------------------------------------------------------------------
 M, D = "measure", "dimension"
 
+
+def var_split(name: str) -> list[tuple]:
+    """Variation scindée selon le signe, pour la colorer dans un même texte (FORMULAS.md §4)."""
+    return [(f"{name} Hausse", "real", M, f"IF [{name}] >= 0 THEN [{name}] END"),
+            (f"{name} Baisse", "real", M, f"IF [{name}] < 0 THEN [{name}] END")]
+
+
 SOURCES = [
     ("Production", "world_production.csv", [
         ("Prod RDC", "real", M, "SUM(IF [Is_DRC] AND [Year] = [Année] THEN [Production_t] END)"),
@@ -110,16 +121,22 @@ SOURCES = [
          'ELSEIF [Var Prod RDC] >= 0 THEN "▲ +" + STR(ROUND([Var Prod RDC] * 100, 1)) + "%"\n'
          'ELSE "▼ " + STR(ROUND([Var Prod RDC] * 100, 1)) + "%"\nEND'),
         ("KPI Var Couleur", "string", M, 'IF [Var Prod RDC] >= 0 THEN "Hausse" ELSE "Baisse" END'),
+        *var_split("Var Prod RDC"), *var_split("Var Part RDC"),
         ("Top 5 Filtre", "boolean", D, "[Year] = [Année] AND [Rank] <= 5"),
         ("Zéro", "integer", M, "MIN(0)"),
+        # année choisie, à citer dans un texte (Tableau n'y affiche pas un paramètre)
+        ("Année Choisie", "integer", M, "MIN([Year]) * 0 + [Année]"),
         ("Groupe Pays", "string", D, 'IF [Is_DRC] THEN "RD Congo" ELSE "Reste du monde" END'),
-        ("Repère Jalon", "integer", M, "IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END"),
+        # barre pleine hauteur : haut de l'axe Y fixe commun à « P2 Courbe » et « P2 Jalons »
+        ("Repère Jalon", "integer", M,
+         f"IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN {finish.TIMELINE_Y_MAX} END"),
     ]),
     ("Waffle", "waffle_by_year.csv", [
         ("Filtre Année Waffle", "boolean", D, "[Year] = [Année]"),
         ("Couleur Waffle", "string", M,
          'IF MIN([Percentage]) <= MIN([DRC_Share_Rounded]) THEN "RD Congo" ELSE "Reste du monde" END'),
         ("Part RDC Waffle", "real", M, "MIN([DRC_Share])"),
+        ("Année Waffle", "integer", M, "MIN([Year])"),   # la feuille est filtrée sur l'année choisie
         ("Ligne Affichage", "integer", D, "11 - [Row]"),   # remplissage du bas vers le haut
     ]),
     ("Exports", "drc_exports.csv", [
@@ -132,6 +149,7 @@ SOURCES = [
         ("Var Valeur Export", "real", M,
          "IF [Valeur Export N-1 M USD] > 0\n"
          "THEN ([Valeur Export M USD] - [Valeur Export N-1 M USD]) / [Valeur Export N-1 M USD] END"),
+        *var_split("Var Valeur Export"),
         ("Prix Export USD/kg", "real", M,
          'SUM(IF [Year] = [Année] AND [Flow_View] = "Déclaré par la RDC" AND [Is_Total] THEN [Value_USD] END)\n'
          '/ (SUM(IF [Year] = [Année] AND [Flow_View] = "Déclaré par la RDC" AND [Is_Total] THEN [Qty_t] END) * 1000)'),
@@ -273,15 +291,29 @@ COLORS = {
 
 # Formats des nombres (FORMULAS.md §4 et §9) — « * » = format personnalisé Tableau
 VAR_PCT = "*▲ +0.0%;▼ -0.0%;● 0.0%"
+VAR_PTS = '*▲ +0.0" pts";▼ -0.0" pts";● 0.0" pts"'
+NB2 = "\u00a0\u00a0"   # variations des KPI : écartées du chiffre par deux espaces insécables
+KPI_VAR_PCT = f'*"{NB2}"▲ +0.0%;"{NB2}"▼ -0.0%;"{NB2}"● 0.0%'
+KPI_VAR_PTS = f'*"{NB2}"▲ +0.0" pts";"{NB2}"▼ -0.0" pts";"{NB2}"● 0.0" pts"'
 FORMATS = {
+    ("Production", "Year"): "*0",          # années sans séparateur de milliers (infobulles)
     ("Production", "Production_t"): '*#,##0" t"',
     ("Production", "Prod RDC"): '*#,##0" t"',
     ("Production", "Part RDC"): "p0.0%",
     ("Production", "Var Prod RDC"): VAR_PCT,
-    ("Production", "Var Part RDC"): '*▲ +0.0" pts";▼ -0.0" pts";● 0.0" pts"',
+    ("Production", "Var Part RDC"): VAR_PTS,
+    ("Production", "Var Prod RDC Hausse"): KPI_VAR_PCT,
+    ("Production", "Var Prod RDC Baisse"): KPI_VAR_PCT,
+    ("Production", "Var Part RDC Hausse"): KPI_VAR_PTS,
+    ("Production", "Var Part RDC Baisse"): KPI_VAR_PTS,
+    ("Production", "Repère Jalon"): '*#,##0" t"',
+    ("Production", "Année Choisie"): "*0",
+    ("Waffle", "Année Waffle"): "*0",     # axe identique à celui de « P2 Courbe »
     ("Waffle", "Part RDC Waffle"): "p0.0%",
     ("Exports", "Valeur Export M USD"): '*#,##0.0" M$"',
     ("Exports", "Var Valeur Export"): VAR_PCT,
+    ("Exports", "Var Valeur Export Hausse"): KPI_VAR_PCT,
+    ("Exports", "Var Valeur Export Baisse"): KPI_VAR_PCT,
     ("Exports", "Prix Export USD/kg"): '*#,##0.00" $/kg"',
     ("Production coltan", "Production_t"): '*#,##0.0" t"',
     ("Chaîne de valeur", "Valeur Étape 1"): '*#,##0.00" $/kg"',
@@ -296,6 +328,9 @@ FORMATS = {
     ("Mines IPIS", "Creuseurs Zones Armées"): "p0.0%",
     ("Mines IPIS", "Creuseurs Total"): "n#,##0",
     ("Sankey", "Value_t"): '*#,##0" t"',
+    ("Sankey", "Share_Of_Source"): "p0%",
+    ("Mines IPIS", "Workers"): "n#,##0",
+    ("Mines IPIS", "Visit_Year"): "*0",
 }
 
 ANNEE_WAFFLE = ("none:Filtre Année Waffle:nk", "true")
@@ -341,7 +376,7 @@ SHEETS = [
      "cols": ["avg:X:qk"], "rows": ["avg:Y:qk"], "detail": ["none:Path_ID:nk"],
      "path": "none:Point_Order:ok", "color": "none:Couleur Sankey:nk",
      "tooltip": ["none:Source:nk", "none:Target:nk", "avg:Value_t:qk", "none:Statut Lien:nk"]},
-    {"name": "P3 Sankey Libellés", "source": "Sankey", "mark": "Text",
+    {"name": "P3 Sankey Libellés", "source": "Sankey", "mark": "Circle",   # cercles invisibles, étiquettes
      "cols": ["avg:X Libellé:qk"], "rows": ["avg:Y Libellé:qk"], "detail": ["none:Node:nk"],
      "text": ["none:Node:nk", "avg:Value_t:qk"]},
     {"name": "P3 Prix Export", "source": "Chaîne de valeur", "mark": "Text", "text": ["usr:Valeur Étape 1:qk"]},
@@ -378,6 +413,15 @@ def field_instance(spec_field: str, I: dict) -> tuple[str, str, ET.Element]:
 def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
     # Un champ non agrégé en infobulle doit passer par ATTR() (sinon avertissement dans la feuille)
     spec = dict(spec)
+    # Champs cités dans le libellé mis en forme : ils doivent être sur la carte Texte / Détail
+    label_fields = finish.label_fields(spec)
+    on_card = spec.get("text", []) + spec.get("detail", []) + spec.get("tooltip", [])
+    spec["text"] = spec.get("text", []) + [f for f in dict.fromkeys(label_fields) if f not in on_card]
+    # Champs cités dans l'infobulle : sur la carte Infobulle s'ils ne sont pas déjà dans la vue
+    in_view = (spec["text"] + spec.get("detail", []) + spec.get("tooltip", []) + spec.get("rows", [])
+               + spec.get("cols", []) + [spec[k] for k in ("color", "size", "path", "angle") if spec.get(k)])
+    spec["tooltip"] = spec.get("tooltip", []) + [f for f in dict.fromkeys(finish.tooltip_fields(spec))
+                                                 if f not in in_view]
     spec["tooltip"] = [("attr:" + f.split(":", 1)[1]) if f.startswith("none:") else f
                        for f in spec.get("tooltip", [])]
     is_map = any(f.split(":")[1] in GEO_ROLES for f in spec.get("rows", []) + spec.get("cols", []))
@@ -432,6 +476,8 @@ def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
         rule = ET.SubElement(style, "style-rule", {"element": "map"})
         ET.SubElement(rule, "format", {"attr": "washout", "value": "0.0"})
         ET.SubElement(rule, "format", {"attr": "map-style", "value": MAP_STYLE})
+    if src:
+        finish.table_style(style, spec, shelf, is_map)
     panes = ET.SubElement(tbl, "panes")
     pane = ET.SubElement(panes, "pane", {"selection-relaxation-option": "selection-relaxation-allow"})
     pv = ET.SubElement(pane, "view")
@@ -446,6 +492,8 @@ def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
         encs = ET.SubElement(pane, "encodings")
         for tag, f in enc:
             ET.SubElement(encs, tag, {"column": shelf[f]})
+    if src:
+        finish.pane_extras(pane, spec, shelf)
     for shelf_name in ("rows", "cols"):
         fields = [shelf[f] for f in spec.get(shelf_name, [])]
         text = None if not fields else fields[0] if len(fields) == 1 else "(" + " / ".join(fields) + ")"
@@ -657,11 +705,16 @@ def build() -> ET.ElementTree:
 def main() -> None:
     EXTRACTS.mkdir(parents=True, exist_ok=True)
     tree = build()
+    out = OUT
+    if "--apercu" in sys.argv:
+        # Aperçu pour un écran à 150 % : polices et tailles de marques × 96/144 (voir twb_finish)
+        finish.scale_for_preview(tree.getroot(), 96 / 144)
+        out = OUT.with_name("apercu_150.twb")
     ET.indent(tree, space="  ")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    tree.write(OUT, encoding="utf-8", xml_declaration=True)
-    ET.parse(OUT)   # relecture : XML bien formé
-    log(f"-> {OUT.relative_to(ROOT).as_posix()} ({OUT.stat().st_size // 1024} Ko, XML valide)")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tree.write(out, encoding="utf-8", xml_declaration=True)
+    ET.parse(out)   # relecture : XML bien formé
+    log(f"-> {out.relative_to(ROOT).as_posix()} ({out.stat().st_size // 1024} Ko, XML valide)")
 
 
 if __name__ == "__main__":

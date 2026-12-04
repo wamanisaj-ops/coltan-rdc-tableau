@@ -97,7 +97,7 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
-      <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[Year]" role="dimension" type="ordinal" default-format="*0" />
       <column datatype="real" name="[Production_t]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;" />
       <column datatype="real" name="[Rank]" role="dimension" type="nominal" />
       <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;">
@@ -133,24 +133,39 @@
       <column caption="KPI Var Couleur" datatype="string" name="[Calculation_7362503471294402557]" role="measure" type="nominal">
         <calculation class="tableau" formula="IF [Calculation_6168476272459008160] &gt;= 0 THEN &quot;Hausse&quot; ELSE &quot;Baisse&quot; END" />
       </column>
-      <column caption="Top 5 Filtre" datatype="boolean" name="[Calculation_7955366435699168274]" role="dimension" type="nominal">
+      <column caption="Var Prod RDC Hausse" datatype="real" name="[Calculation_3901853399387614628]" role="measure" type="quantitative" default-format="*&quot;  &quot;▲ +0.0%;&quot;  &quot;▼ -0.0%;&quot;  &quot;● 0.0%">
+              <calculation class="tableau" formula="IF [Calculation_6168476272459008160] &gt;= 0 THEN [Calculation_6168476272459008160] END" />
+            </column>
+            <column caption="Var Prod RDC Baisse" datatype="real" name="[Calculation_8944181540764348803]" role="measure" type="quantitative" default-format="*&quot;  &quot;▲ +0.0%;&quot;  &quot;▼ -0.0%;&quot;  &quot;● 0.0%">
+              <calculation class="tableau" formula="IF [Calculation_6168476272459008160] &lt; 0 THEN [Calculation_6168476272459008160] END" />
+            </column>
+            <column caption="Var Part RDC Hausse" datatype="real" name="[Calculation_0134242844962957331]" role="measure" type="quantitative" default-format="*&quot;  &quot;▲ +0.0&quot; pts&quot;;&quot;  &quot;▼ -0.0&quot; pts&quot;;&quot;  &quot;● 0.0&quot; pts&quot;">
+              <calculation class="tableau" formula="IF [Calculation_8513605453571656489] &gt;= 0 THEN [Calculation_8513605453571656489] END" />
+            </column>
+            <column caption="Var Part RDC Baisse" datatype="real" name="[Calculation_8230329261387625924]" role="measure" type="quantitative" default-format="*&quot;  &quot;▲ +0.0&quot; pts&quot;;&quot;  &quot;▼ -0.0&quot; pts&quot;;&quot;  &quot;● 0.0&quot; pts&quot;">
+              <calculation class="tableau" formula="IF [Calculation_8513605453571656489] &lt; 0 THEN [Calculation_8513605453571656489] END" />
+            </column>
+            <column caption="Top 5 Filtre" datatype="boolean" name="[Calculation_7955366435699168274]" role="dimension" type="nominal">
               <calculation class="tableau" formula="[Year] = [Parameters].[Parameter 1] AND [Rank] &lt;= 5" />
             </column>
             <column caption="Zéro" datatype="integer" name="[Calculation_3343664427513886426]" role="measure" type="quantitative">
         <calculation class="tableau" formula="MIN(0)" />
       </column>
-      <column caption="Groupe Pays" datatype="string" name="[Calculation_1624205460029707072]" role="dimension" type="nominal">
+      <column caption="Année Choisie" datatype="integer" name="[Calculation_6178920486660175662]" role="measure" type="quantitative" default-format="*0">
+              <calculation class="tableau" formula="MIN([Year]) * 0 + [Parameters].[Parameter 1]" />
+            </column>
+            <column caption="Groupe Pays" datatype="string" name="[Calculation_1624205460029707072]" role="dimension" type="nominal">
               <calculation class="tableau" formula="IF [Is_DRC] THEN &quot;RD Congo&quot; ELSE &quot;Reste du monde&quot; END" />
             </column>
-            <column caption="Repère Jalon" datatype="integer" name="[Calculation_6441362007522624302]" role="measure" type="quantitative">
-              <calculation class="tableau" formula="IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END" />
+            <column caption="Repère Jalon" datatype="integer" name="[Calculation_6441362007522624302]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;">
+              <calculation class="tableau" formula="IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 2800 END" />
             </column>
             <column datatype="boolean" name="[Is_DRC]" role="dimension" type="nominal" />
       <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Is_DRC]" derivation="None" name="[none:Is_DRC:nk]" pivot="key" type="nominal" />
       <column-instance column="[Calculation_1624205460029707072]" derivation="None" name="[none:Calculation_1624205460029707072:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:41:20 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -425,13 +440,16 @@
             <column caption="Part RDC Waffle" datatype="real" name="[Calculation_4265324148828384262]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="MIN([DRC_Share])" />
             </column>
+            <column caption="Année Waffle" datatype="integer" name="[Calculation_5640076192215381167]" role="measure" type="quantitative" default-format="*0">
+              <calculation class="tableau" formula="MIN([Year])" />
+            </column>
             <column caption="Ligne Affichage" datatype="integer" name="[Calculation_9660691660796197216]" role="dimension" type="nominal">
               <calculation class="tableau" formula="11 - [Row]" />
             </column>
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_5217993220886735129]" derivation="User" name="[usr:Calculation_5217993220886735129:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:41:20 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -594,6 +612,12 @@
       <column caption="Var Valeur Export" datatype="real" name="[Calculation_3298843854269486607]" role="measure" type="quantitative" default-format="*▲ +0.0%;▼ -0.0%;● 0.0%">
               <calculation class="tableau" formula="IF [Calculation_7458998806090975319] &gt; 0&#10;THEN ([Calculation_4706521110326386590] - [Calculation_7458998806090975319]) / [Calculation_7458998806090975319] END" />
             </column>
+            <column caption="Var Valeur Export Hausse" datatype="real" name="[Calculation_9941694943223718341]" role="measure" type="quantitative" default-format="*&quot;  &quot;▲ +0.0%;&quot;  &quot;▼ -0.0%;&quot;  &quot;● 0.0%">
+              <calculation class="tableau" formula="IF [Calculation_3298843854269486607] &gt;= 0 THEN [Calculation_3298843854269486607] END" />
+            </column>
+            <column caption="Var Valeur Export Baisse" datatype="real" name="[Calculation_8801660000207738416]" role="measure" type="quantitative" default-format="*&quot;  &quot;▲ +0.0%;&quot;  &quot;▼ -0.0%;&quot;  &quot;● 0.0%">
+              <calculation class="tableau" formula="IF [Calculation_3298843854269486607] &lt; 0 THEN [Calculation_3298843854269486607] END" />
+            </column>
             <column caption="Prix Export USD/kg" datatype="real" name="[Calculation_0695675895302256637]" role="measure" type="quantitative" default-format="*#,##0.00&quot; $/kg&quot;">
         <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Value_USD] END)&#10;/ (SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Qty_t] END) * 1000)" />
       </column>
@@ -602,7 +626,7 @@
       </column>
       <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:41:20 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -843,7 +867,7 @@
       <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
       <column-instance column="[Mode]" derivation="None" name="[none:Mode:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:41:20 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1061,7 +1085,7 @@
             </column>
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:41:20 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1216,7 +1240,7 @@
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:41:20 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1375,7 +1399,8 @@
       <aliases enabled="yes" />
       <column datatype="real" name="[Latitude]" role="measure" type="quantitative" semantic-role="[Geographical].[Latitude]" />
       <column datatype="real" name="[Longitude]" role="measure" type="quantitative" semantic-role="[Geographical].[Longitude]" />
-      <column datatype="integer" name="[Visit_Year]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Workers]" role="measure" type="quantitative" default-format="n#,##0" />
+      <column datatype="integer" name="[Visit_Year]" role="dimension" type="ordinal" default-format="*0" />
       <column caption="Nb Sites" datatype="integer" name="[Calculation_2980534839406752084]" role="measure" type="quantitative" default-format="n#,##0">
               <calculation class="tableau" formula="COUNTD([Site_ID])" />
             </column>
@@ -1409,7 +1434,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:41:20 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1845,6 +1870,7 @@
       </connection>
       <aliases enabled="yes" />
       <column datatype="real" name="[Value_t]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;" />
+      <column datatype="real" name="[Share_Of_Source]" role="measure" type="quantitative" default-format="p0%" />
       <column datatype="integer" name="[Point_Order]" role="dimension" type="ordinal" />
       <column caption="Couleur Sankey" datatype="string" name="[Calculation_5522010489696603769]" role="dimension" type="nominal">
               <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; THEN &quot;Nœud&quot;&#10;ELSEIF [Data_Status] = &quot;estimation&quot; THEN &quot;Usages finaux (répartition mondiale)&quot;&#10;ELSE [Target]&#10;END" />
@@ -1861,7 +1887,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_5522010489696603769]" derivation="None" name="[none:Calculation_5522010489696603769:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:41:20 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -2196,13 +2222,21 @@
             <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
           </datasources>
           <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
+            <column caption="Var Part RDC Hausse" datatype="real" name="[Calculation_0134242844962957331]" role="measure" type="quantitative" default-format="*&quot;  &quot;▲ +0.0&quot; pts&quot;;&quot;  &quot;▼ -0.0&quot; pts&quot;;&quot;  &quot;● 0.0&quot; pts&quot;">
+              <calculation class="tableau" formula="IF [Calculation_8513605453571656489] &gt;= 0 THEN [Calculation_8513605453571656489] END" />
+            </column>
             <column caption="Part RDC" datatype="real" name="[Calculation_6150546152309128341]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="[Calculation_3890576328701957945] / [Calculation_9057776857089651505]" />
+            </column>
+            <column caption="Var Part RDC Baisse" datatype="real" name="[Calculation_8230329261387625924]" role="measure" type="quantitative" default-format="*&quot;  &quot;▲ +0.0&quot; pts&quot;;&quot;  &quot;▼ -0.0&quot; pts&quot;;&quot;  &quot;● 0.0&quot; pts&quot;">
+              <calculation class="tableau" formula="IF [Calculation_8513605453571656489] &lt; 0 THEN [Calculation_8513605453571656489] END" />
             </column>
             <column caption="Var Part RDC" datatype="real" name="[Calculation_8513605453571656489]" role="measure" type="quantitative" default-format="*▲ +0.0&quot; pts&quot;;▼ -0.0&quot; pts&quot;;● 0.0&quot; pts&quot;">
               <calculation class="tableau" formula="IF NOT ISNULL([Calculation_3282572075715995616]) THEN ([Calculation_6150546152309128341] - [Calculation_3282572075715995616]) * 100 END" />
             </column>
+            <column-instance column="[Calculation_0134242844962957331]" derivation="User" name="[usr:Calculation_0134242844962957331:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_6150546152309128341]" derivation="User" name="[usr:Calculation_6150546152309128341:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_8230329261387625924]" derivation="User" name="[usr:Calculation_8230329261387625924:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_8513605453571656489]" derivation="User" name="[usr:Calculation_8513605453571656489:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
           <aggregation value="true" />
@@ -2210,6 +2244,47 @@
         <style>
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
+          </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
+          <style-rule element="cell">
+            <format attr="text-align" value="left" />
+            <format attr="vertical-align" value="center" />
           </style-rule>
         </style>
         <panes>
@@ -2221,7 +2296,33 @@
             <encodings>
               <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6150546152309128341:qk]" />
               <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_8513605453571656489:qk]" />
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_0134242844962957331:qk]" />
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_8230329261387625924:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Part de la RDC dans la production minière mondiale de tantale</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">(t de tantale contenu).</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : USGS, Mineral Commodity Summaries</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#e8b85a" fontname="Tableau Bold" fontsize="24">&lt;[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6150546152309128341:qk]&gt;</run>
+                <run fontcolor="#e8b85a" fontname="Tableau Semibold" fontsize="11">&lt;[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_0134242844962957331:qk]&gt;</run>
+                <run fontcolor="#c85a32" fontname="Tableau Semibold" fontsize="11">&lt;[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_8230329261387625924:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />
@@ -2239,17 +2340,66 @@
             <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;">
               <calculation class="tableau" formula="SUM(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] THEN [Production_t] END)" />
             </column>
+            <column caption="Var Prod RDC Hausse" datatype="real" name="[Calculation_3901853399387614628]" role="measure" type="quantitative" default-format="*&quot;  &quot;▲ +0.0%;&quot;  &quot;▼ -0.0%;&quot;  &quot;● 0.0%">
+              <calculation class="tableau" formula="IF [Calculation_6168476272459008160] &gt;= 0 THEN [Calculation_6168476272459008160] END" />
+            </column>
             <column caption="Var Prod RDC" datatype="real" name="[Calculation_6168476272459008160]" role="measure" type="quantitative" default-format="*▲ +0.0%;▼ -0.0%;● 0.0%">
               <calculation class="tableau" formula="IF [Calculation_1549289981237445567] &gt; 0 THEN ([Calculation_3890576328701957945] - [Calculation_1549289981237445567]) / [Calculation_1549289981237445567] END" />
             </column>
+            <column caption="Var Prod RDC Baisse" datatype="real" name="[Calculation_8944181540764348803]" role="measure" type="quantitative" default-format="*&quot;  &quot;▲ +0.0%;&quot;  &quot;▼ -0.0%;&quot;  &quot;● 0.0%">
+              <calculation class="tableau" formula="IF [Calculation_6168476272459008160] &lt; 0 THEN [Calculation_6168476272459008160] END" />
+            </column>
             <column-instance column="[Calculation_3890576328701957945]" derivation="User" name="[usr:Calculation_3890576328701957945:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_3901853399387614628]" derivation="User" name="[usr:Calculation_3901853399387614628:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_6168476272459008160]" derivation="User" name="[usr:Calculation_6168476272459008160:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_8944181540764348803]" derivation="User" name="[usr:Calculation_8944181540764348803:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style>
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
+          </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
+          <style-rule element="cell">
+            <format attr="text-align" value="left" />
+            <format attr="vertical-align" value="center" />
           </style-rule>
         </style>
         <panes>
@@ -2261,7 +2411,33 @@
             <encodings>
               <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_3890576328701957945:qk]" />
               <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6168476272459008160:qk]" />
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_3901853399387614628:qk]" />
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_8944181540764348803:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Tonnes de tantale contenu, production minière. 2025 = estimation USGS.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Pas de valeur RDC publiée séparément en 2006, 2007, 2009 et 2010.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : USGS, Mineral Commodity Summaries</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#f4f2ee" fontname="Tableau Bold" fontsize="24">&lt;[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_3890576328701957945:qk]&gt;</run>
+                <run fontcolor="#e8b85a" fontname="Tableau Semibold" fontsize="11">&lt;[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_3901853399387614628:qk]&gt;</run>
+                <run fontcolor="#c85a32" fontname="Tableau Semibold" fontsize="11">&lt;[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_8944181540764348803:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />
@@ -2282,14 +2458,63 @@
             <column caption="Valeur Export M USD" datatype="real" name="[Calculation_4706521110326386590]" role="measure" type="quantitative" default-format="*#,##0.0&quot; M$&quot;">
               <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total]&#10;    THEN [Value_USD] END) / 1000000" />
             </column>
+            <column caption="Var Valeur Export Baisse" datatype="real" name="[Calculation_8801660000207738416]" role="measure" type="quantitative" default-format="*&quot;  &quot;▲ +0.0%;&quot;  &quot;▼ -0.0%;&quot;  &quot;● 0.0%">
+              <calculation class="tableau" formula="IF [Calculation_3298843854269486607] &lt; 0 THEN [Calculation_3298843854269486607] END" />
+            </column>
+            <column caption="Var Valeur Export Hausse" datatype="real" name="[Calculation_9941694943223718341]" role="measure" type="quantitative" default-format="*&quot;  &quot;▲ +0.0%;&quot;  &quot;▼ -0.0%;&quot;  &quot;● 0.0%">
+              <calculation class="tableau" formula="IF [Calculation_3298843854269486607] &gt;= 0 THEN [Calculation_3298843854269486607] END" />
+            </column>
             <column-instance column="[Calculation_3298843854269486607]" derivation="User" name="[usr:Calculation_3298843854269486607:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_4706521110326386590]" derivation="User" name="[usr:Calculation_4706521110326386590:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_8801660000207738416]" derivation="User" name="[usr:Calculation_8801660000207738416:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_9941694943223718341]" derivation="User" name="[usr:Calculation_9941694943223718341:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style>
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
+          </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
+          <style-rule element="cell">
+            <format attr="text-align" value="left" />
+            <format attr="vertical-align" value="center" />
           </style-rule>
         </style>
         <panes>
@@ -2301,7 +2526,33 @@
             <encodings>
               <text column="[federated.42efef85687a2f544a13d6da9dde].[usr:Calculation_4706521110326386590:qk]" />
               <text column="[federated.42efef85687a2f544a13d6da9dde].[usr:Calculation_3298843854269486607:qk]" />
+              <text column="[federated.42efef85687a2f544a13d6da9dde].[usr:Calculation_9941694943223718341:qk]" />
+              <text column="[federated.42efef85687a2f544a13d6da9dde].[usr:Calculation_8801660000207738416:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Valeur des exports déclarés par la RDC, minerais de niobium,</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">tantale et vanadium (SH 261590). Disponible pour 2023–2024.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : UN Comtrade</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#f4f2ee" fontname="Tableau Bold" fontsize="24">&lt;[federated.42efef85687a2f544a13d6da9dde].[usr:Calculation_4706521110326386590:qk]&gt;</run>
+                <run fontcolor="#e8b85a" fontname="Tableau Semibold" fontsize="11">&lt;[federated.42efef85687a2f544a13d6da9dde].[usr:Calculation_9941694943223718341:qk]&gt;</run>
+                <run fontcolor="#c85a32" fontname="Tableau Semibold" fontsize="11">&lt;[federated.42efef85687a2f544a13d6da9dde].[usr:Calculation_8801660000207738416:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />
@@ -2345,6 +2596,47 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
+          <style-rule element="cell">
+            <format attr="text-align" value="left" />
+            <format attr="vertical-align" value="center" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -2355,6 +2647,29 @@
             <encodings>
               <text column="[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_2980534839406752084:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Sites miniers artisanaux visités par l'IPIS ou ses partenaires</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">(2009–2026), tous minerais.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : IPIS – International Peace Information Service vzw</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#f4f2ee" fontname="Tableau Bold" fontsize="24">&lt;[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_2980534839406752084:qk]&gt;</run>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9">  sites · IPIS</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />
@@ -2384,11 +2699,13 @@
             <column datatype="string" name="[Province]" role="dimension" type="nominal" />
             <column datatype="string" name="[Site_ID]" role="dimension" type="nominal" />
             <column datatype="string" name="[Site_Name]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[Visit_Year]" role="dimension" type="ordinal" />
-            <column datatype="real" name="[Workers]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Territory]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[Visit_Year]" role="dimension" type="ordinal" default-format="*0" />
+            <column datatype="real" name="[Workers]" role="measure" type="quantitative" default-format="n#,##0" />
             <column-instance column="[Primary_Mineral]" derivation="Attribute" name="[attr:Primary_Mineral:nk]" pivot="key" type="nominal" />
             <column-instance column="[Province]" derivation="Attribute" name="[attr:Province:nk]" pivot="key" type="nominal" />
             <column-instance column="[Site_Name]" derivation="Attribute" name="[attr:Site_Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Territory]" derivation="Attribute" name="[attr:Territory:nk]" pivot="key" type="nominal" />
             <column-instance column="[Visit_Year]" derivation="Attribute" name="[attr:Visit_Year:ok]" pivot="key" type="ordinal" />
             <column-instance column="[Latitude]" derivation="Avg" name="[avg:Latitude:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Longitude]" derivation="Avg" name="[avg:Longitude:qk]" pivot="key" type="quantitative" />
@@ -2415,6 +2732,43 @@
             <format attr="washout" value="0.0" />
             <format attr="map-style" value="dark" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -2430,7 +2784,34 @@
               <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Province:nk]" />
               <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Primary_Mineral:nk]" />
               <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Visit_Year:ok]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Territory:nk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="10">&lt;[federated.91becb81d28066a606c4bf1e237c].[attr:Site_Name:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[attr:Territory:nk]&gt;</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">, </run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Minerai principal : </run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[sum:Workers:qk]&gt;</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9"> creuseurs · dernière visite </run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[attr:Visit_Year:ok]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Traçabilité : </run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : IPIS – International Peace Information Service vzw</run>
+              </formatted-text>
+            </customized-tooltip>
           </pane>
         </panes>
         <rows>[federated.91becb81d28066a606c4bf1e237c].[avg:Latitude:qk]</rows>
@@ -2472,6 +2853,51 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
+          <style-rule element="header">
+            <format attr="display" field="[federated.40bd298a307f974124e1114994cf].[none:Col:ok]" scope="cols" value="false" />
+            <format attr="display" field="[federated.40bd298a307f974124e1114994cf].[none:Calculation_9660691660796197216:ok]" scope="rows" value="false" />
+          </style-rule>
+          <style-rule element="label">
+            <format attr="display" field="[federated.40bd298a307f974124e1114994cf].[none:Col:ok]" value="false" />
+            <format attr="display" field="[federated.40bd298a307f974124e1114994cf].[none:Calculation_9660691660796197216:ok]" value="false" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -2479,9 +2905,26 @@
               <breakdown value="auto" />
             </view>
             <mark class="Square" />
+            <mark-sizing mark-sizing-setting="marks-scaling-off" />
             <encodings>
               <color column="[federated.40bd298a307f974124e1114994cf].[usr:Calculation_5217993220886735129:nk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="10">&lt;[federated.40bd298a307f974124e1114994cf].[usr:Calculation_5217993220886735129:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Chaque carré = 1 % de la production minière mondiale de tantale</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : USGS, Mineral Commodity Summaries</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element="mark">
+                <format attr="size" value="1.5" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows>[federated.40bd298a307f974124e1114994cf].[none:Calculation_9660691660796197216:ok]</rows>
@@ -2502,8 +2945,12 @@
             <column caption="Part RDC Waffle" datatype="real" name="[Calculation_4265324148828384262]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="MIN([DRC_Share])" />
             </column>
+            <column caption="Année Waffle" datatype="integer" name="[Calculation_5640076192215381167]" role="measure" type="quantitative" default-format="*0">
+              <calculation class="tableau" formula="MIN([Year])" />
+            </column>
             <column-instance column="[Calculation_2797134175323929426]" derivation="None" name="[none:Calculation_2797134175323929426:nk]" pivot="key" type="nominal" />
             <column-instance column="[Calculation_4265324148828384262]" derivation="User" name="[usr:Calculation_4265324148828384262:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_5640076192215381167]" derivation="User" name="[usr:Calculation_5640076192215381167:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
           <filter class="categorical" column="[federated.40bd298a307f974124e1114994cf].[none:Calculation_2797134175323929426:nk]">
             <groupfilter function="member" level="[none:Calculation_2797134175323929426:nk]" member="true" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
@@ -2517,6 +2964,47 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
+          <style-rule element="cell">
+            <format attr="text-align" value="left" />
+            <format attr="vertical-align" value="center" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -2526,7 +3014,36 @@
             <mark class="Text" />
             <encodings>
               <text column="[federated.40bd298a307f974124e1114994cf].[usr:Calculation_4265324148828384262:qk]" />
+              <text column="[federated.40bd298a307f974124e1114994cf].[usr:Calculation_5640076192215381167:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text />
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#e8b85a" fontname="Tableau Bold" fontsize="24">&lt;[federated.40bd298a307f974124e1114994cf].[usr:Calculation_4265324148828384262:qk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">de la production minière mondiale de tantale</run>
+                <run>Æ
+</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">vient de RD Congo en </run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">&lt;[federated.40bd298a307f974124e1114994cf].[usr:Calculation_5640076192215381167:qk]&gt;</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9" />
+                <run>Æ
+</run>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9">Carrés dorés : RD Congo · carrés bruns : reste du monde</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />
@@ -2541,6 +3058,9 @@
             <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
           </datasources>
           <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
+            <column caption="Année Choisie" datatype="integer" name="[Calculation_6178920486660175662]" role="measure" type="quantitative" default-format="*0">
+              <calculation class="tableau" formula="MIN([Year]) * 0 + [Parameters].[Parameter 1]" />
+            </column>
             <column caption="Top 5 Filtre" datatype="boolean" name="[Calculation_7955366435699168274]" role="dimension" type="nominal">
               <calculation class="tableau" formula="[Year] = [Parameters].[Parameter 1] AND [Rank] &lt;= 5" />
             </column>
@@ -2553,6 +3073,7 @@
             <column-instance column="[Is_DRC]" derivation="None" name="[none:Is_DRC:nk]" pivot="key" type="nominal" />
             <column-instance column="[Rank]" derivation="None" name="[none:Rank:ok]" pivot="key" type="ordinal" />
             <column-instance column="[Production_t]" derivation="Sum" name="[sum:Production_t:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_6178920486660175662]" derivation="User" name="[usr:Calculation_6178920486660175662:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
           <filter class="categorical" column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_7955366435699168274:nk]">
             <groupfilter function="member" level="[none:Calculation_7955366435699168274:nk]" member="true" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
@@ -2566,6 +3087,50 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+            <format attr="display" class="0" field="[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]" scope="cols" value="false" />
+          </style-rule>
+          <style-rule element="header">
+            <format attr="display" field="[federated.76e272da81b9459344b41cc20ee9].[none:Rank:ok]" scope="rows" value="false" />
+          </style-rule>
+          <style-rule element="label">
+            <format attr="display" field="[federated.76e272da81b9459344b41cc20ee9].[none:Rank:ok]" value="false" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -2576,7 +3141,32 @@
             <encodings>
               <color column="[federated.76e272da81b9459344b41cc20ee9].[none:Is_DRC:nk]" />
               <text column="[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]" />
+              <tooltip column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6178920486660175662:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="10">&lt;[federated.76e272da81b9459344b41cc20ee9].[none:Country_FR:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]&gt;</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9"> de tantale en </run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">&lt;[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6178920486660175662:qk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : USGS, Mineral Commodity Summaries</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="9">&lt;[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows>([federated.76e272da81b9459344b41cc20ee9].[none:Rank:ok] / [federated.76e272da81b9459344b41cc20ee9].[none:Country_FR:nk])</rows>
@@ -2595,7 +3185,7 @@
               <calculation class="tableau" formula="IF [Is_DRC] THEN &quot;RD Congo&quot; ELSE &quot;Reste du monde&quot; END" />
             </column>
             <column datatype="real" name="[Production_t]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;" />
-            <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
+            <column datatype="integer" name="[Year]" role="dimension" type="ordinal" default-format="*0" />
             <column-instance column="[Calculation_1624205460029707072]" derivation="None" name="[none:Calculation_1624205460029707072:nk]" pivot="key" type="nominal" />
             <column-instance column="[Year]" derivation="None" name="[none:Year:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Production_t]" derivation="Sum" name="[sum:Production_t:qk]" pivot="key" type="quantitative" />
@@ -2605,6 +3195,47 @@
         <style>
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
+          </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.76e272da81b9459344b41cc20ee9].[none:Year:qk]" field-type="quantitative" max="2025" min="2004" range-type="fixed" scope="cols" type="space" />
+            <encoding attr="space" class="0" field="[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]" field-type="quantitative" max="2800" min="0" range-type="fixed" scope="rows" type="space" />
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+            <format attr="title" class="0" field="[federated.76e272da81b9459344b41cc20ee9].[none:Year:qk]" scope="cols" value="" />
+            <format attr="title" class="0" field="[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]" scope="rows" value="" />
           </style-rule>
         </style>
         <panes>
@@ -2616,6 +3247,20 @@
             <encodings>
               <color column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_1624205460029707072:nk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="10">&lt;[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_1624205460029707072:nk]&gt;</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9"> · </run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">&lt;[federated.76e272da81b9459344b41cc20ee9].[none:Year:qk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]&gt;</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9"> de tantale contenu</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : USGS, Mineral Commodity Summaries</run>
+              </formatted-text>
+            </customized-tooltip>
           </pane>
         </panes>
         <rows>[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]</rows>
@@ -2630,11 +3275,11 @@
             <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
           </datasources>
           <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
-            <column caption="Repère Jalon" datatype="integer" name="[Calculation_6441362007522624302]" role="measure" type="quantitative">
-              <calculation class="tableau" formula="IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END" />
+            <column caption="Repère Jalon" datatype="integer" name="[Calculation_6441362007522624302]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;">
+              <calculation class="tableau" formula="IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 2800 END" />
             </column>
             <column datatype="string" name="[Event_Label]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
+            <column datatype="integer" name="[Year]" role="dimension" type="ordinal" default-format="*0" />
             <column-instance column="[Event_Label]" derivation="Attribute" name="[attr:Event_Label:nk]" pivot="key" type="nominal" />
             <column-instance column="[Year]" derivation="None" name="[none:Year:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_6441362007522624302]" derivation="User" name="[usr:Calculation_6441362007522624302:qk]" pivot="key" type="quantitative" />
@@ -2644,6 +3289,47 @@
         <style>
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
+          </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.76e272da81b9459344b41cc20ee9].[none:Year:qk]" field-type="quantitative" max="2025" min="2004" range-type="fixed" scope="cols" type="space" />
+            <encoding attr="space" class="0" field="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6441362007522624302:qk]" field-type="quantitative" max="2800" min="0" range-type="fixed" scope="rows" type="space" />
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+            <format attr="title" class="0" field="[federated.76e272da81b9459344b41cc20ee9].[none:Year:qk]" scope="cols" value="" />
+            <format attr="title" class="0" field="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6441362007522624302:qk]" scope="rows" value="" />
           </style-rule>
         </style>
         <panes>
@@ -2655,6 +3341,28 @@
             <encodings>
               <text column="[federated.76e272da81b9459344b41cc20ee9].[attr:Event_Label:nk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="10">&lt;[federated.76e272da81b9459344b41cc20ee9].[none:Year:qk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">&lt;[federated.76e272da81b9459344b41cc20ee9].[attr:Event_Label:nk]&gt;</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#e8b85a" fontname="Tableau Semibold" fontsize="9">&lt;[federated.76e272da81b9459344b41cc20ee9].[attr:Event_Label:nk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+                <format attr="mark-color" value="#e8b85a" />
+                <format attr="mark-transparency" value="140" />
+                <format attr="size" value="0.05" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows>[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6441362007522624302:qk]</rows>
@@ -2680,6 +3388,43 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -2687,11 +3432,40 @@
               <breakdown value="auto" />
             </view>
             <mark class="Pie" />
+            <mark-sizing mark-sizing-setting="marks-scaling-off" />
             <encodings>
               <color column="[federated.a95e20ea9d2fee21defbf8ea437d].[none:Province:nk]" />
               <wedge-size column="[federated.a95e20ea9d2fee21defbf8ea437d].[sum:Production_t:qk]" />
+              <text column="[federated.a95e20ea9d2fee21defbf8ea437d].[none:Province:nk]" />
               <tooltip column="[federated.a95e20ea9d2fee21defbf8ea437d].[sum:Production_t:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="10">&lt;[federated.a95e20ea9d2fee21defbf8ea437d].[none:Province:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.a95e20ea9d2fee21defbf8ea437d].[sum:Production_t:qk]&gt;</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9"> de coltan (concentré)</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : CTCPM, Ministère des Mines de la RDC — Statistiques minières 2025</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9">&lt;[federated.a95e20ea9d2fee21defbf8ea437d].[none:Province:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="9">&lt;[federated.a95e20ea9d2fee21defbf8ea437d].[sum:Production_t:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+                <format attr="size" value="2" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />
@@ -2717,6 +3491,43 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -2724,11 +3535,41 @@
               <breakdown value="auto" />
             </view>
             <mark class="Pie" />
+            <mark-sizing mark-sizing-setting="marks-scaling-off" />
             <encodings>
               <color column="[federated.a95e20ea9d2fee21defbf8ea437d].[none:Mode:nk]" />
               <wedge-size column="[federated.a95e20ea9d2fee21defbf8ea437d].[sum:Production_t:qk]" />
+              <text column="[federated.a95e20ea9d2fee21defbf8ea437d].[none:Mode:nk]" />
               <tooltip column="[federated.a95e20ea9d2fee21defbf8ea437d].[sum:Production_t:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="10">Production </run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="10">&lt;[federated.a95e20ea9d2fee21defbf8ea437d].[none:Mode:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.a95e20ea9d2fee21defbf8ea437d].[sum:Production_t:qk]&gt;</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9"> de coltan (concentré)</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : CTCPM, Ministère des Mines de la RDC — Statistiques minières 2025</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9">&lt;[federated.a95e20ea9d2fee21defbf8ea437d].[none:Mode:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="9">&lt;[federated.a95e20ea9d2fee21defbf8ea437d].[sum:Production_t:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+                <format attr="size" value="2" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />
@@ -2752,15 +3593,60 @@
             <column caption="Var Prod RDC" datatype="real" name="[Calculation_6168476272459008160]" role="measure" type="quantitative" default-format="*▲ +0.0%;▼ -0.0%;● 0.0%">
               <calculation class="tableau" formula="IF [Calculation_1549289981237445567] &gt; 0 THEN ([Calculation_3890576328701957945] - [Calculation_1549289981237445567]) / [Calculation_1549289981237445567] END" />
             </column>
+            <column caption="Année Choisie" datatype="integer" name="[Calculation_6178920486660175662]" role="measure" type="quantitative" default-format="*0">
+              <calculation class="tableau" formula="MIN([Year]) * 0 + [Parameters].[Parameter 1]" />
+            </column>
             <column-instance column="[Calculation_3890576328701957945]" derivation="User" name="[usr:Calculation_3890576328701957945:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_6150546152309128341]" derivation="User" name="[usr:Calculation_6150546152309128341:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_6168476272459008160]" derivation="User" name="[usr:Calculation_6168476272459008160:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_6178920486660175662]" derivation="User" name="[usr:Calculation_6178920486660175662:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
         <style>
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
+          </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
+          <style-rule element="cell">
+            <format attr="text-align" value="left" />
+            <format attr="vertical-align" value="top" />
           </style-rule>
         </style>
         <panes>
@@ -2773,7 +3659,30 @@
               <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_3890576328701957945:qk]" />
               <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6150546152309128341:qk]" />
               <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6168476272459008160:qk]" />
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6178920486660175662:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text />
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">En </run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">&lt;[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6178920486660175662:qk]&gt;</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">, la RD Congo a produit </run>
+                <run fontcolor="#e8b85a" fontname="Tableau Semibold" fontsize="10">&lt;[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_3890576328701957945:qk]&gt;</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10"> de tantale, soit </run>
+                <run fontcolor="#e8b85a" fontname="Tableau Semibold" fontsize="10">&lt;[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6150546152309128341:qk]&gt;</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10"> de l'offre mondiale (</run>
+                <run fontcolor="#e8b85a" fontname="Tableau Semibold" fontsize="10">&lt;[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6168476272459008160:qk]&gt;</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10"> sur un an).</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />
@@ -2796,6 +3705,7 @@
             </column>
             <column datatype="string" name="[Path_ID]" role="dimension" type="nominal" />
             <column datatype="integer" name="[Point_Order]" role="dimension" type="ordinal" />
+            <column datatype="real" name="[Share_Of_Source]" role="measure" type="quantitative" default-format="p0%" />
             <column datatype="string" name="[Source]" role="dimension" type="nominal" />
             <column datatype="string" name="[Target]" role="dimension" type="nominal" />
             <column datatype="real" name="[Value_t]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;" />
@@ -2804,6 +3714,7 @@
             <column-instance column="[Calculation_3745485147853072135]" derivation="Attribute" name="[attr:Calculation_3745485147853072135:nk]" pivot="key" type="nominal" />
             <column-instance column="[Source]" derivation="Attribute" name="[attr:Source:nk]" pivot="key" type="nominal" />
             <column-instance column="[Target]" derivation="Attribute" name="[attr:Target:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Share_Of_Source]" derivation="Avg" name="[avg:Share_Of_Source:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Value_t]" derivation="Avg" name="[avg:Value_t:qk]" pivot="key" type="quantitative" />
             <column-instance column="[X]" derivation="Avg" name="[avg:X:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Y]" derivation="Avg" name="[avg:Y:qk]" pivot="key" type="quantitative" />
@@ -2816,6 +3727,47 @@
         <style>
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
+          </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.57d8e34fec88524c1558ad7700b0].[avg:X:qk]" field-type="quantitative" max="2.45" min="-0.02" range-type="fixed" scope="cols" type="space" />
+            <encoding attr="space" class="0" field="[federated.57d8e34fec88524c1558ad7700b0].[avg:Y:qk]" field-type="quantitative" max="1" min="0" range-type="fixed" scope="rows" type="space" />
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+            <format attr="display" class="0" field="[federated.57d8e34fec88524c1558ad7700b0].[avg:X:qk]" scope="cols" value="false" />
+            <format attr="display" class="0" field="[federated.57d8e34fec88524c1558ad7700b0].[avg:Y:qk]" scope="rows" value="false" />
           </style-rule>
         </style>
         <panes>
@@ -2832,7 +3784,32 @@
               <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[attr:Target:nk]" />
               <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[avg:Value_t:qk]" />
               <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[attr:Calculation_3745485147853072135:nk]" />
+              <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[avg:Share_Of_Source:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="10">&lt;[federated.57d8e34fec88524c1558ad7700b0].[attr:Source:nk]&gt;</run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="10"> → </run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="10">&lt;[federated.57d8e34fec88524c1558ad7700b0].[attr:Target:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.57d8e34fec88524c1558ad7700b0].[avg:Value_t:qk]&gt;</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9"> de concentré (</run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.57d8e34fec88524c1558ad7700b0].[avg:Share_Of_Source:qk]&gt;</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9"> du flux sortant)</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">&lt;[federated.57d8e34fec88524c1558ad7700b0].[attr:Calculation_3745485147853072135:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : UN Comtrade 2024, SH 261590</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-transparency" value="191" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows>[federated.57d8e34fec88524c1558ad7700b0].[avg:Y:qk]</rows>
@@ -2866,18 +3843,80 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.57d8e34fec88524c1558ad7700b0].[avg:Calculation_3079685219697434429:qk]" field-type="quantitative" max="2.45" min="-0.02" range-type="fixed" scope="cols" type="space" />
+            <encoding attr="space" class="0" field="[federated.57d8e34fec88524c1558ad7700b0].[avg:Calculation_4277917494977760380:qk]" field-type="quantitative" max="1" min="0" range-type="fixed" scope="rows" type="space" />
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+            <format attr="display" class="0" field="[federated.57d8e34fec88524c1558ad7700b0].[avg:Calculation_3079685219697434429:qk]" scope="cols" value="false" />
+            <format attr="display" class="0" field="[federated.57d8e34fec88524c1558ad7700b0].[avg:Calculation_4277917494977760380:qk]" scope="rows" value="false" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
               <breakdown value="auto" />
             </view>
-            <mark class="Text" />
+            <mark class="Circle" />
             <encodings>
               <text column="[federated.57d8e34fec88524c1558ad7700b0].[none:Node:nk]" />
               <text column="[federated.57d8e34fec88524c1558ad7700b0].[avg:Value_t:qk]" />
               <lod column="[federated.57d8e34fec88524c1558ad7700b0].[none:Node:nk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text />
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="9">&lt;[federated.57d8e34fec88524c1558ad7700b0].[none:Node:nk]&gt;</run>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9"> · </run>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9">&lt;[federated.57d8e34fec88524c1558ad7700b0].[avg:Value_t:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="cell">
+                <format attr="text-align" value="right" />
+              </style-rule>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+                <format attr="mark-transparency" value="0" />
+                <format attr="size" value="0.05" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows>[federated.57d8e34fec88524c1558ad7700b0].[avg:Calculation_4277917494977760380:qk]</rows>
@@ -2903,6 +3942,47 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
+          <style-rule element="cell">
+            <format attr="text-align" value="left" />
+            <format attr="vertical-align" value="center" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -2913,6 +3993,37 @@
             <encodings>
               <text column="[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_5527389850706019165:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Prix de marché du minerai (tantalite) : 167 $/kg de Ta₂O₅ en 2024 (USGS).</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Le concentré exporté contient une part variable d'oxyde :</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">les deux prix ne se comparent pas directement.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Sources : UN Comtrade 2024 · USGS, Mineral Commodity Summaries 2026</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#f4f2ee" fontname="Tableau Bold" fontsize="24">&lt;[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_5527389850706019165:qk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">de concentré exporté par la RDC</run>
+                <run>Æ
+</run>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9">UN Comtrade 2024 · SH 261590</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />
@@ -2938,6 +4049,47 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
+          <style-rule element="cell">
+            <format attr="text-align" value="left" />
+            <format attr="vertical-align" value="center" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -2948,6 +4100,34 @@
             <encodings>
               <text column="[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_1083159539955979685:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Valeur unitaire des importations américaines de tantale brut</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">ou en poudre (SH 810320) : indicateur, pas un cours officiel.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : UN Comtrade 2024</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#f4f2ee" fontname="Tableau Bold" fontsize="24">&lt;[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_1083159539955979685:qk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">de tantale brut ou en poudre</run>
+                <run>Æ
+</run>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9">Valeur des imports US 2024 · SH 810320</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />
@@ -2977,6 +4157,47 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
+          <style-rule element="cell">
+            <format attr="text-align" value="left" />
+            <format attr="vertical-align" value="center" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -2988,6 +4209,39 @@
               <text column="[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_9840739966539365683:qk]" />
               <text column="[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_4134425657674509496:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Masse de tantale mesurée dans un iPhone broyé, valorisée</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">au prix du tantale brut.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Un seul iPhone analysé : ordre de grandeur, non représentatif.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : Université de Plymouth (2019), rapporté par NotebookCheck</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#f4f2ee" fontname="Tableau Bold" fontsize="24">&lt;[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_9840739966539365683:qk]&gt;</run>
+                <run fontcolor="#e8b85a" fontname="Tableau Semibold" fontsize="11">  soit </run>
+                <run fontcolor="#e8b85a" fontname="Tableau Semibold" fontsize="11">&lt;[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_4134425657674509496:qk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">de tantale : moins d'un centime de métal</run>
+                <run>Æ
+</run>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9">Un iPhone analysé (Univ. de Plymouth, 2019)</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />
@@ -3013,6 +4267,47 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
+          <style-rule element="cell">
+            <format attr="text-align" value="left" />
+            <format attr="vertical-align" value="center" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -3023,6 +4318,34 @@
             <encodings>
               <text column="[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_4537345206963620840:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Rapport entre le prix du kilo de tantale brut et celui du kilo</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">de concentré exporté : ordre de grandeur, produits différents.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Sources : UN Comtrade · USGS</run>
+              </formatted-text>
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#e8b85a" fontname="Tableau Bold" fontsize="24">&lt;[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_4537345206963620840:qk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">entre le kilo exporté et le kilo de métal</run>
+                <run>Æ
+</run>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9">Ordre de grandeur, produits différents</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />
@@ -3051,10 +4374,15 @@
             <column datatype="string" name="[Province]" role="dimension" type="nominal" />
             <column datatype="string" name="[Site_ID]" role="dimension" type="nominal" />
             <column datatype="string" name="[Site_Name]" role="dimension" type="nominal" />
-            <column datatype="real" name="[Workers]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Territory]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[Visit_Year]" role="dimension" type="ordinal" default-format="*0" />
+            <column datatype="real" name="[Workers]" role="measure" type="quantitative" default-format="n#,##0" />
             <column-instance column="[Armed_Actor_Type]" derivation="Attribute" name="[attr:Armed_Actor_Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Primary_Mineral]" derivation="Attribute" name="[attr:Primary_Mineral:nk]" pivot="key" type="nominal" />
             <column-instance column="[Province]" derivation="Attribute" name="[attr:Province:nk]" pivot="key" type="nominal" />
             <column-instance column="[Site_Name]" derivation="Attribute" name="[attr:Site_Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Territory]" derivation="Attribute" name="[attr:Territory:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Visit_Year]" derivation="Attribute" name="[attr:Visit_Year:ok]" pivot="key" type="ordinal" />
             <column-instance column="[Calculation_4383119797212128637]" derivation="Avg" name="[avg:Calculation_4383119797212128637:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Workers]" derivation="Avg" name="[avg:Workers:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
@@ -3076,6 +4404,47 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.91becb81d28066a606c4bf1e237c].[avg:Calculation_4383119797212128637:qk]" field-type="quantitative" max="0.6" min="-0.6" range-type="fixed" scope="rows" type="space" />
+            <encoding attr="space" class="0" field="[federated.91becb81d28066a606c4bf1e237c].[avg:Workers:qk]" field-type="quantitative" scale="log" scope="cols" type="space" />
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+            <format attr="display" class="0" field="[federated.91becb81d28066a606c4bf1e237c].[avg:Calculation_4383119797212128637:qk]" scope="rows" value="false" />
+            <format attr="title" class="0" field="[federated.91becb81d28066a606c4bf1e237c].[avg:Workers:qk]" scope="cols" value="Nombre de creuseurs (échelle log)" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -3090,7 +4459,45 @@
               <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Site_Name:nk]" />
               <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Province:nk]" />
               <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Armed_Actor_Type:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Territory:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Primary_Mineral:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[attr:Visit_Year:ok]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="10">&lt;[federated.91becb81d28066a606c4bf1e237c].[attr:Site_Name:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[attr:Territory:nk]&gt;</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">, </run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Minerai principal : </run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[sum:Workers:qk]&gt;</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9"> creuseurs · dernière visite </run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[attr:Visit_Year:ok]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Traçabilité : </run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#333333" fontname="Tableau Book" fontsize="9">Acteur armé : </run>
+                <run fontcolor="#333333" fontname="Tableau Semibold" fontsize="9">&lt;[federated.91becb81d28066a606c4bf1e237c].[attr:Armed_Actor_Type:nk]&gt;</run>
+                <run>Æ
+</run>
+                <run fontcolor="#787878" fontname="Tableau Book" fontsize="8">Source : IPIS – International Peace Information Service vzw</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-transparency" value="178" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows>([federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk] / [federated.91becb81d28066a606c4bf1e237c].[avg:Calculation_4383119797212128637:qk])</rows>
@@ -3152,6 +4559,47 @@
           <style-rule element="table">
             <format attr="background-color" value="#00000000" />
           </style-rule>
+          <style-rule element="worksheet">
+            <format attr="font-family" value="Tableau Book" />
+            <format attr="font-size" value="9" />
+            <format attr="color" value="#a39e93" />
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+            <format attr="show-null-value-warning" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="table-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="header-div">
+            <format attr="stroke-size" scope="rows" value="0" />
+            <format attr="line-visibility" scope="rows" value="off" />
+            <format attr="stroke-size" scope="cols" value="0" />
+            <format attr="line-visibility" scope="cols" value="off" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="tick-color" value="#00000000" />
+            <format attr="stroke-size" value="0" />
+            <format attr="line-visibility" value="off" />
+          </style-rule>
+          <style-rule element="cell">
+            <format attr="text-align" value="left" />
+            <format attr="vertical-align" value="center" />
+          </style-rule>
         </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
@@ -3165,6 +4613,42 @@
               <text column="[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_2688346700732919887:qk]" />
               <text column="[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_6949914709464632354:qk]" />
             </encodings>
+            <customized-tooltip show-buttons="false">
+              <formatted-text />
+            </customized-tooltip>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor="#e8b85a" fontname="Tableau Bold" fontsize="15">&lt;[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_2980534839406752084:qk]&gt;</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">  sites de coltan recensés par l'IPIS dans l'est de la RDC.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9" />
+                <run>Æ
+</run>
+                <run fontcolor="#e8b85a" fontname="Tableau Bold" fontsize="15">&lt;[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_7153253109808173211:qk]&gt;</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">  présentent une ingérence armée à la dernière visite.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9" />
+                <run>Æ
+</run>
+                <run fontcolor="#e8b85a" fontname="Tableau Bold" fontsize="15">&lt;[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_2688346700732919887:qk]&gt;</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">  des creuseurs travaillent sur un site sous ingérence armée.</run>
+                <run>Æ
+</run>
+                <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="9" />
+                <run>Æ
+</run>
+                <run fontcolor="#e8b85a" fontname="Tableau Bold" fontsize="15">&lt;[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_6949914709464632354:qk]&gt;</run>
+                <run fontcolor="#f4f2ee" fontname="Tableau Book" fontsize="10">  seulement sont couverts par la traçabilité (ITSCI, BSP).</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="false" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows />

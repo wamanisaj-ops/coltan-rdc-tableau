@@ -5,7 +5,7 @@
    ========================================================================== */
 
 const SHELL_CONFIG = {
-  author: "Votre nom",                 // <- à personnaliser (pied de page)
+  author: "Jean-Christopher Wamanisa", // pied de page
   vintage: "2024",                     // millésime des données
   dataStatus: "",                      // ex. "Données synthétiques" : badge + mention en pied de page
   sources: ["USGS", "UN Comtrade", "CTCPM (RDC)", "IPIS – International Peace Information Service vzw (ODC-By)"],

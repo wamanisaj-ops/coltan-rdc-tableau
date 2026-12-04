@@ -19,3 +19,6 @@ tableau/reference_*.twbx
 
 # Fichiers de récupération automatique de Tableau
 *.twbr
+
+# Aperçu pour écran à 150 % (scripts/04_build_twb.py --apercu), à ne pas publier
+tableau/apercu_150.twb

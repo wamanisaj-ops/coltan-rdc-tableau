@@ -231,12 +231,18 @@ def translate(formula: str, calc_ids: dict[str, str], param_ids: dict[str, str],
 # Champ : "dérivation:Nom:type" — dérivation none|sum|avg|min|max|ctd|usr|attr
 #         (usr = champ calculé déjà agrégé), type nk (discret) | ok (ordinal) | qk (continu)
 # ---------------------------------------------------------------------------
-MANIFEST = ["AnimationOnByDefault", "MarkAnimation", "ObjectModelEncapsulateLegacy", "ObjectModelExtractV2",
+# MapboxVectorStylesAndLayers : sans cette entrée, Tableau ignore le style de fond (map-style) des cartes
+MANIFEST = ["AnimationOnByDefault", "MapboxVectorStylesAndLayers", "MarkAnimation",
+            "ObjectModelEncapsulateLegacy", "ObjectModelExtractV2",
             "ObjectModelTableType", "SchemaViewerObjectModel", "SheetIdentifierTracking",
             "VConnDownstreamExtractsWithWarnings", "WindowsPersistSimpleIdentifiers"]
 OBJECT_ID = "Migrated Data"
 REMOTE_TYPE = {"integer": "20", "real": "5", "string": "129", "boolean": "11"}
 GEO_ROLES = {"Latitude": "[Geographical].[Latitude]", "Longitude": "[Geographical].[Longitude]"}
+# Fond de carte : « Tableau » = Mapbox intégré (Mapsources/Tableau.tms). Un nom vide désactive le
+# fond de carte et Tableau dessine alors un simple nuage de points Longitude × Latitude.
+MAP_SOURCE = "Tableau"
+MAP_STYLE = "dark"          # Carte → Cartes d'arrière-plan → Foncé
 DIMENSION_NUMERICS = {"Year", "Row", "Col", "Rank", "Step", "Point_Order", "Visit_Year"}
 DERIV = {"none": "None", "sum": "Sum", "avg": "Avg", "min": "Min", "max": "Max",
          "ctd": "CountD", "usr": "User", "attr": "Attribute"}
@@ -380,6 +386,7 @@ def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
     spec = dict(spec)
     spec["tooltip"] = [("attr:" + f.split(":", 1)[1]) if f.startswith("none:") else f
                        for f in spec.get("tooltip", [])]
+    is_map = any(f.split(":")[1] in GEO_ROLES for f in spec.get("rows", []) + spec.get("cols", []))
     ws = ET.SubElement(wss, "worksheet", {"name": spec["name"]})
     tbl = ET.SubElement(ws, "table")
     view = ET.SubElement(tbl, "view")
@@ -390,9 +397,9 @@ def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
         I = info[src]
         dsn = I["name"]
         ET.SubElement(dsx, "datasource", {"caption": src, "name": dsn})
-        if any(f.split(":")[1] in GEO_ROLES for f in spec.get("rows", []) + spec.get("cols", [])):
+        if is_map:
             # active le fond de carte (comme Tableau l'écrit lui-même)
-            ET.SubElement(ET.SubElement(view, "mapsources"), "mapsource", {"name": ""})
+            ET.SubElement(ET.SubElement(view, "mapsources"), "mapsource", {"name": MAP_SOURCE})
         deps = ET.SubElement(view, "datasource-dependencies", {"datasource": dsn})
         wanted = (spec.get("rows", []) + spec.get("cols", []) + spec.get("text", []) + spec.get("detail", [])
                   + spec.get("tooltip", []) + [f for f, _ in spec.get("filters", [])]
@@ -420,7 +427,12 @@ def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
             for f, _ in spec["filters"]:
                 ET.SubElement(sl, "column").text = shelf[f]
     ET.SubElement(view, "aggregation", {"value": "true"})
-    ET.SubElement(tbl, "style")
+    style = ET.SubElement(tbl, "style")
+    if is_map:
+        # fond Mapbox « Foncé », sans voile (washout 0) : accordé au fond minéral #0F1012
+        rule = ET.SubElement(style, "style-rule", {"element": "map"})
+        ET.SubElement(rule, "format", {"attr": "washout", "value": "0.0"})
+        ET.SubElement(rule, "format", {"attr": "map-style", "value": MAP_STYLE})
     panes = ET.SubElement(tbl, "panes")
     pane = ET.SubElement(panes, "pane", {"selection-relaxation-option": "selection-relaxation-allow"})
     pv = ET.SubElement(pane, "view")
@@ -617,6 +629,9 @@ def build() -> ET.ElementTree:
         ET.SubElement(ET.SubElement(obj, "properties", {"context": "extract"}), "relation",
                       {"name": "Extract", "table": "[Extract].[Extract]", "type": "table"})
         log(f"source « {caption} » : {filename}, {len(df.columns)} colonnes, {len(calcs)} champs calculés")
+
+    # Source de carte du classeur : Tableau.tms (Mapbox), comme Tableau l'écrit lui-même
+    ET.SubElement(ET.SubElement(wb, "mapsources"), "mapsource", {"name": MAP_SOURCE})
 
     # Feuilles
     wss = ET.SubElement(wb, "worksheets")

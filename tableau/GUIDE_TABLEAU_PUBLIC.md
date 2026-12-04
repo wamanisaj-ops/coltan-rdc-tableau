@@ -86,6 +86,7 @@ Il reste la **mise en forme**, à faire à la main, feuille par feuille :
 | :--- | :--- | :--- |
 | ~~Couleurs~~ | — | ✅ **Générées par le script** (palettes de `FORMULAS.md` §5 à §10) |
 | ~~Formats des nombres~~ | — | ✅ **Générés par le script** (`▲ +0.0%`, `#,##0 t`, `$/kg`…) |
+| ~~Fond de carte~~ | `P1 Carte` | ✅ **Généré par le script** (Mapbox *Foncé*, voile 0 %) |
 | Mise en page des textes | KPI, Légendes, Synthèse | Clic sur *Texte* → `…` : tailles et couleurs (`TEXTES.md`) |
 | Axes fixes et masqués | Sankey et Libellés (X de −0,02 à 2,45 ; Y de 0 à 1), Bulles (axe Y de −0,6 à 0,6) | Clic droit sur l'axe → *Modifier l'axe* |
 | Axe logarithmique | Bulles (axe X des creuseurs) | *Modifier l'axe* → *Logarithmique* |
@@ -193,8 +194,11 @@ Passe en **mode Présentation** (*F7*) et vérifie :
 ## Étape 6 — Finitions (≈ 30 min)
 
 - [ ] **Infobulles** : mise en forme (fond `#241E17`, texte `#F4F2EE`) et sources (`TEXTES.md`).
-- [ ] **Fond de carte** (page 1) : *Carte → Fonds de carte → Sombre*, ou un style Mapbox avec ton propre jeton
-      (*Carte → Fonds de carte → Gérer → Ajouter → Mapbox*).
+- [x] **Fond de carte** (page 1) : ✅ **généré par le script** (fond Mapbox *Foncé*, voile 0 %).
+      Pour un style Mapbox personnalisé avec ton propre jeton :
+      *Carte → Cartes d'arrière-plan → Ajouter une carte Mapbox…*.
+      Si la carte s'affiche un jour comme un nuage de points avec des axes « Longitude moy. /
+      Latitude moy. », c'est que la source de carte est désactivée : *Carte → Cartes d'arrière-plan → Foncé*.
 - [ ] **Nom d'auteur** : il reste « Votre nom » dans le pied de page des fonds. Pour le changer,
       modifier `ui_templates/shell.js`, relancer `scripts/03_render_backgrounds.py`, puis remplacer
       les 4 images de fond dans Tableau.

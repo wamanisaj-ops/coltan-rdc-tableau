@@ -2,6 +2,7 @@
 <workbook source-build="2026.3.2 (20263.26.1120.1648)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
   <document-format-change-manifest>
     <AnimationOnByDefault />
+    <MapboxVectorStylesAndLayers />
     <MarkAnimation />
     <ObjectModelEncapsulateLegacy />
     <ObjectModelExtractV2 />
@@ -172,7 +173,7 @@
       <column-instance column="[Is_DRC]" derivation="None" name="[none:Is_DRC:nk]" pivot="key" type="nominal" />
       <column-instance column="[Calculation_1624205460029707072]" derivation="None" name="[none:Calculation_1624205460029707072:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -453,7 +454,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_5217993220886735129]" derivation="User" name="[usr:Calculation_5217993220886735129:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -624,7 +625,7 @@
       </column>
       <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -865,7 +866,7 @@
       <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
       <column-instance column="[Mode]" derivation="None" name="[none:Mode:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1083,7 +1084,7 @@
             </column>
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1238,7 +1239,7 @@
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1431,7 +1432,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1883,7 +1884,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_5522010489696603769]" derivation="None" name="[none:Calculation_5522010489696603769:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:05:37 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -2150,6 +2151,9 @@
       </object-graph>
     </datasource>
   </datasources>
+  <mapsources>
+    <mapsource name="Tableau" />
+  </mapsources>
   <worksheets>
     <worksheet name="Contrôle">
       <table>
@@ -2317,7 +2321,7 @@
             <datasource caption="Mines IPIS" name="federated.91becb81d28066a606c4bf1e237c" />
           </datasources>
           <mapsources>
-            <mapsource name="" />
+            <mapsource name="Tableau" />
           </mapsources>
           <datasource-dependencies datasource="federated.91becb81d28066a606c4bf1e237c">
             <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
@@ -2343,7 +2347,12 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="map">
+            <format attr="washout" value="0.0" />
+            <format attr="map-style" value="dark" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>

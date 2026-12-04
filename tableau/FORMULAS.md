@@ -393,13 +393,15 @@ IF [Is_DRC] THEN "RD Congo" ELSE "Reste du monde" END
 IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 2800 END
 ```
 
-Construction générée : une 2ᵉ feuille `P2 Jalons` **superposée** à `P2 Courbe` (même position), plutôt
-qu'un axe double.
+Construction générée : **axe double** dans la feuille `P2 Courbe`. Lignes : `[Repère Jalon]` puis
+`SUM([Production_t])` (*Axe double*). Une feuille superposée capterait la souris et masquerait les
+infobulles de la courbe.
 
-1. Les deux feuilles ont les **mêmes axes fixes** : X (`Year`) de `2004` à `2025`, Y de `0` à `2800` t, titres
-   d'axe vides. `[Repère Jalon]` vaut le haut de l'axe Y et porte le même format que `Production_t` : les
-   deux axes Y sont identiques et se superposent exactement.
-2. Marque **Barre**, taille minimale, couleur `#E8B85A` à 55 % d'opacité.
+1. Les deux axes Y sont **fixes** et identiques (`0` à `2800` t), X (`Year`) de `2004` à `2025`, titres
+   d'axe vides. `[Repère Jalon]` vaut le haut de l'axe Y et porte le même format que `Production_t` ; l'axe
+   de droite (production) est masqué.
+2. Calque `[Repère Jalon]` : marque **Barre**, taille minimale, couleur `#E8B85A` à 40 % d'opacité.
+   Calque `Production_t` : **Aire** opaque, dessinée devant : les barres n'apparaissent qu'au-dessus de l'aire.
 3. Étiquette : `ATTR([Event_Label])` en haut de barre, *Tableau Semibold* 9 pt `#E8B85A`.
 5. Jalons affichés : 2007 Smartphones · 2010 Dodd-Frank · 2018 Pic 2018 · 2024 Rubaya (`Show_Event` = Vrai).
    Pour changer les jalons, modifier `Show_On_Chart` dans `key_events.csv` (ou dans `scripts/01_fetch_and_clean.py`)
@@ -487,19 +489,16 @@ END
 > Les flux informels (ex. via le Rwanda) n'apparaissent pas dans les statistiques déclarées.
 
 ```
-// [X Libellé]  — un point par nœud, à droite du rectangle
-IF [Element_Type] = "Node" AND [Point_Order] = 2 THEN [X] + 0.015 END
-```
-
-```
 // [Y Libellé]  — centre vertical du nœud
 IF [Element_Type] = "Node" AND [Point_Order] = 2 THEN {FIXED [Path_ID] : AVG([Y])} END
 ```
 
-**Libellés des nœuds** : faire une 2ᵉ feuille superposée exactement sur la 1ʳᵉ, mêmes axes fixes,
-fond *Aucun*.
+**Libellés des nœuds** : **axe double** dans la même feuille (une feuille superposée capterait la souris
+et masquerait les infobulles des rubans). Lignes `AVG([Y])` puis `AVG([Y Libellé])` (*Axe double*, mêmes
+bornes fixes 0–1, axes masqués).
 
-- Colonnes `AVG([X Libellé])` · Lignes `AVG([Y Libellé])` · Détail `[Node]`.
+- Calque `AVG([Y Libellé])` : Détail `[Path_ID]` et `[Point_Order]` ; seul le point 2 de chaque nœud (bord
+  droit du rectangle) a un `[Y Libellé]` non nul.
 - Marque **Cercle** invisible (opacité 0, taille minimale), étiquette `<[Node]> · <AVG([Value_t])>` alignée **à droite** (sur un cercle, le texte se place alors à droite du point), *Tableau Semibold* 9 pt `#F4F2EE` puis *Tableau Book* 9 pt `#A39E93`. Une marque Texte reste centrée sur son point, quel que soit l'alignement.
 
 Couleurs des intermédiaires :
@@ -650,7 +649,7 @@ converties et arrondies (34 px → 24 pt, 13 px → 10 pt…).
 | Notes, sources | Tableau Book | 9 pt | `#A39E93` |
 | Libellés du Sankey, des barres, des jalons | Tableau Semibold | 9 pt | `#F4F2EE` (jalons `#E8B85A`) |
 | Axes, en-têtes, légendes (police de chaque feuille) | Tableau Book | 9 pt | `#A39E93` |
-| Infobulles | Tableau Book / Semibold | 8–10 pt | `#333333`, source en `#787878` : le fond de l'infobulle est fixé par Tableau (clair) ; générées par `scripts/twb_finish.py` (`TOOLTIP`) |
+| Infobulles | Tableau Book / Semibold | 9–12 pt | `#333333`, source en `#6B6B6B` : le fond de l'infobulle est fixé par Tableau (clair) ; générées par `scripts/twb_finish.py` (`TOOLTIP`) |
 
 **Lignes** (générées pour chaque feuille) : quadrillage, lignes de zéro, séparateurs de lignes et de colonnes,
 règles et graduations des axes à *Aucun* ; libellés de champs (« Rank », « Col »…) masqués ; indicateur

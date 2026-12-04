@@ -44,12 +44,12 @@ DASHBOARDS = [
         "p1_waffle_legend": ["P1 Waffle Légende"], "p1_top5": ["P1 Top 5"],
     }),
     ("02 Production", "page2", "page2_production.png", "overlay_tutorial_p2.png", {
-        "p2_timeline": ["P2 Courbe", "P2 Jalons"],
+        "p2_timeline": ["P2 Courbe"],
         "p2_donut_province": ["P2 Donut Provinces"], "p2_donut_mode": ["P2 Donut Mode"],
         "p2_narrative": ["P2 À retenir"],
     }),
     ("03 Chaîne de Valeur", "page3", "page3_value_chain.png", "overlay_tutorial_p3.png", {
-        "p3_sankey": ["P3 Sankey", "P3 Sankey Libellés"],
+        "p3_sankey": ["P3 Sankey"],
         "p3_value_mine": ["P3 Prix Export"], "p3_value_refined": ["P3 Prix Brut"],
         "p3_value_phone": ["P3 Smartphone"], "p3_value_ratio": ["P3 Multiplicateur"],
     }),
@@ -82,6 +82,8 @@ METHOD_TEXT = [  # (mot-clé en Semibold, suite en Book) ; None = ligne vide
 TEXT_PRIMARY, TEXT_SECONDARY = "#f4f2ee", "#a39e93"
 PANEL_BG, PANEL_BORDER = "#241e17", "#5f4519"
 TRANSPARENT = "#00000000"
+# Cartes de filtre et commande du paramètre : texte ivoire sur fond minéral (par défaut : gris sur gris)
+CONTROL_STYLE = {"text": TEXT_PRIMARY, "title": "#e8b85a", "bg": "#0f1012"}
 CLEAR_PNG = "button_transparent.png"   # boutons Afficher/Masquer : 4 × 4 px, alpha 1/255 (un pixel
 #                                        d'alpha 0 ne capte pas le clic)
 
@@ -159,6 +161,16 @@ def build_shared_views(wb: ET.Element, ctx: Ctx) -> None:
                                                "user:ui-enumeration": "all", "user:ui-marker": "enumerate"})
 
 
+def control_style(style: ET.Element, kind: str) -> None:
+    """Mise en forme des cartes (Mise en forme → Filtres / Paramètres) : kind = quick-filter (style de
+    la feuille qui porte les filtres) ou parameter-ctrl (style du tableau de bord), relevé dans Tableau."""
+    rule = ET.SubElement(style, "style-rule", {"element": kind})
+    ET.SubElement(rule, "format", {"attr": "color", "value": CONTROL_STYLE["text"]})
+    ET.SubElement(rule, "format", {"attr": "background-color", "value": CONTROL_STYLE["bg"]})
+    rule = ET.SubElement(style, "style-rule", {"element": kind + "-title"})
+    ET.SubElement(rule, "format", {"attr": "color", "value": CONTROL_STYLE["title"]})
+
+
 def write_clear_png(path: Path) -> None:
     """PNG 4 × 4 quasi transparent (RGBA, alpha 1/255), sans dépendance."""
     import struct
@@ -188,7 +200,7 @@ def build_dashboards(wb: ET.Element, wins: ET.Element, ctx: Ctx) -> int:
     for dash, page, bg, overlay, sheet_zones in DASHBOARDS:
         coords = {z["id"]: z for z in ctx.coords[page]}
         db = ET.SubElement(dbs, "dashboard", {"enable-sort-zone-taborder": "true", "name": dash})
-        ET.SubElement(db, "style")
+        control_style(ET.SubElement(db, "style"), "parameter-ctrl")
         ET.SubElement(db, "size", {"maxheight": str(H), "maxwidth": str(W), "minheight": str(H),
                                    "minwidth": str(W), "sizing-mode": "fixed"})
         host = FILTER_HOST.get(page)

@@ -54,7 +54,7 @@ Pour le régénérer après une modification des données ou des formules :
 | `Chaîne de valeur` | `value_chain.csv` | `[Valeur Étape 1]` à `[Valeur Étape 6]` |
 | `Prix` | `tantalum_prices.csv` | — |
 | `Mines IPIS` | `ipis_mines_rdc.csv` | `[Statut Traçabilité]`, `[Visite Récente]`, `[Jitter]`, pourcentages |
-| `Sankey` | `trade_sankey.csv` | `[Couleur Sankey]`, `[Statut Lien]`, `[X Libellé]`, `[Y Libellé]` |
+| `Sankey` | `trade_sankey.csv` | `[Couleur Sankey]`, `[Statut Lien]`, `[Y Libellé]` |
 
 **Contrôle** : dans la feuille `Contrôle`, source `Production`, glisser `Year` en *Filtres* (garder 2024)
 et double-cliquer sur `Production_t` : on doit lire **2 500**. Glisser ensuite `Prod RDC` : on doit lire **1 270**.
@@ -86,16 +86,16 @@ Tableau Public 2026.3 sur les 4 tableaux de bord.
 | Polices *Tableau Book* 9 pt `#A39E93` (axes, en-têtes, légendes) | Toutes | ✅ généré (`FORMULAS.md` §12) |
 | Quadrillage, lignes de zéro, séparateurs, règles et graduations d'axe : *Aucun* | Toutes | ✅ généré |
 | Libellés de champs (« Rank », « Col »…) masqués | Toutes | ✅ généré |
-| Indicateur « N valeurs null » masqué | Toutes (`P2 Jalons`, `P3 Sankey`, `P4 Bulles`…) | ✅ généré |
+| Indicateur « N valeurs null » masqué | Toutes (`P2 Courbe`, `P3 Sankey`, `P4 Bulles`…) | ✅ généré |
 | Textes mis en forme (tailles, couleurs, variation colorée selon le signe) | KPI, Waffle Légende, À retenir, cartes de la page 3, Synthèse | ✅ généré (`TEXTES.md`) |
-| Axes fixes et masqués (X de −0,02 à 2,45 ; Y de 0 à 1) | `P3 Sankey`, `P3 Sankey Libellés` | ✅ généré |
-| Libellés à droite des nœuds, sur une ligne (`Nœud · tonnage`) | `P3 Sankey Libellés` | ✅ généré |
+| Axes fixes et masqués (X de −0,02 à 2,45 ; Y de 0 à 1) | `P3 Sankey` (axe double) | ✅ généré |
+| Libellés à droite des nœuds, sur une ligne (`Nœud · tonnage`) | `P3 Sankey` (2ᵉ axe) | ✅ généré |
 | Axe Y fixe de −0,6 à 0,6 et masqué ; axe X logarithmique « Nombre de creuseurs » | `P4 Bulles` | ✅ généré |
 | En-têtes masqués | `P1 Waffle` (lignes et colonnes), `P1 Top 5` (`Rank`) | ✅ généré |
 | Axe masqué, valeurs en étiquette | `P1 Top 5` | ✅ généré |
 | Cases du Waffle à ≈ 85 % de la cellule | `P1 Waffle` | ✅ généré |
 | Infobulles (texte, source, sans boutons de commande) | Toutes (aucune sur les feuilles de texte) | ✅ généré (`TEXTES.md`) |
-| Jalons superposés à la courbe (mêmes axes fixes : 2004–2025, 0–2 800 t) | `P2 Courbe`, `P2 Jalons` | ✅ généré (`FORMULAS.md` §8) |
+| Jalons superposés à la courbe (mêmes axes fixes : 2004–2025, 0–2 800 t) | `P2 Courbe` (axe double) | ✅ généré (`FORMULAS.md` §8) |
 | Taille des secteurs et noms des provinces / modes en étiquette | Donuts | ✅ généré |
 | Trou des donuts | Donuts | Optionnel, à la main : axe double avec un cercle `#181A1E` (`FORMULAS.md` §8) |
 | Barres arrondies | `P1 Top 5` | Optionnel, à la main : astuce des lignes épaisses (§6) ; la feuille utilise des barres simples |
@@ -124,8 +124,6 @@ Tableau Public 2026.3 sur les 4 tableaux de bord.
 | `P2 Donut Mode` | `p2_donut_mode` | Production coltan | §8 |
 | `P2 À retenir` | `p2_narrative` | Production | `TEXTES.md` page 2 |
 | `P3 Sankey` | `p3_sankey` | Sankey | §9 |
-| `P3 Sankey Libellés` | `p3_sankey` (même position) | Sankey | §9, libellés |
-| `P2 Jalons` | `p2_timeline` (même position) | Production | §8, barres de jalons |
 | `P3 Prix Export` | `p3_value_mine` | Chaîne de valeur | §9 (étape 1) |
 | `P3 Prix Brut` | `p3_value_refined` | Chaîne de valeur | §9 (étape 3) |
 | `P3 Smartphone` | `p3_value_phone` | Chaîne de valeur | §9 (étapes 4–5) |
@@ -161,8 +159,8 @@ Il reste à contrôler :
 
 - [ ] **4.1** Ouvrir chaque page en mode Présentation (*F7*) et vérifier que chaque feuille tombe dans
       son cadre (si les finitions de l'étape 3 changent une taille, rien à recaler : les positions sont fixes).
-- [ ] **4.2** Les cartes de filtre du panneau Filtres sont aux couleurs par défaut de Tableau
-      (listes déroulantes gris clair). Pour les accorder au thème : *Mise en forme → Filtres*.
+- [x] **4.2** Cartes de filtre et commande `Année` : ✅ **générées** (titres `#E8B85A`, texte `#F4F2EE` sur
+      `#0F1012`, `CONTROL_STYLE` dans `scripts/twb_dashboards.py`).
 - [ ] **4.3 Texte méthodologique** (page 4) : il est en 10 pt. Si, une fois publié, il déborde de son
       cadre, le raccourcir dans `METHOD_TEXT` (`scripts/twb_dashboards.py`) plutôt que d'agrandir le cadre.
 

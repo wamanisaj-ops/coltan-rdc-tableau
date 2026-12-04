@@ -188,7 +188,6 @@ SOURCES = [
          'IF [Data_Status] = "estimation"\n'
          'THEN "Estimation : répartition mondiale des usages en 2020 (USGS) appliquée à cette destination"\n'
          'ELSE "Exports déclarés par la RDC — UN Comtrade"\nEND'),
-        ("X Libellé", "real", M, 'IF [Element_Type] = "Node" AND [Point_Order] = 2 THEN [X] + 0.015 END'),
         ("Y Libellé", "real", M,
          'IF [Element_Type] = "Node" AND [Point_Order] = 2 THEN {FIXED [Path_ID] : AVG([Y])} END'),
     ]),
@@ -333,6 +332,9 @@ FORMATS = {
     ("Mines IPIS", "Visit_Year"): "*0",
 }
 
+# Noms affichés des colonnes brutes (titres des cartes de filtre, infobulles par défaut)
+CAPTIONS = {("Mines IPIS", "Primary_Mineral"): "Minerai principal"}
+
 ANNEE_WAFFLE = ("none:Filtre Année Waffle:nk", "true")
 
 SHEETS = [
@@ -359,10 +361,12 @@ SHEETS = [
      "color": "none:Is_DRC:nk", "text": ["sum:Production_t:qk"],
      "filters": [("none:Top 5 Filtre:nk", "true")]},
     # --- Page 2 ---------------------------------------------------------------------------
-    {"name": "P2 Courbe", "source": "Production", "mark": "Area",
-     "cols": ["none:Year:qk"], "rows": ["sum:Production_t:qk"], "color": "none:Groupe Pays:nk"},
-    {"name": "P2 Jalons", "source": "Production", "mark": "Bar",
-     "cols": ["none:Year:qk"], "rows": ["usr:Repère Jalon:qk"], "text": ["attr:Event_Label:nk"]},
+    # Double axe : une seule feuille, pour que le survol atteigne la courbe (une feuille superposée
+    # capterait la souris). Le 2ᵉ calque est dessiné devant : l'aire masque le bas des barres de jalons.
+    {"name": "P2 Courbe", "source": "Production", "cols": ["none:Year:qk"], "layers": [
+        {"name": "P2 Jalons", "mark": "Bar", "rows": "usr:Repère Jalon:qk", "text": ["attr:Event_Label:nk"]},
+        {"name": "P2 Aire", "mark": "Area", "rows": "sum:Production_t:qk", "color": "none:Groupe Pays:nk"},
+    ]},
     {"name": "P2 Donut Provinces", "source": "Production coltan", "mark": "Pie",
      "angle": "sum:Production_t:qk", "color": "none:Province:nk",
      "tooltip": ["sum:Production_t:qk"]},
@@ -372,13 +376,15 @@ SHEETS = [
     {"name": "P2 À retenir", "source": "Production", "mark": "Text",
      "text": ["usr:Prod RDC:qk", "usr:Part RDC:qk", "usr:Var Prod RDC:qk"]},
     # --- Page 3 ---------------------------------------------------------------------------
-    {"name": "P3 Sankey", "source": "Sankey", "mark": "Polygon",
-     "cols": ["avg:X:qk"], "rows": ["avg:Y:qk"], "detail": ["none:Path_ID:nk"],
-     "path": "none:Point_Order:ok", "color": "none:Couleur Sankey:nk",
-     "tooltip": ["none:Source:nk", "none:Target:nk", "avg:Value_t:qk", "none:Statut Lien:nk"]},
-    {"name": "P3 Sankey Libellés", "source": "Sankey", "mark": "Circle",   # cercles invisibles, étiquettes
-     "cols": ["avg:X Libellé:qk"], "rows": ["avg:Y Libellé:qk"], "detail": ["none:Node:nk"],
-     "text": ["none:Node:nk", "avg:Value_t:qk"]},
+    # Double axe : rubans, puis libellés des nœuds devant (cercles invisibles au bord droit du nœud,
+    # seul point où [Y Libellé] n'est pas nul)
+    {"name": "P3 Sankey", "source": "Sankey", "cols": ["avg:X:qk"], "layers": [
+        {"name": "P3 Sankey Rubans", "mark": "Polygon", "rows": "avg:Y:qk", "detail": ["none:Path_ID:nk"],
+         "path": "none:Point_Order:ok", "color": "none:Couleur Sankey:nk",
+         "tooltip": ["none:Source:nk", "none:Target:nk", "avg:Value_t:qk", "none:Statut Lien:nk"]},
+        {"name": "P3 Sankey Libellés", "mark": "Circle", "rows": "avg:Y Libellé:qk",
+         "detail": ["none:Path_ID:nk", "none:Point_Order:ok"], "text": ["none:Node:nk", "avg:Value_t:qk"]},
+    ]},
     {"name": "P3 Prix Export", "source": "Chaîne de valeur", "mark": "Text", "text": ["usr:Valeur Étape 1:qk"]},
     {"name": "P3 Prix Brut", "source": "Chaîne de valeur", "mark": "Text", "text": ["usr:Valeur Étape 3:qk"]},
     {"name": "P3 Smartphone", "source": "Chaîne de valeur", "mark": "Text",
@@ -410,20 +416,62 @@ def field_instance(spec_field: str, I: dict) -> tuple[str, str, ET.Element]:
     return internal, f"[{d}:{internal}:{t}]", dep
 
 
-def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
-    # Un champ non agrégé en infobulle doit passer par ATTR() (sinon avertissement dans la feuille)
-    spec = dict(spec)
+MARK_KEYS = ("color", "size", "path", "angle")
+
+
+def prepare_card(card: dict, rows: list, cols: list) -> dict:
+    """Carte Repères d'une feuille ou d'un calque : y ajoute les champs cités dans le libellé et
+    l'infobulle mis en forme."""
+    card = dict(card)
     # Champs cités dans le libellé mis en forme : ils doivent être sur la carte Texte / Détail
-    label_fields = finish.label_fields(spec)
-    on_card = spec.get("text", []) + spec.get("detail", []) + spec.get("tooltip", [])
-    spec["text"] = spec.get("text", []) + [f for f in dict.fromkeys(label_fields) if f not in on_card]
+    label_fields = finish.label_fields(card)
+    on_card = card.get("text", []) + card.get("detail", []) + card.get("tooltip", [])
+    card["text"] = card.get("text", []) + [f for f in dict.fromkeys(label_fields) if f not in on_card]
     # Champs cités dans l'infobulle : sur la carte Infobulle s'ils ne sont pas déjà dans la vue
-    in_view = (spec["text"] + spec.get("detail", []) + spec.get("tooltip", []) + spec.get("rows", [])
-               + spec.get("cols", []) + [spec[k] for k in ("color", "size", "path", "angle") if spec.get(k)])
-    spec["tooltip"] = spec.get("tooltip", []) + [f for f in dict.fromkeys(finish.tooltip_fields(spec))
+    in_view = (card["text"] + card.get("detail", []) + card.get("tooltip", []) + rows + cols
+               + [card[k] for k in MARK_KEYS if card.get(k)])
+    card["tooltip"] = card.get("tooltip", []) + [f for f in dict.fromkeys(finish.tooltip_fields(card))
                                                  if f not in in_view]
-    spec["tooltip"] = [("attr:" + f.split(":", 1)[1]) if f.startswith("none:") else f
-                       for f in spec.get("tooltip", [])]
+    # Un champ non agrégé en infobulle doit passer par ATTR() (sinon avertissement dans la feuille)
+    card["tooltip"] = [("attr:" + f.split(":", 1)[1]) if f.startswith("none:") else f
+                       for f in card.get("tooltip", [])]
+    return card
+
+
+def card_fields(card: dict) -> list:
+    return (card.get("text", []) + card.get("detail", []) + card.get("tooltip", [])
+            + [card[k] for k in MARK_KEYS if card.get(k)])
+
+
+def build_pane(panes: ET.Element, card: dict, shelf: dict, attrs: dict) -> None:
+    pane = ET.SubElement(panes, "pane", attrs)
+    pv = ET.SubElement(pane, "view")
+    ET.SubElement(pv, "breakdown", {"value": "auto"})
+    ET.SubElement(pane, "mark", {"class": card.get("mark", "Automatic")})
+    enc = [(k, card[k]) for k in ("color", "size") if card.get(k)]
+    enc += [("wedge-size", card["angle"])] if card.get("angle") else []
+    enc += [("text", f) for f in card.get("text", [])] + [("lod", f) for f in card.get("detail", [])]
+    enc += [("path", card["path"])] if card.get("path") else []
+    enc += [("tooltip", f) for f in card.get("tooltip", [])]
+    if enc:
+        encs = ET.SubElement(pane, "encodings")
+        for tag, f in enc:
+            ET.SubElement(encs, tag, {"column": shelf[f]})
+    if card.get("source_ok"):
+        finish.pane_extras(pane, card, shelf)
+
+
+def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
+    spec = dict(spec)
+    # Double axe (« layers ») : un calque par mesure en lignes, chacun avec sa carte Repères ;
+    # le dernier est dessiné devant
+    layers = spec.get("layers")
+    if layers:
+        spec["rows"] = [layer["rows"] for layer in layers]
+        layers = [prepare_card({**layer, "rows": [layer["rows"]]}, [layer["rows"]], spec["cols"])
+                  for layer in layers]
+    else:
+        spec = prepare_card(spec, spec.get("rows", []), spec.get("cols", []))
     is_map = any(f.split(":")[1] in GEO_ROLES for f in spec.get("rows", []) + spec.get("cols", []))
     ws = ET.SubElement(wss, "worksheet", {"name": spec["name"]})
     tbl = ET.SubElement(ws, "table")
@@ -440,9 +488,8 @@ def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
             ET.SubElement(ET.SubElement(view, "mapsources"), "mapsource", {"name": MAP_SOURCE})
         deps = ET.SubElement(view, "datasource-dependencies", {"datasource": dsn})
         shared = dash.SHARED_FILTERS.get(src, [])
-        wanted = (spec.get("rows", []) + spec.get("cols", []) + spec.get("text", []) + spec.get("detail", [])
-                  + spec.get("tooltip", []) + [f for f, _ in spec.get("filters", [])] + shared
-                  + [spec[k] for k in ("color", "size", "path", "angle") if spec.get(k)])
+        wanted = (spec.get("rows", []) + spec.get("cols", []) + [f for f, _ in spec.get("filters", [])]
+                  + shared + [f for card in (layers or [spec]) for f in card_fields(card)])
         columns, instances = {}, {}
         for f in wanted:
             internal, inst, dep = field_instance(f, I)
@@ -478,25 +525,22 @@ def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
         ET.SubElement(rule, "format", {"attr": "map-style", "value": MAP_STYLE})
     if src:
         finish.table_style(style, spec, shelf, is_map)
+    if spec["name"] in dash.FILTER_HOST.values():
+        dash.control_style(style, "quick-filter")     # cartes de filtre du panneau Filtres
     panes = ET.SubElement(tbl, "panes")
-    pane = ET.SubElement(panes, "pane", {"selection-relaxation-option": "selection-relaxation-allow"})
-    pv = ET.SubElement(pane, "view")
-    ET.SubElement(pv, "breakdown", {"value": "auto"})
-    ET.SubElement(pane, "mark", {"class": spec.get("mark", "Automatic")})
-    enc = [(k, spec[k]) for k in ("color", "size") if spec.get(k)]
-    enc += [("wedge-size", spec["angle"])] if spec.get("angle") else []
-    enc += [("text", f) for f in spec.get("text", [])] + [("lod", f) for f in spec.get("detail", [])]
-    enc += [("path", spec["path"])] if spec.get("path") else []
-    enc += [("tooltip", f) for f in spec.get("tooltip", [])]
-    if enc:
-        encs = ET.SubElement(pane, "encodings")
-        for tag, f in enc:
-            ET.SubElement(encs, tag, {"column": shelf[f]})
-    if src:
-        finish.pane_extras(pane, spec, shelf)
+    relax = {"selection-relaxation-option": "selection-relaxation-allow"}
+    if layers:
+        # carte « Tout », puis une carte par mesure (pane id, y-axis-name), comme Tableau les écrit
+        build_pane(panes, {}, shelf, relax)
+        for i, layer in enumerate(layers, start=1):
+            build_pane(panes, {**layer, "source_ok": bool(src)}, shelf,
+                       {"id": str(i), **relax, "y-axis-name": shelf[layer["rows"][0]]})
+    else:
+        build_pane(panes, {**spec, "source_ok": bool(src)}, shelf, relax)
     for shelf_name in ("rows", "cols"):
         fields = [shelf[f] for f in spec.get(shelf_name, [])]
-        text = None if not fields else fields[0] if len(fields) == 1 else "(" + " / ".join(fields) + ")"
+        sep = " + " if layers and shelf_name == "rows" else " / "     # « + » : double axe
+        text = None if not fields else fields[0] if len(fields) == 1 else "(" + sep.join(fields) + ")"
         ET.SubElement(tbl, shelf_name).text = text
     ET.SubElement(ws, "simple-id", {"uuid": stable_uuid("worksheet", spec["name"])})
 
@@ -585,18 +629,22 @@ def build() -> ET.ElementTree:
         ET.SubElement(ds, "aliases", {"enabled": "yes"})
 
         raw = {}
+        declared = set()       # colonnes déclarées dans la source (réglage non standard)
         for c in df.columns:
             dt = tableau_type(df[c])
             role = M if dt in ("integer", "real") and c not in DIMENSION_NUMERICS else D
-            attrs = {"datatype": dt, "name": f"[{c}]", "role": role,
+            attrs = {"caption": CAPTIONS[(caption, c)]} if (caption, c) in CAPTIONS else {}
+            attrs |= {"datatype": dt, "name": f"[{c}]", "role": role,
                      "type": "quantitative" if role == M else ("ordinal" if dt == "integer" else "nominal")}
             if c in GEO_ROLES:
                 attrs["semantic-role"] = GEO_ROLES[c]
             if (caption, c) in FORMATS:
                 attrs["default-format"] = FORMATS[(caption, c)]
             raw[c] = attrs
-            if c in GEO_ROLES or c in DIMENSION_NUMERICS or (caption, c) in FORMATS:
+            if (c in GEO_ROLES or c in DIMENSION_NUMERICS or (caption, c) in FORMATS
+                    or (caption, c) in CAPTIONS):
                 ET.SubElement(ds, "column", attrs)            # réglage non standard : déclaré dans la source
+                declared.add(c)
 
         calc_ids = {cap: f"Calculation_{int(short_id('calc', caption, cap), 16) % 10**19:019d}"
                     for cap, *_ in calcs}
@@ -628,8 +676,7 @@ def build() -> ET.ElementTree:
         for fspec in COLORS.get(caption, {}):
             d, fname, t = fspec.split(":")
             internal, inst, _ = field_instance(fspec, info[caption])
-            if fname in raw and not (fname in GEO_ROLES or fname in DIMENSION_NUMERICS
-                                     or (caption, fname) in FORMATS):
+            if fname in raw and fname not in declared:
                 ET.SubElement(ds, "column", raw[fname])
             color_instances.append({"column": f"[{internal}]", "derivation": DERIV[d], "name": inst,
                                     "pivot": "key", "type": FTYPE[t]})

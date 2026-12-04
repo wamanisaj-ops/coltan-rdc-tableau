@@ -80,11 +80,14 @@ FINISH = {
     "P1 Top 5": {"hide_headers": ["none:Rank:ok"],
                  "axes": {"sum:Production_t:qk": {"hide": True}},
                  "label": [[("{sum:Production_t:qk}", ("Tableau Semibold", 9, IVORY))]]},
-    "P2 Courbe": {"axes": {"none:Year:qk": {"min": TIMELINE_X[0], "max": TIMELINE_X[1], "title": ""},
-                           "sum:Production_t:qk": {"min": 0, "max": TIMELINE_Y_MAX, "title": ""}}},
+    # « P2 Courbe » : double axe. L'axe de gauche (jalons) porte les graduations en t, l'axe de l'aire
+    # (à droite) est masqué : mêmes bornes fixes.
+    "P2 Aire": {"axes": {"none:Year:qk": {"min": TIMELINE_X[0], "max": TIMELINE_X[1], "title": ""},
+                         "sum:Production_t:qk": {"min": 0, "max": TIMELINE_Y_MAX, "hide": True}},
+                "mark": {"opacity": 100}},       # opaque : les barres de jalons ne traversent pas l'aire
     "P2 Jalons": {"axes": {"none:Year:qk": {"min": TIMELINE_X[0], "max": TIMELINE_X[1], "title": ""},
                            "usr:Repère Jalon:qk": {"min": 0, "max": TIMELINE_Y_MAX, "title": ""}},
-                  "mark": {"color": GOLD_L, "opacity": 55, "size": 0.05},
+                  "mark": {"color": GOLD_L, "opacity": 40, "size": 0.03},
                   "label": [[("{attr:Event_Label:nk}", EVENT)]]},
     "P2 Donut Provinces": {"mark": {"fixed_size": True, "size": 2},
                            "label": [[("{none:Province:nk}", NOTE)], [("{sum:Production_t:qk}", LABEL)]]},
@@ -94,12 +97,12 @@ FINISH = {
         [("En ", BODY), ("{usr:Année Choisie:qk}", BODY), (", la RD Congo a produit ", BODY),
          ("{usr:Prod RDC:qk}", STRONG), (" de tantale, soit ", BODY), ("{usr:Part RDC:qk}", STRONG),
          (" de l'offre mondiale (", BODY), ("{usr:Var Prod RDC:qk}", STRONG), (" sur un an).", BODY)]]},
-    "P3 Sankey": {"axes": {"avg:X:qk": {"min": -0.02, "max": 2.45, "hide": True},
-                           "avg:Y:qk": {"min": 0, "max": 1, "hide": True}},
-                  "mark": {"opacity": 75}},
+    # « P3 Sankey » : double axe, rubans puis libellés (mêmes bornes fixes, axes masqués)
+    "P3 Sankey Rubans": {"axes": {"avg:X:qk": {"min": -0.02, "max": 2.45, "hide": True},
+                                  "avg:Y:qk": {"min": 0, "max": 1, "hide": True}},
+                         "mark": {"opacity": 75}},
     "P3 Sankey Libellés": {"label_align": "right", "mark": {"opacity": 0, "size": 0.05},
-                           "axes": {"avg:X Libellé:qk": {"min": -0.02, "max": 2.45, "hide": True},
-                                    "avg:Y Libellé:qk": {"min": 0, "max": 1, "hide": True}},
+                           "axes": {"avg:Y Libellé:qk": {"min": 0, "max": 1, "hide": True}},
                            "label": [[("{none:Node:nk}", LABEL), (NBSP + "·" + NBSP, NOTE), ("{avg:Value_t:qk}", NOTE)]]},
     "P3 Prix Export": {"align": ("left", "center"), "label": [
         [("{usr:Valeur Étape 1:qk}", HERO)],
@@ -137,10 +140,10 @@ FINISH = {
 # Infobulles (TEXTES.md, FORMULAS.md §5 à §11) : le fond de l'infobulle est fixé par Tableau (clair),
 # d'où un texte sombre. Liste vide = pas d'infobulle (feuilles de texte et décoratives).
 # ---------------------------------------------------------------------------
-TT_TITLE = ("Tableau Semibold", 10, "#333333")
-TT_BODY = ("Tableau Book", 9, "#333333")
-TT_VALUE = ("Tableau Semibold", 9, "#333333")
-TT_SOURCE = ("Tableau Book", 8, "#787878")
+TT_TITLE = ("Tableau Semibold", 12, "#333333")
+TT_BODY = ("Tableau Book", 11, "#333333")
+TT_VALUE = ("Tableau Semibold", 11, "#333333")
+TT_SOURCE = ("Tableau Book", 9, "#6b6b6b")
 
 
 def tt_kpi(*lines: str) -> list:
@@ -181,7 +184,7 @@ TOOLTIP = {
                  [("{sum:Production_t:qk}", TT_VALUE), (" de tantale en ", TT_BODY),
                   ("{usr:Année Choisie:qk}", TT_BODY)],
                  [(USGS, TT_SOURCE)]],
-    "P2 Courbe": [[("{none:Groupe Pays:nk}", TT_TITLE), (" · ", TT_BODY), ("{none:Year:qk}", TT_BODY)],
+    "P2 Aire": [[("{none:Groupe Pays:nk}", TT_TITLE), (" · ", TT_BODY), ("{none:Year:qk}", TT_BODY)],
                   [("{sum:Production_t:qk}", TT_VALUE), (" de tantale contenu", TT_BODY)],
                   [(USGS, TT_SOURCE)]],
     "P2 Jalons": [[("{none:Year:qk}", TT_TITLE)], [("{attr:Event_Label:nk}", TT_BODY)]],
@@ -194,7 +197,7 @@ TOOLTIP = {
                       [("Source : CTCPM, Ministère des Mines de la RDC — Statistiques minières 2025",
                         TT_SOURCE)]],
     "P2 À retenir": [],
-    "P3 Sankey": [[("{none:Source:nk}", TT_TITLE), (" → ", TT_TITLE), ("{none:Target:nk}", TT_TITLE)],
+    "P3 Sankey Rubans": [[("{none:Source:nk}", TT_TITLE), (" → ", TT_TITLE), ("{none:Target:nk}", TT_TITLE)],
                   [("{avg:Value_t:qk}", TT_VALUE), (" de concentré (", TT_BODY),
                    ("{avg:Share_Of_Source:qk}", TT_VALUE), (" du flux sortant)", TT_BODY)],
                   [("{none:Statut Lien:nk}", TT_BODY)],
@@ -220,6 +223,16 @@ TOOLTIP = {
 
 def _fields(lines: list) -> list[str]:
     return [text[1:-1] for line in lines for text, _ in line if text.startswith("{") and text.endswith("}")]
+
+
+def finish_for(spec: dict) -> dict:
+    """Finitions d'une feuille ; à double axe, axes réunis de ses calques."""
+    if not spec.get("layers"):
+        return FINISH.get(spec["name"], {})
+    axes = {}
+    for layer in spec["layers"]:
+        axes.update(FINISH.get(layer["name"], {}).get("axes", {}))
+    return {"axes": axes}
 
 
 def label_fields(spec: dict) -> list[str]:
@@ -262,7 +275,7 @@ def num(v: float) -> str:
 
 def table_style(style: ET.Element, spec: dict, shelf: dict, is_map: bool) -> None:
     """Règles de style de la feuille (à la suite de l'ombrage déjà écrit)."""
-    fin = FINISH.get(spec["name"], {})
+    fin = finish_for(spec)
     font, size, color = AXIS_FONT
     rule = ET.SubElement(style, "style-rule", {"element": "worksheet"})
     fmt(rule, "font-family", font)
@@ -281,10 +294,14 @@ def table_style(style: ET.Element, spec: dict, shelf: dict, is_map: bool) -> Non
     axis = ET.SubElement(style, "style-rule", {"element": "axis"})
     # graduations transparentes, règles de l'axe (trait le long de l'axe) à « Aucun »
     axis_formats = [("tick-color", TRANSPARENT, {}), ("stroke-size", "0", {}), ("line-visibility", "off", {})]
+    # double axe : fold='true' sur l'axe de chaque mesure après la première (relevé dans Tableau)
+    folded = spec["rows"][1:] if spec.get("layers") else []
     for f, a in fin.get("axes", {}).items():
         scope = "cols" if f in spec.get("cols", []) else "rows"
         field = shelf[f]
         enc = {"attr": "space", "class": "0", "field": field, "field-type": "quantitative"}
+        if f in folded:
+            enc["fold"] = "true"
         if "min" in a:
             enc.update({"max": num(a["max"]), "min": num(a["min"]), "range-type": "fixed"})
         if a.get("log"):

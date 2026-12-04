@@ -70,15 +70,34 @@ Les paramètres et les champs calculés sont déjà dans le classeur. Il reste s
 
 ---
 
-## Étape 3 — Construire les feuilles (≈ 3 à 4 h)
+## Étape 3 — Les feuilles (générées) et leurs finitions (≈ 1 h 30)
 
-Une feuille par zone. Nomme chaque feuille comme ci-dessous (clic droit sur l'onglet → *Renommer*).
-Pour **chaque** feuille :
+Les **23 feuilles** ci-dessous sont **déjà dans le classeur** : lignes, colonnes, type de marque,
+couleur, taille, texte, détail, infobulle et filtres sont réglés. Elles sont générées par
+`scripts/04_build_twb.py`, et chacune a été testée dans Tableau Public 2026.3 (rendu sans erreur).
+Il reste la **mise en forme**, à faire à la main, feuille par feuille :
 
 - *Format → Ombrage* : fond de la feuille et du volet **Aucun** ;
 - *Format → Bordures* et *Lignes* : **Aucune** ;
 - titre masqué (clic droit sur le titre → *Masquer le titre*) ;
 - polices *Tableau Book* / *Semibold* / *Bold* selon `FORMULAS.md` §12.
+
+| À faire à la main | Feuilles | Détail |
+| :--- | :--- | :--- |
+| Couleurs | Carte, Bulles, Waffle, Top 5, Courbe, Donuts, Sankey | Palettes de `FORMULAS.md` §5 à §10 (clic sur *Couleur* → *Modifier les couleurs*) |
+| Formats des nombres | KPI, Prix, Synthèse | `FORMULAS.md` §4 et §9 |
+| Mise en page des textes | KPI, Légendes, Synthèse | Clic sur *Texte* → `…` : tailles et couleurs (`TEXTES.md`) |
+| Axes fixes et masqués | Sankey et Libellés (X de −0,02 à 2,45 ; Y de 0 à 1), Bulles (axe Y de −0,6 à 0,6) | Clic droit sur l'axe → *Modifier l'axe* |
+| Axe logarithmique | Bulles (axe X des creuseurs) | *Modifier l'axe* → *Logarithmique* |
+| En-têtes masqués | Waffle (lignes et colonnes), Top 5 (`Rank`) | Clic droit sur l'en-tête → décocher *Afficher l'en-tête* |
+| Trou des donuts | Donuts | Optionnel : axe double avec un cercle `#181A1E` (`FORMULAS.md` §8) |
+| Jalons sur la courbe | `P2 Jalons` | Superposer à `P2 Courbe` (même position) avec le même axe X fixe, ou fusionner en axe double (§8) |
+| Barres arrondies | Top 5 | Optionnel : astuce des lignes épaisses (§6) ; la feuille utilise des barres simples |
+| Bouton invisible | `Btn Aide`, `Btn Filtres` | Opacité **0 %**, axe fixe de 0 à 1 et masqué, infobulle désactivée (§2.2) |
+
+> Ne modifie pas la structure des feuilles (lignes, colonnes, filtres) : relancer le script
+> régénérerait le classeur et écraserait tes finitions. Si une modification de structure est
+> nécessaire, demande-la plutôt dans le script.
 
 | Feuille | Zone | Source | Construction |
 | :--- | :--- | :--- | :--- |
@@ -96,6 +115,7 @@ Pour **chaque** feuille :
 | `P2 À retenir` | `p2_narrative` | Production | `TEXTES.md` page 2 |
 | `P3 Sankey` | `p3_sankey` | Sankey | §9 |
 | `P3 Sankey Libellés` | `p3_sankey` (même position) | Sankey | §9, libellés |
+| `P2 Jalons` | `p2_timeline` (même position) | Production | §8, barres de jalons |
 | `P3 Prix Export` | `p3_value_mine` | Chaîne de valeur | §9 (étape 1) |
 | `P3 Prix Brut` | `p3_value_refined` | Chaîne de valeur | §9 (étape 3) |
 | `P3 Smartphone` | `p3_value_phone` | Chaîne de valeur | §9 (étapes 4–5) |

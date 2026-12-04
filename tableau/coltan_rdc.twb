@@ -93,25 +93,27 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
+      <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[Rank]" role="dimension" type="nominal" />
       <column caption="Aide Bascule" datatype="boolean" name="[Calculation_8519840488638278945]" role="dimension" type="nominal">
-        <calculation class="tableau" formula="NOT [Parameters].[Parameter 2]" />
-      </column>
-      <column caption="Filtres Bascule" datatype="boolean" name="[Calculation_1012458863581561155]" role="dimension" type="nominal">
-        <calculation class="tableau" formula="NOT [Parameters].[Parameter 3]" />
-      </column>
-      <column caption="Vrai" datatype="boolean" name="[Calculation_0684950765005858740]" role="dimension" type="nominal">
-        <calculation class="tableau" formula="TRUE" />
-      </column>
-      <column caption="Faux" datatype="boolean" name="[Calculation_1610133718946234404]" role="dimension" type="nominal">
-        <calculation class="tableau" formula="FALSE" />
-      </column>
-      <column caption="Zone Bouton" datatype="integer" name="[Calculation_9718707584428192695]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="MIN(1)" />
-      </column>
-      <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="SUM(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] THEN [Production_t] END)" />
-      </column>
-      <column caption="Prod RDC N-1" datatype="real" name="[Calculation_1549289981237445567]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="NOT [Parameters].[Parameter 2]" />
+            </column>
+            <column caption="Filtres Bascule" datatype="boolean" name="[Calculation_1012458863581561155]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="NOT [Parameters].[Parameter 3]" />
+            </column>
+            <column caption="Vrai" datatype="boolean" name="[Calculation_0684950765005858740]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="TRUE" />
+            </column>
+            <column caption="Faux" datatype="boolean" name="[Calculation_1610133718946234404]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="FALSE" />
+            </column>
+            <column caption="Zone Bouton" datatype="integer" name="[Calculation_9718707584428192695]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MIN(1)" />
+            </column>
+            <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] THEN [Production_t] END)" />
+            </column>
+            <column caption="Prod RDC N-1" datatype="real" name="[Calculation_1549289981237445567]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] - 1 THEN [Production_t] END)" />
       </column>
       <column caption="Prod Monde" datatype="real" name="[Calculation_9057776857089651505]" role="measure" type="quantitative">
@@ -121,18 +123,18 @@
         <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] - 1 THEN [Production_t] END)" />
       </column>
       <column caption="Part RDC" datatype="real" name="[Calculation_6150546152309128341]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="[Calculation_3890576328701957945] / [Calculation_9057776857089651505]" />
-      </column>
-      <column caption="Part RDC N-1" datatype="real" name="[Calculation_3282572075715995616]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="[Calculation_3890576328701957945] / [Calculation_9057776857089651505]" />
+            </column>
+            <column caption="Part RDC N-1" datatype="real" name="[Calculation_3282572075715995616]" role="measure" type="quantitative">
         <calculation class="tableau" formula="[Calculation_1549289981237445567] / [Calculation_9820099857518443003]" />
       </column>
       <column caption="Var Prod RDC" datatype="real" name="[Calculation_6168476272459008160]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="IF [Calculation_1549289981237445567] &gt; 0 THEN ([Calculation_3890576328701957945] - [Calculation_1549289981237445567]) / [Calculation_1549289981237445567] END" />
-      </column>
-      <column caption="Var Part RDC" datatype="real" name="[Calculation_8513605453571656489]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="IF NOT ISNULL([Calculation_3282572075715995616]) THEN ([Calculation_6150546152309128341] - [Calculation_3282572075715995616]) * 100 END" />
-      </column>
-      <column caption="Est Estimation" datatype="boolean" name="[Calculation_2743578174630566696]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF [Calculation_1549289981237445567] &gt; 0 THEN ([Calculation_3890576328701957945] - [Calculation_1549289981237445567]) / [Calculation_1549289981237445567] END" />
+            </column>
+            <column caption="Var Part RDC" datatype="real" name="[Calculation_8513605453571656489]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF NOT ISNULL([Calculation_3282572075715995616]) THEN ([Calculation_6150546152309128341] - [Calculation_3282572075715995616]) * 100 END" />
+            </column>
+            <column caption="Est Estimation" datatype="boolean" name="[Calculation_2743578174630566696]" role="measure" type="nominal">
         <calculation class="tableau" formula="MAX(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] AND [Is_Estimate] THEN 1 ELSE 0 END) = 1" />
       </column>
       <column caption="KPI Var Texte" datatype="string" name="[Calculation_7567696783988268656]" role="measure" type="nominal">
@@ -142,19 +144,19 @@
         <calculation class="tableau" formula="IF [Calculation_6168476272459008160] &gt;= 0 THEN &quot;Hausse&quot; ELSE &quot;Baisse&quot; END" />
       </column>
       <column caption="Top 5 Filtre" datatype="boolean" name="[Calculation_7955366435699168274]" role="dimension" type="nominal">
-        <calculation class="tableau" formula="[Year] = [Parameters].[Parameter 1] AND [Rank] &lt;= 5" />
-      </column>
-      <column caption="Zéro" datatype="integer" name="[Calculation_3343664427513886426]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="[Year] = [Parameters].[Parameter 1] AND [Rank] &lt;= 5" />
+            </column>
+            <column caption="Zéro" datatype="integer" name="[Calculation_3343664427513886426]" role="measure" type="quantitative">
         <calculation class="tableau" formula="MIN(0)" />
       </column>
       <column caption="Groupe Pays" datatype="string" name="[Calculation_1624205460029707072]" role="dimension" type="nominal">
-        <calculation class="tableau" formula="IF [Is_DRC] THEN &quot;RD Congo&quot; ELSE &quot;Reste du monde&quot; END" />
-      </column>
-      <column caption="Repère Jalon" datatype="integer" name="[Calculation_6441362007522624302]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END" />
-      </column>
-      <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:54 AM" username="tableau_internal_user">
+              <calculation class="tableau" formula="IF [Is_DRC] THEN &quot;RD Congo&quot; ELSE &quot;Reste du monde&quot; END" />
+            </column>
+            <column caption="Repère Jalon" datatype="integer" name="[Calculation_6441362007522624302]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END" />
+            </column>
+            <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -180,17 +182,23 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
+      <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[Row]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[Col]" role="dimension" type="ordinal" />
       <column caption="Filtre Année Waffle" datatype="boolean" name="[Calculation_2797134175323929426]" role="dimension" type="nominal">
-        <calculation class="tableau" formula="[Year] = [Parameters].[Parameter 1]" />
-      </column>
-      <column caption="Couleur Waffle" datatype="string" name="[Calculation_5217993220886735129]" role="measure" type="nominal">
-        <calculation class="tableau" formula="IF MIN([Percentage]) &lt;= MIN([DRC_Share_Rounded]) THEN &quot;RD Congo&quot; ELSE &quot;Reste du monde&quot; END" />
-      </column>
-      <column caption="Part RDC Waffle" datatype="real" name="[Calculation_4265324148828384262]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="MIN([DRC_Share])" />
-      </column>
-      <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:54 AM" username="tableau_internal_user">
+              <calculation class="tableau" formula="[Year] = [Parameters].[Parameter 1]" />
+            </column>
+            <column caption="Couleur Waffle" datatype="string" name="[Calculation_5217993220886735129]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF MIN([Percentage]) &lt;= MIN([DRC_Share_Rounded]) THEN &quot;RD Congo&quot; ELSE &quot;Reste du monde&quot; END" />
+            </column>
+            <column caption="Part RDC Waffle" datatype="real" name="[Calculation_4265324148828384262]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MIN([DRC_Share])" />
+            </column>
+            <column caption="Ligne Affichage" datatype="integer" name="[Calculation_9660691660796197216]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="11 - [Row]" />
+            </column>
+            <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -223,23 +231,24 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
+      <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <column caption="Valeur Export M USD" datatype="real" name="[Calculation_4706521110326386590]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total]&#10;    THEN [Value_USD] END) / 1000000" />
-      </column>
-      <column caption="Valeur Export N-1 M USD" datatype="real" name="[Calculation_7458998806090975319]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total]&#10;    THEN [Value_USD] END) / 1000000" />
+            </column>
+            <column caption="Valeur Export N-1 M USD" datatype="real" name="[Calculation_7458998806090975319]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] - 1 AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total]&#10;    THEN [Value_USD] END) / 1000000" />
       </column>
       <column caption="Var Valeur Export" datatype="real" name="[Calculation_3298843854269486607]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="IF [Calculation_7458998806090975319] &gt; 0&#10;THEN ([Calculation_4706521110326386590] - [Calculation_7458998806090975319]) / [Calculation_7458998806090975319] END" />
-      </column>
-      <column caption="Prix Export USD/kg" datatype="real" name="[Calculation_0695675895302256637]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Calculation_7458998806090975319] &gt; 0&#10;THEN ([Calculation_4706521110326386590] - [Calculation_7458998806090975319]) / [Calculation_7458998806090975319] END" />
+            </column>
+            <column caption="Prix Export USD/kg" datatype="real" name="[Calculation_0695675895302256637]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Value_USD] END)&#10;/ (SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Qty_t] END) * 1000)" />
       </column>
       <column caption="Écart Miroir" datatype="real" name="[Calculation_4683658321099756633]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND CONTAINS([Flow_View], &quot;miroir&quot;) AND [Is_Total] THEN [Qty_t] END)&#10;/ SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Qty_t] END)" />
       </column>
       <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:55 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -267,8 +276,9 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
+      <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:55 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -295,26 +305,28 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
+      <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[Step]" role="dimension" type="ordinal" />
       <column caption="Valeur Étape 1" datatype="real" name="[Calculation_5527389850706019165]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="MAX(IF [Step] = 1 THEN [Value] END)" />
-      </column>
-      <column caption="Valeur Étape 2" datatype="real" name="[Calculation_4961420807285048475]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MAX(IF [Step] = 1 THEN [Value] END)" />
+            </column>
+            <column caption="Valeur Étape 2" datatype="real" name="[Calculation_4961420807285048475]" role="measure" type="quantitative">
         <calculation class="tableau" formula="MAX(IF [Step] = 2 THEN [Value] END)" />
       </column>
       <column caption="Valeur Étape 3" datatype="real" name="[Calculation_1083159539955979685]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="MAX(IF [Step] = 3 THEN [Value] END)" />
-      </column>
-      <column caption="Valeur Étape 4" datatype="real" name="[Calculation_9840739966539365683]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="MAX(IF [Step] = 4 THEN [Value] END)" />
-      </column>
-      <column caption="Valeur Étape 5" datatype="real" name="[Calculation_4134425657674509496]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="MAX(IF [Step] = 5 THEN [Value] END)" />
-      </column>
-      <column caption="Valeur Étape 6" datatype="real" name="[Calculation_4537345206963620840]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="MAX(IF [Step] = 6 THEN [Value] END)" />
-      </column>
-      <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:55 AM" username="tableau_internal_user">
+              <calculation class="tableau" formula="MAX(IF [Step] = 3 THEN [Value] END)" />
+            </column>
+            <column caption="Valeur Étape 4" datatype="real" name="[Calculation_9840739966539365683]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MAX(IF [Step] = 4 THEN [Value] END)" />
+            </column>
+            <column caption="Valeur Étape 5" datatype="real" name="[Calculation_4134425657674509496]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MAX(IF [Step] = 5 THEN [Value] END)" />
+            </column>
+            <column caption="Valeur Étape 6" datatype="real" name="[Calculation_4537345206963620840]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MAX(IF [Step] = 6 THEN [Value] END)" />
+            </column>
+            <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -340,8 +352,9 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
+      <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:56 AM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -387,38 +400,41 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
+      <column datatype="real" name="[Latitude]" role="measure" type="quantitative" semantic-role="[Geographical].[Latitude]" />
+      <column datatype="real" name="[Longitude]" role="measure" type="quantitative" semantic-role="[Geographical].[Longitude]" />
+      <column datatype="integer" name="[Visit_Year]" role="dimension" type="ordinal" />
       <column caption="Nb Sites" datatype="integer" name="[Calculation_2980534839406752084]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="COUNTD([Site_ID])" />
-      </column>
-      <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
-        <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
-      </column>
-      <column caption="Visite Récente" datatype="boolean" name="[Calculation_9309766415889525607]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="COUNTD([Site_ID])" />
+            </column>
+            <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
+            </column>
+            <column caption="Visite Récente" datatype="boolean" name="[Calculation_9309766415889525607]" role="dimension" type="nominal">
         <calculation class="tableau" formula="[Visit_Year] &gt;= 2020" />
       </column>
       <column caption="Province Groupe" datatype="string" name="[Calculation_5935688546733988631]" role="dimension" type="nominal">
         <calculation class="tableau" formula="IF [Is_Focus_Province] THEN [Province] ELSE &quot;Autres provinces&quot; END" />
       </column>
       <column caption="Jitter" datatype="real" name="[Calculation_4383119797212128637]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="([Longitude] * 1000 - FLOOR([Longitude] * 1000)) - 0.5" />
-      </column>
-      <column caption="% Sites Présence Armée" datatype="real" name="[Calculation_7153253109808173211]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="SUM(IIF([Armed_Presence], 1, 0)) / COUNT([Site_ID])" />
-      </column>
-      <column caption="% Sites Coltan Tracés" datatype="real" name="[Calculation_6949914709464632354]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="SUM(IIF([Is_Coltan] AND [Is_Traced], 1, 0)) / SUM(IIF([Is_Coltan], 1, 0))" />
-      </column>
-      <column caption="% Sites 3T Tracés" datatype="real" name="[Calculation_4668835881944414987]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="([Longitude] * 1000 - FLOOR([Longitude] * 1000)) - 0.5" />
+            </column>
+            <column caption="% Sites Présence Armée" datatype="real" name="[Calculation_7153253109808173211]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM(IIF([Armed_Presence], 1, 0)) / COUNT([Site_ID])" />
+            </column>
+            <column caption="% Sites Coltan Tracés" datatype="real" name="[Calculation_6949914709464632354]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM(IIF([Is_Coltan] AND [Is_Traced], 1, 0)) / SUM(IIF([Is_Coltan], 1, 0))" />
+            </column>
+            <column caption="% Sites 3T Tracés" datatype="real" name="[Calculation_4668835881944414987]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IIF([Is_3T] AND [Is_Traced], 1, 0)) / SUM(IIF([Is_3T], 1, 0))" />
       </column>
       <column caption="Creuseurs Total" datatype="real" name="[Calculation_1771447223179735790]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM([Workers])" />
       </column>
       <column caption="Creuseurs Zones Armées" datatype="real" name="[Calculation_2688346700732919887]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="SUM(IF [Armed_Presence] THEN [Workers] END) / SUM([Workers])" />
-      </column>
-      <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:56 AM" username="tableau_internal_user">
+              <calculation class="tableau" formula="SUM(IF [Armed_Presence] THEN [Workers] END) / SUM([Workers])" />
+            </column>
+            <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -453,20 +469,21 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
+      <column datatype="integer" name="[Point_Order]" role="dimension" type="ordinal" />
       <column caption="Couleur Sankey" datatype="string" name="[Calculation_5522010489696603769]" role="dimension" type="nominal">
-        <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; THEN &quot;Nœud&quot;&#10;ELSEIF [Data_Status] = &quot;estimation&quot; THEN &quot;Usages finaux (répartition mondiale)&quot;&#10;ELSE [Target]&#10;END" />
-      </column>
-      <column caption="Statut Lien" datatype="string" name="[Calculation_3745485147853072135]" role="dimension" type="nominal">
-        <calculation class="tableau" formula="IF [Data_Status] = &quot;estimation&quot;&#10;THEN &quot;Estimation : répartition mondiale des usages en 2020 (USGS) appliquée à cette destination&quot;&#10;ELSE &quot;Exports déclarés par la RDC — UN Comtrade&quot;&#10;END" />
-      </column>
-      <column caption="X Libellé" datatype="real" name="[Calculation_3079685219697434429]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN [X] + 0.015 END" />
-      </column>
-      <column caption="Y Libellé" datatype="real" name="[Calculation_4277917494977760380]" role="measure" type="quantitative">
-        <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN {FIXED [Path_ID] : AVG([Y])} END" />
-      </column>
-      <extract count="-1" enabled="true" units="records">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:57 AM" username="tableau_internal_user">
+              <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; THEN &quot;Nœud&quot;&#10;ELSEIF [Data_Status] = &quot;estimation&quot; THEN &quot;Usages finaux (répartition mondiale)&quot;&#10;ELSE [Target]&#10;END" />
+            </column>
+            <column caption="Statut Lien" datatype="string" name="[Calculation_3745485147853072135]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="IF [Data_Status] = &quot;estimation&quot;&#10;THEN &quot;Estimation : répartition mondiale des usages en 2020 (USGS) appliquée à cette destination&quot;&#10;ELSE &quot;Exports déclarés par la RDC — UN Comtrade&quot;&#10;END" />
+            </column>
+            <column caption="X Libellé" datatype="real" name="[Calculation_3079685219697434429]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN [X] + 0.015 END" />
+            </column>
+            <column caption="Y Libellé" datatype="real" name="[Calculation_4277917494977760380]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN {FIXED [Path_ID] : AVG([Y])} END" />
+            </column>
+            <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 10:05:58 AM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
         </connection>
       </extract>
@@ -493,9 +510,1415 @@
         <cols />
       </table>
     </worksheet>
+    <worksheet name="P1 KPI Part">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
+          </datasources>
+          <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
+            <column caption="Part RDC" datatype="real" name="[Calculation_6150546152309128341]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="[Calculation_3890576328701957945] / [Calculation_9057776857089651505]" />
+            </column>
+            <column caption="Var Part RDC" datatype="real" name="[Calculation_8513605453571656489]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF NOT ISNULL([Calculation_3282572075715995616]) THEN ([Calculation_6150546152309128341] - [Calculation_3282572075715995616]) * 100 END" />
+            </column>
+            <column-instance column="[Calculation_6150546152309128341]" derivation="User" name="[usr:Calculation_6150546152309128341:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_8513605453571656489]" derivation="User" name="[usr:Calculation_8513605453571656489:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6150546152309128341:qk]" />
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_8513605453571656489:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="P1 KPI Production">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
+          </datasources>
+          <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
+            <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] THEN [Production_t] END)" />
+            </column>
+            <column caption="Var Prod RDC" datatype="real" name="[Calculation_6168476272459008160]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Calculation_1549289981237445567] &gt; 0 THEN ([Calculation_3890576328701957945] - [Calculation_1549289981237445567]) / [Calculation_1549289981237445567] END" />
+            </column>
+            <column-instance column="[Calculation_3890576328701957945]" derivation="User" name="[usr:Calculation_3890576328701957945:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_6168476272459008160]" derivation="User" name="[usr:Calculation_6168476272459008160:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_3890576328701957945:qk]" />
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6168476272459008160:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="P1 KPI Exports">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Exports" name="federated.42efef85687a2f544a13d6da9dde" />
+          </datasources>
+          <datasource-dependencies datasource="federated.42efef85687a2f544a13d6da9dde">
+            <column caption="Var Valeur Export" datatype="real" name="[Calculation_3298843854269486607]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Calculation_7458998806090975319] &gt; 0&#10;THEN ([Calculation_4706521110326386590] - [Calculation_7458998806090975319]) / [Calculation_7458998806090975319] END" />
+            </column>
+            <column caption="Valeur Export M USD" datatype="real" name="[Calculation_4706521110326386590]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total]&#10;    THEN [Value_USD] END) / 1000000" />
+            </column>
+            <column-instance column="[Calculation_3298843854269486607]" derivation="User" name="[usr:Calculation_3298843854269486607:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_4706521110326386590]" derivation="User" name="[usr:Calculation_4706521110326386590:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.42efef85687a2f544a13d6da9dde].[usr:Calculation_4706521110326386590:qk]" />
+              <text column="[federated.42efef85687a2f544a13d6da9dde].[usr:Calculation_3298843854269486607:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="P1 KPI Sites">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Mines IPIS" name="federated.91becb81d28066a606c4bf1e237c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.91becb81d28066a606c4bf1e237c">
+            <column caption="Nb Sites" datatype="integer" name="[Calculation_2980534839406752084]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="COUNTD([Site_ID])" />
+            </column>
+            <column-instance column="[Calculation_2980534839406752084]" derivation="User" name="[usr:Calculation_2980534839406752084:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_2980534839406752084:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="P1 Carte">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Mines IPIS" name="federated.91becb81d28066a606c4bf1e237c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.91becb81d28066a606c4bf1e237c">
+            <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
+            </column>
+            <column datatype="real" name="[Latitude]" role="measure" type="quantitative" semantic-role="[Geographical].[Latitude]" />
+            <column datatype="real" name="[Longitude]" role="measure" type="quantitative" semantic-role="[Geographical].[Longitude]" />
+            <column datatype="string" name="[Primary_Mineral]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Province]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Site_ID]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Site_Name]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[Visit_Year]" role="dimension" type="ordinal" />
+            <column datatype="real" name="[Workers]" role="measure" type="quantitative" />
+            <column-instance column="[Latitude]" derivation="Avg" name="[avg:Latitude:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Longitude]" derivation="Avg" name="[avg:Longitude:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Primary_Mineral]" derivation="None" name="[none:Primary_Mineral:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Site_ID]" derivation="None" name="[none:Site_ID:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Site_Name]" derivation="None" name="[none:Site_Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Visit_Year]" derivation="None" name="[none:Visit_Year:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[Workers]" derivation="Sum" name="[sum:Workers:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+            <encodings>
+              <color column="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]" />
+              <size column="[federated.91becb81d28066a606c4bf1e237c].[sum:Workers:qk]" />
+              <lod column="[federated.91becb81d28066a606c4bf1e237c].[none:Site_ID:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Site_Name:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Visit_Year:ok]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.91becb81d28066a606c4bf1e237c].[avg:Latitude:qk]</rows>
+        <cols>[federated.91becb81d28066a606c4bf1e237c].[avg:Longitude:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="P1 Waffle">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Waffle" name="federated.40bd298a307f974124e1114994cf" />
+          </datasources>
+          <datasource-dependencies datasource="federated.40bd298a307f974124e1114994cf">
+            <column caption="Filtre Année Waffle" datatype="boolean" name="[Calculation_2797134175323929426]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="[Year] = [Parameters].[Parameter 1]" />
+            </column>
+            <column caption="Couleur Waffle" datatype="string" name="[Calculation_5217993220886735129]" role="measure" type="nominal">
+              <calculation class="tableau" formula="IF MIN([Percentage]) &lt;= MIN([DRC_Share_Rounded]) THEN &quot;RD Congo&quot; ELSE &quot;Reste du monde&quot; END" />
+            </column>
+            <column caption="Ligne Affichage" datatype="integer" name="[Calculation_9660691660796197216]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="11 - [Row]" />
+            </column>
+            <column datatype="integer" name="[Col]" role="dimension" type="ordinal" />
+            <column-instance column="[Calculation_2797134175323929426]" derivation="None" name="[none:Calculation_2797134175323929426:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_9660691660796197216]" derivation="None" name="[none:Calculation_9660691660796197216:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[Col]" derivation="None" name="[none:Col:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[Calculation_5217993220886735129]" derivation="User" name="[usr:Calculation_5217993220886735129:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.40bd298a307f974124e1114994cf].[none:Calculation_2797134175323929426:nk]">
+            <groupfilter function="member" level="[none:Calculation_2797134175323929426:nk]" member="true" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+          <slices>
+            <column>[federated.40bd298a307f974124e1114994cf].[none:Calculation_2797134175323929426:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Square" />
+            <encodings>
+              <color column="[federated.40bd298a307f974124e1114994cf].[usr:Calculation_5217993220886735129:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.40bd298a307f974124e1114994cf].[none:Calculation_9660691660796197216:ok]</rows>
+        <cols>[federated.40bd298a307f974124e1114994cf].[none:Col:ok]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="P1 Waffle Légende">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Waffle" name="federated.40bd298a307f974124e1114994cf" />
+          </datasources>
+          <datasource-dependencies datasource="federated.40bd298a307f974124e1114994cf">
+            <column caption="Filtre Année Waffle" datatype="boolean" name="[Calculation_2797134175323929426]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="[Year] = [Parameters].[Parameter 1]" />
+            </column>
+            <column caption="Part RDC Waffle" datatype="real" name="[Calculation_4265324148828384262]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MIN([DRC_Share])" />
+            </column>
+            <column-instance column="[Calculation_2797134175323929426]" derivation="None" name="[none:Calculation_2797134175323929426:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_4265324148828384262]" derivation="User" name="[usr:Calculation_4265324148828384262:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.40bd298a307f974124e1114994cf].[none:Calculation_2797134175323929426:nk]">
+            <groupfilter function="member" level="[none:Calculation_2797134175323929426:nk]" member="true" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+          <slices>
+            <column>[federated.40bd298a307f974124e1114994cf].[none:Calculation_2797134175323929426:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.40bd298a307f974124e1114994cf].[usr:Calculation_4265324148828384262:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="P1 Top 5">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
+          </datasources>
+          <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
+            <column caption="Top 5 Filtre" datatype="boolean" name="[Calculation_7955366435699168274]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="[Year] = [Parameters].[Parameter 1] AND [Rank] &lt;= 5" />
+            </column>
+            <column datatype="string" name="[Country_FR]" role="dimension" type="nominal" />
+            <column datatype="boolean" name="[Is_DRC]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Production_t]" role="measure" type="quantitative" />
+            <column datatype="real" name="[Rank]" role="dimension" type="nominal" />
+            <column-instance column="[Calculation_7955366435699168274]" derivation="None" name="[none:Calculation_7955366435699168274:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Country_FR]" derivation="None" name="[none:Country_FR:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Is_DRC]" derivation="None" name="[none:Is_DRC:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Rank]" derivation="None" name="[none:Rank:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[Production_t]" derivation="Sum" name="[sum:Production_t:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_7955366435699168274:nk]">
+            <groupfilter function="member" level="[none:Calculation_7955366435699168274:nk]" member="true" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+          <slices>
+            <column>[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_7955366435699168274:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.76e272da81b9459344b41cc20ee9].[none:Is_DRC:nk]" />
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.76e272da81b9459344b41cc20ee9].[none:Rank:ok] / [federated.76e272da81b9459344b41cc20ee9].[none:Country_FR:nk]</rows>
+        <cols>[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="P2 Courbe">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
+          </datasources>
+          <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
+            <column caption="Groupe Pays" datatype="string" name="[Calculation_1624205460029707072]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="IF [Is_DRC] THEN &quot;RD Congo&quot; ELSE &quot;Reste du monde&quot; END" />
+            </column>
+            <column datatype="real" name="[Production_t]" role="measure" type="quantitative" />
+            <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
+            <column-instance column="[Calculation_1624205460029707072]" derivation="None" name="[none:Calculation_1624205460029707072:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Year]" derivation="None" name="[none:Year:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Production_t]" derivation="Sum" name="[sum:Production_t:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Area" />
+            <encodings>
+              <color column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_1624205460029707072:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.76e272da81b9459344b41cc20ee9].[sum:Production_t:qk]</rows>
+        <cols>[federated.76e272da81b9459344b41cc20ee9].[none:Year:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="P2 Jalons">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
+          </datasources>
+          <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
+            <column caption="Repère Jalon" datatype="integer" name="[Calculation_6441362007522624302]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END" />
+            </column>
+            <column datatype="string" name="[Event_Label]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
+            <column-instance column="[Event_Label]" derivation="Attribute" name="[attr:Event_Label:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Year]" derivation="None" name="[none:Year:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_6441362007522624302]" derivation="User" name="[usr:Calculation_6441362007522624302:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[attr:Event_Label:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6441362007522624302:qk]</rows>
+        <cols>[federated.76e272da81b9459344b41cc20ee9].[none:Year:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="P2 Donut Provinces">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Production coltan" name="federated.a95e20ea9d2fee21defbf8ea437d" />
+          </datasources>
+          <datasource-dependencies datasource="federated.a95e20ea9d2fee21defbf8ea437d">
+            <column datatype="real" name="[Production_t]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Province]" role="dimension" type="nominal" />
+            <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Production_t]" derivation="Sum" name="[sum:Production_t:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Pie" />
+            <encodings>
+              <color column="[federated.a95e20ea9d2fee21defbf8ea437d].[none:Province:nk]" />
+              <wedge-size column="[federated.a95e20ea9d2fee21defbf8ea437d].[sum:Production_t:qk]" />
+              <tooltip column="[federated.a95e20ea9d2fee21defbf8ea437d].[sum:Production_t:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="P2 Donut Mode">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Production coltan" name="federated.a95e20ea9d2fee21defbf8ea437d" />
+          </datasources>
+          <datasource-dependencies datasource="federated.a95e20ea9d2fee21defbf8ea437d">
+            <column datatype="string" name="[Mode]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Production_t]" role="measure" type="quantitative" />
+            <column-instance column="[Mode]" derivation="None" name="[none:Mode:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Production_t]" derivation="Sum" name="[sum:Production_t:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Pie" />
+            <encodings>
+              <color column="[federated.a95e20ea9d2fee21defbf8ea437d].[none:Mode:nk]" />
+              <wedge-size column="[federated.a95e20ea9d2fee21defbf8ea437d].[sum:Production_t:qk]" />
+              <tooltip column="[federated.a95e20ea9d2fee21defbf8ea437d].[sum:Production_t:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="P2 À retenir">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
+          </datasources>
+          <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
+            <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] THEN [Production_t] END)" />
+            </column>
+            <column caption="Part RDC" datatype="real" name="[Calculation_6150546152309128341]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="[Calculation_3890576328701957945] / [Calculation_9057776857089651505]" />
+            </column>
+            <column caption="Var Prod RDC" datatype="real" name="[Calculation_6168476272459008160]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Calculation_1549289981237445567] &gt; 0 THEN ([Calculation_3890576328701957945] - [Calculation_1549289981237445567]) / [Calculation_1549289981237445567] END" />
+            </column>
+            <column-instance column="[Calculation_3890576328701957945]" derivation="User" name="[usr:Calculation_3890576328701957945:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_6150546152309128341]" derivation="User" name="[usr:Calculation_6150546152309128341:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_6168476272459008160]" derivation="User" name="[usr:Calculation_6168476272459008160:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_3890576328701957945:qk]" />
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6150546152309128341:qk]" />
+              <text column="[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_6168476272459008160:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="P3 Sankey">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Sankey" name="federated.57d8e34fec88524c1558ad7700b0" />
+          </datasources>
+          <datasource-dependencies datasource="federated.57d8e34fec88524c1558ad7700b0">
+            <column caption="Statut Lien" datatype="string" name="[Calculation_3745485147853072135]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="IF [Data_Status] = &quot;estimation&quot;&#10;THEN &quot;Estimation : répartition mondiale des usages en 2020 (USGS) appliquée à cette destination&quot;&#10;ELSE &quot;Exports déclarés par la RDC — UN Comtrade&quot;&#10;END" />
+            </column>
+            <column caption="Couleur Sankey" datatype="string" name="[Calculation_5522010489696603769]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; THEN &quot;Nœud&quot;&#10;ELSEIF [Data_Status] = &quot;estimation&quot; THEN &quot;Usages finaux (répartition mondiale)&quot;&#10;ELSE [Target]&#10;END" />
+            </column>
+            <column datatype="string" name="[Path_ID]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[Point_Order]" role="dimension" type="ordinal" />
+            <column datatype="string" name="[Source]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Target]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Value_t]" role="measure" type="quantitative" />
+            <column datatype="real" name="[X]" role="measure" type="quantitative" />
+            <column datatype="real" name="[Y]" role="measure" type="quantitative" />
+            <column-instance column="[Value_t]" derivation="Avg" name="[avg:Value_t:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[X]" derivation="Avg" name="[avg:X:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Y]" derivation="Avg" name="[avg:Y:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_3745485147853072135]" derivation="None" name="[none:Calculation_3745485147853072135:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_5522010489696603769]" derivation="None" name="[none:Calculation_5522010489696603769:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Path_ID]" derivation="None" name="[none:Path_ID:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Point_Order]" derivation="None" name="[none:Point_Order:ok]" pivot="key" type="ordinal" />
+            <column-instance column="[Source]" derivation="None" name="[none:Source:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Target]" derivation="None" name="[none:Target:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Polygon" />
+            <encodings>
+              <color column="[federated.57d8e34fec88524c1558ad7700b0].[none:Calculation_5522010489696603769:nk]" />
+              <lod column="[federated.57d8e34fec88524c1558ad7700b0].[none:Path_ID:nk]" />
+              <path column="[federated.57d8e34fec88524c1558ad7700b0].[none:Point_Order:ok]" />
+              <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[none:Source:nk]" />
+              <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[none:Target:nk]" />
+              <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[avg:Value_t:qk]" />
+              <tooltip column="[federated.57d8e34fec88524c1558ad7700b0].[none:Calculation_3745485147853072135:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.57d8e34fec88524c1558ad7700b0].[avg:Y:qk]</rows>
+        <cols>[federated.57d8e34fec88524c1558ad7700b0].[avg:X:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="P3 Sankey Libellés">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Sankey" name="federated.57d8e34fec88524c1558ad7700b0" />
+          </datasources>
+          <datasource-dependencies datasource="federated.57d8e34fec88524c1558ad7700b0">
+            <column caption="X Libellé" datatype="real" name="[Calculation_3079685219697434429]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN [X] + 0.015 END" />
+            </column>
+            <column caption="Y Libellé" datatype="real" name="[Calculation_4277917494977760380]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN {FIXED [Path_ID] : AVG([Y])} END" />
+            </column>
+            <column datatype="string" name="[Node]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Value_t]" role="measure" type="quantitative" />
+            <column-instance column="[Calculation_3079685219697434429]" derivation="Avg" name="[avg:Calculation_3079685219697434429:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_4277917494977760380]" derivation="Avg" name="[avg:Calculation_4277917494977760380:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Value_t]" derivation="Avg" name="[avg:Value_t:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Node]" derivation="None" name="[none:Node:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.57d8e34fec88524c1558ad7700b0].[none:Node:nk]" />
+              <text column="[federated.57d8e34fec88524c1558ad7700b0].[avg:Value_t:qk]" />
+              <lod column="[federated.57d8e34fec88524c1558ad7700b0].[none:Node:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.57d8e34fec88524c1558ad7700b0].[avg:Calculation_4277917494977760380:qk]</rows>
+        <cols>[federated.57d8e34fec88524c1558ad7700b0].[avg:Calculation_3079685219697434429:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="P3 Prix Export">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Chaîne de valeur" name="federated.4bb325a7a4f26badb5a60e7bef51" />
+          </datasources>
+          <datasource-dependencies datasource="federated.4bb325a7a4f26badb5a60e7bef51">
+            <column caption="Valeur Étape 1" datatype="real" name="[Calculation_5527389850706019165]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MAX(IF [Step] = 1 THEN [Value] END)" />
+            </column>
+            <column-instance column="[Calculation_5527389850706019165]" derivation="User" name="[usr:Calculation_5527389850706019165:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_5527389850706019165:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="P3 Prix Brut">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Chaîne de valeur" name="federated.4bb325a7a4f26badb5a60e7bef51" />
+          </datasources>
+          <datasource-dependencies datasource="federated.4bb325a7a4f26badb5a60e7bef51">
+            <column caption="Valeur Étape 3" datatype="real" name="[Calculation_1083159539955979685]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MAX(IF [Step] = 3 THEN [Value] END)" />
+            </column>
+            <column-instance column="[Calculation_1083159539955979685]" derivation="User" name="[usr:Calculation_1083159539955979685:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_1083159539955979685:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="P3 Smartphone">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Chaîne de valeur" name="federated.4bb325a7a4f26badb5a60e7bef51" />
+          </datasources>
+          <datasource-dependencies datasource="federated.4bb325a7a4f26badb5a60e7bef51">
+            <column caption="Valeur Étape 5" datatype="real" name="[Calculation_4134425657674509496]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MAX(IF [Step] = 5 THEN [Value] END)" />
+            </column>
+            <column caption="Valeur Étape 4" datatype="real" name="[Calculation_9840739966539365683]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MAX(IF [Step] = 4 THEN [Value] END)" />
+            </column>
+            <column-instance column="[Calculation_4134425657674509496]" derivation="User" name="[usr:Calculation_4134425657674509496:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_9840739966539365683]" derivation="User" name="[usr:Calculation_9840739966539365683:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_9840739966539365683:qk]" />
+              <text column="[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_4134425657674509496:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="P3 Multiplicateur">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Chaîne de valeur" name="federated.4bb325a7a4f26badb5a60e7bef51" />
+          </datasources>
+          <datasource-dependencies datasource="federated.4bb325a7a4f26badb5a60e7bef51">
+            <column caption="Valeur Étape 6" datatype="real" name="[Calculation_4537345206963620840]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MAX(IF [Step] = 6 THEN [Value] END)" />
+            </column>
+            <column-instance column="[Calculation_4537345206963620840]" derivation="User" name="[usr:Calculation_4537345206963620840:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.4bb325a7a4f26badb5a60e7bef51].[usr:Calculation_4537345206963620840:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="P4 Bulles">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Mines IPIS" name="federated.91becb81d28066a606c4bf1e237c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.91becb81d28066a606c4bf1e237c">
+            <column datatype="string" name="[Armed_Actor_Type]" role="dimension" type="nominal" />
+            <column caption="Jitter" datatype="real" name="[Calculation_4383119797212128637]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="([Longitude] * 1000 - FLOOR([Longitude] * 1000)) - 0.5" />
+            </column>
+            <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
+            </column>
+            <column datatype="string" name="[Province]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Site_ID]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Site_Name]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Workers]" role="measure" type="quantitative" />
+            <column-instance column="[Calculation_4383119797212128637]" derivation="Avg" name="[avg:Calculation_4383119797212128637:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Workers]" derivation="Avg" name="[avg:Workers:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Armed_Actor_Type]" derivation="None" name="[none:Armed_Actor_Type:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Site_ID]" derivation="None" name="[none:Site_ID:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Site_Name]" derivation="None" name="[none:Site_Name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Workers]" derivation="Sum" name="[sum:Workers:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+            <encodings>
+              <color column="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]" />
+              <size column="[federated.91becb81d28066a606c4bf1e237c].[sum:Workers:qk]" />
+              <lod column="[federated.91becb81d28066a606c4bf1e237c].[none:Site_ID:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Site_Name:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]" />
+              <tooltip column="[federated.91becb81d28066a606c4bf1e237c].[none:Armed_Actor_Type:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk] / [federated.91becb81d28066a606c4bf1e237c].[avg:Calculation_4383119797212128637:qk]</rows>
+        <cols>[federated.91becb81d28066a606c4bf1e237c].[avg:Workers:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="P4 Synthèse">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Mines IPIS" name="federated.91becb81d28066a606c4bf1e237c" />
+          </datasources>
+          <datasource-dependencies datasource="federated.91becb81d28066a606c4bf1e237c">
+            <column caption="Creuseurs Zones Armées" datatype="real" name="[Calculation_2688346700732919887]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM(IF [Armed_Presence] THEN [Workers] END) / SUM([Workers])" />
+            </column>
+            <column caption="Nb Sites" datatype="integer" name="[Calculation_2980534839406752084]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="COUNTD([Site_ID])" />
+            </column>
+            <column caption="% Sites Coltan Tracés" datatype="real" name="[Calculation_6949914709464632354]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM(IIF([Is_Coltan] AND [Is_Traced], 1, 0)) / SUM(IIF([Is_Coltan], 1, 0))" />
+            </column>
+            <column caption="% Sites Présence Armée" datatype="real" name="[Calculation_7153253109808173211]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="SUM(IIF([Armed_Presence], 1, 0)) / COUNT([Site_ID])" />
+            </column>
+            <column datatype="boolean" name="[Is_Coltan]" role="dimension" type="nominal" />
+            <column-instance column="[Is_Coltan]" derivation="None" name="[none:Is_Coltan:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_2688346700732919887]" derivation="User" name="[usr:Calculation_2688346700732919887:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_2980534839406752084]" derivation="User" name="[usr:Calculation_2980534839406752084:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_6949914709464632354]" derivation="User" name="[usr:Calculation_6949914709464632354:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_7153253109808173211]" derivation="User" name="[usr:Calculation_7153253109808173211:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.91becb81d28066a606c4bf1e237c].[none:Is_Coltan:nk]">
+            <groupfilter function="member" level="[none:Is_Coltan:nk]" member="true" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+          <slices>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Is_Coltan:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_2980534839406752084:qk]" />
+              <text column="[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_7153253109808173211:qk]" />
+              <text column="[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_2688346700732919887:qk]" />
+              <text column="[federated.91becb81d28066a606c4bf1e237c].[usr:Calculation_6949914709464632354:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Btn Aide">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
+          </datasources>
+          <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
+            <column caption="Vrai" datatype="boolean" name="[Calculation_0684950765005858740]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="TRUE" />
+            </column>
+            <column caption="Faux" datatype="boolean" name="[Calculation_1610133718946234404]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="FALSE" />
+            </column>
+            <column caption="Aide Bascule" datatype="boolean" name="[Calculation_8519840488638278945]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="NOT [Parameters].[Parameter 2]" />
+            </column>
+            <column caption="Zone Bouton" datatype="integer" name="[Calculation_9718707584428192695]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MIN(1)" />
+            </column>
+            <column-instance column="[Calculation_0684950765005858740]" derivation="None" name="[none:Calculation_0684950765005858740:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_1610133718946234404]" derivation="None" name="[none:Calculation_1610133718946234404:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_8519840488638278945]" derivation="None" name="[none:Calculation_8519840488638278945:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_9718707584428192695]" derivation="User" name="[usr:Calculation_9718707584428192695:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <lod column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_8519840488638278945:nk]" />
+              <lod column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_0684950765005858740:nk]" />
+              <lod column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_1610133718946234404:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_9718707584428192695:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Btn Filtres">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
+          </datasources>
+          <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
+            <column caption="Vrai" datatype="boolean" name="[Calculation_0684950765005858740]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="TRUE" />
+            </column>
+            <column caption="Filtres Bascule" datatype="boolean" name="[Calculation_1012458863581561155]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="NOT [Parameters].[Parameter 3]" />
+            </column>
+            <column caption="Faux" datatype="boolean" name="[Calculation_1610133718946234404]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="FALSE" />
+            </column>
+            <column caption="Zone Bouton" datatype="integer" name="[Calculation_9718707584428192695]" role="measure" type="quantitative">
+              <calculation class="tableau" formula="MIN(1)" />
+            </column>
+            <column-instance column="[Calculation_0684950765005858740]" derivation="None" name="[none:Calculation_0684950765005858740:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_1012458863581561155]" derivation="None" name="[none:Calculation_1012458863581561155:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_1610133718946234404]" derivation="None" name="[none:Calculation_1610133718946234404:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_9718707584428192695]" derivation="User" name="[usr:Calculation_9718707584428192695:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <lod column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_1012458863581561155:nk]" />
+              <lod column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_0684950765005858740:nk]" />
+              <lod column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_1610133718946234404:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_9718707584428192695:qk]</cols>
+      </table>
+    </worksheet>
   </worksheets>
   <windows source-height="30">
-    <window class="worksheet" maximized="true" name="Contrôle">
+    <window class="worksheet" name="Contrôle">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P1 KPI Part">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P1 KPI Production">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P1 KPI Exports">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P1 KPI Sites">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P1 Carte" maximized="true">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P1 Waffle">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P1 Waffle Légende">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P1 Top 5">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P2 Courbe">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P2 Jalons">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P2 Donut Provinces">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P2 Donut Mode">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P2 À retenir">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P3 Sankey">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P3 Sankey Libellés">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P3 Prix Export">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P3 Prix Brut">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P3 Smartphone">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P3 Multiplicateur">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P4 Bulles">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="P4 Synthèse">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="Btn Aide">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class="worksheet" name="Btn Filtres">
       <cards>
         <edge name="left">
           <strip size="160">

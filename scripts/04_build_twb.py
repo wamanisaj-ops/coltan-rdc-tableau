@@ -122,6 +122,7 @@ SOURCES = [
         ("Couleur Waffle", "string", M,
          'IF MIN([Percentage]) <= MIN([DRC_Share_Rounded]) THEN "RD Congo" ELSE "Reste du monde" END'),
         ("Part RDC Waffle", "real", M, "MIN([DRC_Share])"),
+        ("Ligne Affichage", "integer", D, "11 - [Row]"),   # remplissage du bas vers le haut
     ]),
     ("Exports", "drc_exports.csv", [
         ("Valeur Export M USD", "real", M,
@@ -223,6 +224,172 @@ def translate(formula: str, calc_ids: dict[str, str], param_ids: dict[str, str],
     return "".join(p if p.startswith('"') else re.sub(r"\[([^\]]+)\]", repl, p) for p in parts)
 
 
+# ---------------------------------------------------------------------------
+# Feuilles
+# Champ : "dérivation:Nom:type" — dérivation none|sum|avg|min|max|ctd|usr|attr
+#         (usr = champ calculé déjà agrégé), type nk (discret) | ok (ordinal) | qk (continu)
+# ---------------------------------------------------------------------------
+GEO_ROLES = {"Latitude": "[Geographical].[Latitude]", "Longitude": "[Geographical].[Longitude]"}
+DIMENSION_NUMERICS = {"Year", "Row", "Col", "Rank", "Step", "Point_Order", "Visit_Year"}
+DERIV = {"none": "None", "sum": "Sum", "avg": "Avg", "min": "Min", "max": "Max",
+         "ctd": "CountD", "usr": "User", "attr": "Attribute"}
+FTYPE = {"nk": "nominal", "ok": "ordinal", "qk": "quantitative"}
+
+ANNEE_WAFFLE = ("none:Filtre Année Waffle:nk", "true")
+BOUTON = ["none:Vrai:nk", "none:Faux:nk"]
+
+SHEETS = [
+    {"name": "Contrôle", "source": None},
+    # --- Page 1 ---------------------------------------------------------------------------
+    {"name": "P1 KPI Part", "source": "Production", "mark": "Text",
+     "text": ["usr:Part RDC:qk", "usr:Var Part RDC:qk"]},
+    {"name": "P1 KPI Production", "source": "Production", "mark": "Text",
+     "text": ["usr:Prod RDC:qk", "usr:Var Prod RDC:qk"]},
+    {"name": "P1 KPI Exports", "source": "Exports", "mark": "Text",
+     "text": ["usr:Valeur Export M USD:qk", "usr:Var Valeur Export:qk"]},
+    {"name": "P1 KPI Sites", "source": "Mines IPIS", "mark": "Text", "text": ["usr:Nb Sites:qk"]},
+    {"name": "P1 Carte", "source": "Mines IPIS", "mark": "Circle",
+     "cols": ["avg:Longitude:qk"], "rows": ["avg:Latitude:qk"], "detail": ["none:Site_ID:nk"],
+     "color": "none:Statut Traçabilité:nk", "size": "sum:Workers:qk",
+     "tooltip": ["none:Site_Name:nk", "none:Province:nk", "none:Primary_Mineral:nk", "none:Visit_Year:ok"]},
+    {"name": "P1 Waffle", "source": "Waffle", "mark": "Square",
+     "cols": ["none:Col:ok"], "rows": ["none:Ligne Affichage:ok"],
+     "color": "usr:Couleur Waffle:nk", "filters": [ANNEE_WAFFLE]},
+    {"name": "P1 Waffle Légende", "source": "Waffle", "mark": "Text",
+     "text": ["usr:Part RDC Waffle:qk"], "filters": [ANNEE_WAFFLE]},
+    {"name": "P1 Top 5", "source": "Production", "mark": "Bar",
+     "rows": ["none:Rank:ok", "none:Country_FR:nk"], "cols": ["sum:Production_t:qk"],
+     "color": "none:Is_DRC:nk", "text": ["sum:Production_t:qk"],
+     "filters": [("none:Top 5 Filtre:nk", "true")]},
+    # --- Page 2 ---------------------------------------------------------------------------
+    {"name": "P2 Courbe", "source": "Production", "mark": "Area",
+     "cols": ["none:Year:qk"], "rows": ["sum:Production_t:qk"], "color": "none:Groupe Pays:nk"},
+    {"name": "P2 Jalons", "source": "Production", "mark": "Bar",
+     "cols": ["none:Year:qk"], "rows": ["usr:Repère Jalon:qk"], "text": ["attr:Event_Label:nk"]},
+    {"name": "P2 Donut Provinces", "source": "Production coltan", "mark": "Pie",
+     "angle": "sum:Production_t:qk", "color": "none:Province:nk",
+     "tooltip": ["sum:Production_t:qk"]},
+    {"name": "P2 Donut Mode", "source": "Production coltan", "mark": "Pie",
+     "angle": "sum:Production_t:qk", "color": "none:Mode:nk",
+     "tooltip": ["sum:Production_t:qk"]},
+    {"name": "P2 À retenir", "source": "Production", "mark": "Text",
+     "text": ["usr:Prod RDC:qk", "usr:Part RDC:qk", "usr:Var Prod RDC:qk"]},
+    # --- Page 3 ---------------------------------------------------------------------------
+    {"name": "P3 Sankey", "source": "Sankey", "mark": "Polygon",
+     "cols": ["avg:X:qk"], "rows": ["avg:Y:qk"], "detail": ["none:Path_ID:nk"],
+     "path": "none:Point_Order:ok", "color": "none:Couleur Sankey:nk",
+     "tooltip": ["none:Source:nk", "none:Target:nk", "avg:Value_t:qk", "none:Statut Lien:nk"]},
+    {"name": "P3 Sankey Libellés", "source": "Sankey", "mark": "Text",
+     "cols": ["avg:X Libellé:qk"], "rows": ["avg:Y Libellé:qk"], "detail": ["none:Node:nk"],
+     "text": ["none:Node:nk", "avg:Value_t:qk"]},
+    {"name": "P3 Prix Export", "source": "Chaîne de valeur", "mark": "Text", "text": ["usr:Valeur Étape 1:qk"]},
+    {"name": "P3 Prix Brut", "source": "Chaîne de valeur", "mark": "Text", "text": ["usr:Valeur Étape 3:qk"]},
+    {"name": "P3 Smartphone", "source": "Chaîne de valeur", "mark": "Text",
+     "text": ["usr:Valeur Étape 4:qk", "usr:Valeur Étape 5:qk"]},
+    {"name": "P3 Multiplicateur", "source": "Chaîne de valeur", "mark": "Text", "text": ["usr:Valeur Étape 6:qk"]},
+    # --- Page 4 ---------------------------------------------------------------------------
+    {"name": "P4 Bulles", "source": "Mines IPIS", "mark": "Circle",
+     "rows": ["none:Statut Traçabilité:nk", "avg:Jitter:qk"], "cols": ["avg:Workers:qk"],
+     "detail": ["none:Site_ID:nk"], "size": "sum:Workers:qk", "color": "none:Statut Traçabilité:nk",
+     "tooltip": ["none:Site_Name:nk", "none:Province:nk", "none:Armed_Actor_Type:nk"]},
+    {"name": "P4 Synthèse", "source": "Mines IPIS", "mark": "Text",
+     "text": ["usr:Nb Sites:qk", "usr:% Sites Présence Armée:qk", "usr:Creuseurs Zones Armées:qk",
+              "usr:% Sites Coltan Tracés:qk"],
+     "filters": [("none:Is_Coltan:nk", "true")]},
+    # --- Boutons (zones cliquables invisibles) ---------------------------------------------
+    {"name": "Btn Aide", "source": "Production", "mark": "Bar", "cols": ["usr:Zone Bouton:qk"],
+     "detail": ["none:Aide Bascule:nk"] + BOUTON},
+    {"name": "Btn Filtres", "source": "Production", "mark": "Bar", "cols": ["usr:Zone Bouton:qk"],
+     "detail": ["none:Filtres Bascule:nk"] + BOUTON},
+]
+
+
+def field_instance(spec_field: str, I: dict) -> tuple[str, str, ET.Element]:
+    """Retourne (nom interne de colonne, nom d'instance, élément column de dépendance)."""
+    d, name, t = spec_field.split(":")
+    if name in I["calc_ids"]:
+        internal = I["calc_ids"][name]
+        dep = I["calc_cols"][name]
+    elif name in I["raw"]:
+        internal = name
+        dep = ET.Element("column", I["raw"][name])
+    else:
+        raise ValueError(f"Champ inconnu « {name} »")
+    return internal, f"[{d}:{internal}:{t}]", dep
+
+
+def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
+    ws = ET.SubElement(wss, "worksheet", {"name": spec["name"]})
+    tbl = ET.SubElement(ws, "table")
+    view = ET.SubElement(tbl, "view")
+    dsx = ET.SubElement(view, "datasources")
+    shelf = {}
+    src = spec.get("source")
+    if src:
+        I = info[src]
+        dsn = I["name"]
+        ET.SubElement(dsx, "datasource", {"caption": src, "name": dsn})
+        deps = ET.SubElement(view, "datasource-dependencies", {"datasource": dsn})
+        wanted = (spec.get("rows", []) + spec.get("cols", []) + spec.get("text", []) + spec.get("detail", [])
+                  + spec.get("tooltip", []) + [f for f, _ in spec.get("filters", [])]
+                  + [spec[k] for k in ("color", "size", "path", "angle") if spec.get(k)])
+        columns, instances = {}, {}
+        for f in wanted:
+            internal, inst, dep = field_instance(f, I)
+            columns[internal] = dep
+            d, _, t = f.split(":")
+            instances[inst] = {"column": f"[{internal}]", "derivation": DERIV[d], "name": inst,
+                               "pivot": "key", "type": FTYPE[t]}
+            shelf[f] = f"[{dsn}].{inst}"
+        for internal in sorted(columns):
+            deps.append(columns[internal])
+        for inst in sorted(instances):
+            ET.SubElement(deps, "column-instance", instances[inst])
+        for f, member in spec.get("filters", []):
+            inst = shelf[f].split("].", 1)[1]
+            flt = ET.SubElement(view, "filter", {"class": "categorical", "column": shelf[f]})
+            ET.SubElement(flt, "groupfilter", {"function": "member", "level": inst, "member": member,
+                                               "user:ui-domain": "database", "user:ui-enumeration": "inclusive",
+                                               "user:ui-marker": "enumerate"})
+        if spec.get("filters"):
+            sl = ET.SubElement(view, "slices")
+            for f, _ in spec["filters"]:
+                ET.SubElement(sl, "column").text = shelf[f]
+    ET.SubElement(view, "aggregation", {"value": "true"})
+    ET.SubElement(tbl, "style")
+    panes = ET.SubElement(tbl, "panes")
+    pane = ET.SubElement(panes, "pane", {"selection-relaxation-option": "selection-relaxation-allow"})
+    pv = ET.SubElement(pane, "view")
+    ET.SubElement(pv, "breakdown", {"value": "auto"})
+    ET.SubElement(pane, "mark", {"class": spec.get("mark", "Automatic")})
+    enc = [(k, spec[k]) for k in ("color", "size") if spec.get(k)]
+    enc += [("wedge-size", spec["angle"])] if spec.get("angle") else []
+    enc += [("text", f) for f in spec.get("text", [])] + [("lod", f) for f in spec.get("detail", [])]
+    enc += [("path", spec["path"])] if spec.get("path") else []
+    enc += [("tooltip", f) for f in spec.get("tooltip", [])]
+    if enc:
+        encs = ET.SubElement(pane, "encodings")
+        for tag, f in enc:
+            ET.SubElement(encs, tag, {"column": shelf[f]})
+    ET.SubElement(tbl, "rows").text = " / ".join(shelf[f] for f in spec.get("rows", [])) or None
+    ET.SubElement(tbl, "cols").text = " / ".join(shelf[f] for f in spec.get("cols", [])) or None
+
+
+def build_window(wins: ET.Element, name: str, active: bool) -> None:
+    attrs = {"class": "worksheet", "name": name}
+    if active:
+        attrs["maximized"] = "true"
+    win = ET.SubElement(wins, "window", attrs)
+    cards = ET.SubElement(win, "cards")
+    left = ET.SubElement(cards, "edge", {"name": "left"})
+    strip = ET.SubElement(left, "strip", {"size": "160"})
+    for t in ("pages", "filters", "marks"):
+        ET.SubElement(strip, "card", {"type": t})
+    top = ET.SubElement(cards, "edge", {"name": "top"})
+    for t, size in (("columns", "2147483647"), ("rows", "2147483647"), ("title", "31")):
+        ET.SubElement(ET.SubElement(top, "strip", {"size": size}), "card", {"type": t})
+
+
 def build() -> ET.ElementTree:
     years = sorted(pd.read_csv(PROCESSED / "world_production.csv")["Year"].unique())
     PARAMS["Année"]["members"] = [str(y) for y in years]
@@ -257,6 +424,7 @@ def build() -> ET.ElementTree:
 
     first_ds = None
     n_calcs = 0
+    info: dict[str, dict] = {}
     for k, (caption, filename, calcs) in enumerate(SOURCES):
         df = pd.read_csv(PROCESSED / filename)
         ds_name = f"federated.{short_id('ds', filename)}"
@@ -278,19 +446,41 @@ def build() -> ET.ElementTree:
             ET.SubElement(cols, "column", {"datatype": tableau_type(df[c]), "name": c, "ordinal": str(i)})
         ET.SubElement(ds, "aliases", {"enabled": "yes"})
 
+        raw = {}
+        for c in df.columns:
+            dt = tableau_type(df[c])
+            role = M if dt in ("integer", "real") and c not in DIMENSION_NUMERICS else D
+            attrs = {"datatype": dt, "name": f"[{c}]", "role": role,
+                     "type": "quantitative" if role == M else ("ordinal" if dt == "integer" else "nominal")}
+            if c in GEO_ROLES:
+                attrs["semantic-role"] = GEO_ROLES[c]
+            raw[c] = attrs
+            if c in GEO_ROLES or c in DIMENSION_NUMERICS:     # rôle non standard : déclaré dans la source
+                ET.SubElement(ds, "column", attrs)
+
         calc_ids = {cap: f"Calculation_{int(short_id('calc', caption, cap), 16) % 10**19:019d}"
                     for cap, *_ in calcs}
+        calc_cols = {}
         for cap, dtype, role, formula in calcs:
             f = translate(formula, calc_ids, param_ids, set(df.columns), caption, cap)
             ctype = "quantitative" if dtype in ("real", "integer") and role == M else "nominal"
             col = ET.SubElement(ds, "column", {"caption": cap, "datatype": dtype,
                                                "name": f"[{calc_ids[cap]}]", "role": role, "type": ctype})
             ET.SubElement(col, "calculation", {"class": "tableau", "formula": f})
+            calc_cols[cap] = col
             n_calcs += 1
+        info[caption] = {"name": ds_name, "raw": raw, "calc_ids": calc_ids, "calc_cols": calc_cols}
 
         # Extrait .hyper (Tableau Public refuse les connexions directes)
         hyper = EXTRACTS / filename.replace(".csv", ".hyper")
-        build_hyper(df, hyper)
+        if not hyper.exists() or hyper.stat().st_mtime < (PROCESSED / filename).stat().st_mtime:
+            try:
+                build_hyper(df, hyper)
+            except Exception as e:   # fichier ouvert dans Tableau : on garde l'extrait existant
+                if not hyper.exists():
+                    raise
+                log(f"  ATTENTION extrait {hyper.name} non mis à jour (fermer Tableau puis relancer) : "
+                    f"{str(e).splitlines()[0][:120]}")
         ext = ET.SubElement(ds, "extract", {"count": "-1", "enabled": "true",
                                             "units": "records"})
         ec = ET.SubElement(ext, "connection", {
@@ -305,32 +495,13 @@ def build() -> ET.ElementTree:
                                      "show-structure": "true"})
         log(f"source « {caption} » : {filename}, {len(df.columns)} colonnes, {len(calcs)} champs calculés")
 
-    # Feuille vide « Contrôle »
+    # Feuilles
     wss = ET.SubElement(wb, "worksheets")
-    ws = ET.SubElement(wss, "worksheet", {"name": "Contrôle"})
-    tbl = ET.SubElement(ws, "table")
-    view = ET.SubElement(tbl, "view")
-    ET.SubElement(view, "datasources")
-    ET.SubElement(view, "aggregation", {"value": "true"})
-    ET.SubElement(tbl, "style")
-    panes = ET.SubElement(tbl, "panes")
-    pane = ET.SubElement(panes, "pane", {"selection-relaxation-option": "selection-relaxation-allow"})
-    pv = ET.SubElement(pane, "view")
-    ET.SubElement(pv, "breakdown", {"value": "auto"})
-    ET.SubElement(pane, "mark", {"class": "Automatic"})
-    ET.SubElement(tbl, "rows")
-    ET.SubElement(tbl, "cols")
-
     wins = ET.SubElement(wb, "windows", {"source-height": "30"})
-    win = ET.SubElement(wins, "window", {"class": "worksheet", "maximized": "true", "name": "Contrôle"})
-    cards = ET.SubElement(win, "cards")
-    left = ET.SubElement(cards, "edge", {"name": "left"})
-    strip = ET.SubElement(left, "strip", {"size": "160"})
-    for t in ("pages", "filters", "marks"):
-        ET.SubElement(strip, "card", {"type": t})
-    top = ET.SubElement(cards, "edge", {"name": "top"})
-    for t, size in (("columns", "2147483647"), ("rows", "2147483647"), ("title", "31")):
-        ET.SubElement(ET.SubElement(top, "strip", {"size": size}), "card", {"type": t})
+    for spec in SHEETS:
+        build_worksheet(wss, spec, info)
+        build_window(wins, spec["name"], active=(spec["name"] == "P1 Carte"))
+    log(f"{len(SHEETS)} feuilles : {', '.join(s['name'] for s in SHEETS)}")
 
     log(f"{len(SOURCES)} sources, {len(PARAMS)} paramètres, {n_calcs} champs calculés")
     return ET.ElementTree(wb)

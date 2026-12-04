@@ -39,16 +39,10 @@ Pour le régénérer après une modification des données ou des formules :
 `python scripts/04_build_twb.py`.
 
 - [ ] **1.1** Dans Tableau Public, *Fichier → Ouvrir* → `tableau/coltan_rdc.twb`.
-- [ ] **1.2 Message attendu** : « Les classeurs enregistrés sur Tableau Public doivent utiliser des
-      extraits… ». C'est normal : clique sur **OK**. Le classeur est bien ouvert.
-- [ ] **1.3 Convertir chaque source en extrait** (obligatoire sur Tableau Public), pour les 8 sources :
-      `Production`, `Waffle`, `Exports`, `Production coltan`, `Chaîne de valeur`, `Prix`, `Mines IPIS`, `Sankey`.
-  1. Menu **Données** → nom de la source → **Extraire les données…**
-  2. Dans la fenêtre, clique sur **Extraire** sans rien changer.
-  3. Enregistre le fichier `.hyper` proposé, par exemple dans un dossier `tableau/extraits/`.
-
-  > Variante : onglet **Source de données** en bas à gauche, puis choisir **Extrait** au lieu de **Direct**
-  > en haut à droite.
+      Le classeur s'ouvre sans message.
+- [ ] **1.2 Extraits** : rien à faire. Tableau Public exige des extraits, et le script les génère
+      déjà dans `tableau/extraits/*.hyper` (un par source). Le classeur pointe vers ce dossier
+      par un chemin absolu : si tu déplaces le projet, Tableau te demandera où se trouvent les fichiers.
 
 | Source | Fichier | Champs calculés inclus |
 | :--- | :--- | :--- |
@@ -209,6 +203,6 @@ Passe en **mode Présentation** (*F7*) et vérifie :
 | Décalage de quelques pixels | Marges intérieures par défaut | *Disposition* : marges intérieure et extérieure à 0 |
 | Le bouton Aide ne referme pas l'overlay | Bouton sous l'overlay, ou sélection non effacée | Ordre des calques (4.12) et actions de désélection (4.11) |
 | Le Waffle n'a pas 51 cases en 2024 | Filtre d'année absent | Filtre `[Filtre Année Waffle]` = Vrai (`FORMULAS.md` §5) |
-| « Les classeurs … doivent utiliser des extraits » à l'enregistrement | Une source est restée en connexion directe | Étape 1.3 pour la source citée |
+| « Les classeurs … doivent utiliser des extraits » | Extraits absents ou classeur ancien | Relancer `python scripts/04_build_twb.py`, puis rouvrir le classeur |
 | Formule en erreur « champ inconnu » | Champ renommé par Tableau | Adapter le nom entre crochets (étape 1.3) |
 | La visibilité dynamique ne s'applique pas à l'image | Objet image hors conteneur | Mettre l'image **dans** un conteneur et contrôler le conteneur (4.9) |

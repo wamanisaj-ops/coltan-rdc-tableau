@@ -153,6 +153,11 @@
       <column caption="Repère Jalon" datatype="integer" name="[Calculation_6441362007522624302]" role="measure" type="quantitative">
         <calculation class="tableau" formula="IF MAX(IIF([Show_Event], 1, 0)) = 1 THEN 1 END" />
       </column>
+      <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:54 AM" username="tableau_internal_user">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+        </connection>
+      </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
     </datasource>
     <datasource caption="Waffle" inline="true" name="federated.40bd298a307f974124e1114994cf" version="18.1">
@@ -184,6 +189,11 @@
       <column caption="Part RDC Waffle" datatype="real" name="[Calculation_4265324148828384262]" role="measure" type="quantitative">
         <calculation class="tableau" formula="MIN([DRC_Share])" />
       </column>
+      <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:54 AM" username="tableau_internal_user">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+        </connection>
+      </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
     </datasource>
     <datasource caption="Exports" inline="true" name="federated.42efef85687a2f544a13d6da9dde" version="18.1">
@@ -228,6 +238,11 @@
       <column caption="Écart Miroir" datatype="real" name="[Calculation_4683658321099756633]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IF [Year] = [Parameters].[Parameter 1] AND CONTAINS([Flow_View], &quot;miroir&quot;) AND [Is_Total] THEN [Qty_t] END)&#10;/ SUM(IF [Year] = [Parameters].[Parameter 1] AND [Flow_View] = &quot;Déclaré par la RDC&quot; AND [Is_Total] THEN [Qty_t] END)" />
       </column>
+      <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:55 AM" username="tableau_internal_user">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+        </connection>
+      </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
     </datasource>
     <datasource caption="Production coltan" inline="true" name="federated.a95e20ea9d2fee21defbf8ea437d" version="18.1">
@@ -252,6 +267,11 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
+      <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:55 AM" username="tableau_internal_user">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+        </connection>
+      </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
     </datasource>
     <datasource caption="Chaîne de valeur" inline="true" name="federated.4bb325a7a4f26badb5a60e7bef51" version="18.1">
@@ -293,6 +313,11 @@
       <column caption="Valeur Étape 6" datatype="real" name="[Calculation_4537345206963620840]" role="measure" type="quantitative">
         <calculation class="tableau" formula="MAX(IF [Step] = 6 THEN [Value] END)" />
       </column>
+      <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:55 AM" username="tableau_internal_user">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+        </connection>
+      </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
     </datasource>
     <datasource caption="Prix" inline="true" name="federated.26b04075f45ce4e8d23e5cd5ef16" version="18.1">
@@ -315,6 +340,11 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
+      <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:56 AM" username="tableau_internal_user">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+        </connection>
+      </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
     </datasource>
     <datasource caption="Mines IPIS" inline="true" name="federated.91becb81d28066a606c4bf1e237c" version="18.1">
@@ -387,6 +417,11 @@
       <column caption="Creuseurs Zones Armées" datatype="real" name="[Calculation_2688346700732919887]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IF [Armed_Presence] THEN [Workers] END) / SUM([Workers])" />
       </column>
+      <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:56 AM" username="tableau_internal_user">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+        </connection>
+      </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
     </datasource>
     <datasource caption="Sankey" inline="true" name="federated.57d8e34fec88524c1558ad7700b0" version="18.1">
@@ -430,6 +465,11 @@
       <column caption="Y Libellé" datatype="real" name="[Calculation_4277917494977760380]" role="measure" type="quantitative">
         <calculation class="tableau" formula="IF [Element_Type] = &quot;Node&quot; AND [Point_Order] = 2 THEN {FIXED [Path_ID] : AVG([Y])} END" />
       </column>
+      <extract count="-1" enabled="true" units="records">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 09:51:57 AM" username="tableau_internal_user">
+          <relation name="Extract" table="[Extract].[Extract]" type="table" />
+        </connection>
+      </extract>
       <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
     </datasource>
   </datasources>

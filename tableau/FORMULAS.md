@@ -12,8 +12,8 @@ correspondent aux colonnes des CSV de `data/processed/`.
 ## 0. Sources de données
 
 > **Raccourci** : `tableau/coltan_rdc.twb` (généré par `scripts/04_build_twb.py`) contient déjà ces
-> 8 sources, les 3 paramètres et tous les champs calculés de ce document. Il reste seulement à convertir
-> chaque source en **extrait**, ce que Tableau Public exige (voir le guide, étape 1).
+> 8 sources, les 3 paramètres et tous les champs calculés de ce document. Chaque source est déjà
+> branchée sur son **extrait** `tableau/extraits/*.hyper`, comme l'exige Tableau Public.
 
 Chaque source correspond à **un seul fichier**, sans relation entre tables : le Waffle et les jalons sont
 pré-joints par les scripts Python.

@@ -7,7 +7,12 @@ Contenu généré :
   * les 3 paramètres (Année, Afficher Aide, Afficher Filtres) ;
   * les champs calculés de tableau/FORMULAS.md ;
   * les palettes « Coltan RDC » intégrées au classeur ;
-  * une feuille vide « Contrôle » (pour vérifier les sources).
+  * une feuille vide « Contrôle » (pour vérifier les sources) ;
+  * un extrait .hyper par source dans tableau/extraits/ (Tableau Public refuse les connexions
+    directes) — créé avec tableauhyperapi.
+
+Notes de format (Tableau Public 2026.3) : <layout> exige dim-percentage et measure-percentage ;
+<extract> sans attribut object-id (fonctionnalité non déclarée dans un classeur sans manifeste).
 
 Le script vérifie que chaque formule ne référence que des colonnes, champs calculés ou
 paramètres existants dans sa source.
@@ -28,6 +33,41 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed"
 OUT = ROOT / "tableau" / "coltan_rdc.twb"
+EXTRACTS = ROOT / "tableau" / "extraits"   # extraits .hyper (Tableau Public exige des extraits)
+
+
+def build_hyper(df: pd.DataFrame, path: Path) -> None:
+    """Écrit df dans un extrait Tableau (.hyper), table [Extract].[Extract]."""
+    from tableauhyperapi import (Connection, CreateMode, HyperProcess, Inserter, Nullability,
+                                 SqlType, TableDefinition, TableName, Telemetry)
+    sql = {"integer": SqlType.big_int(), "real": SqlType.double(),
+           "boolean": SqlType.bool(), "string": SqlType.text()}
+    types = [tableau_type(df[c]) for c in df.columns]
+    table = TableDefinition(TableName("Extract", "Extract"),
+                            [TableDefinition.Column(c, sql[t], Nullability.NULLABLE)
+                             for c, t in zip(df.columns, types)])
+    rows = []
+    for rec in df.itertuples(index=False):
+        row = []
+        for v, t in zip(rec, types):
+            if pd.isna(v):
+                row.append(None)
+            elif t == "integer":
+                row.append(int(v))
+            elif t == "real":
+                row.append(float(v))
+            elif t == "boolean":
+                row.append(bool(v))
+            else:
+                row.append(str(v))
+        rows.append(row)
+    with HyperProcess(Telemetry.DO_NOT_SEND_USAGE_DATA_TO_TABLEAU) as hp:
+        with Connection(hp.endpoint, str(path), CreateMode.CREATE_AND_REPLACE) as con:
+            con.catalog.create_schema("Extract")
+            con.catalog.create_table(table)
+            with Inserter(con, table) as ins:
+                ins.add_rows(rows)
+                ins.execute()
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -247,6 +287,19 @@ def build() -> ET.ElementTree:
                                                "name": f"[{calc_ids[cap]}]", "role": role, "type": ctype})
             ET.SubElement(col, "calculation", {"class": "tableau", "formula": f})
             n_calcs += 1
+
+        # Extrait .hyper (Tableau Public refuse les connexions directes)
+        hyper = EXTRACTS / filename.replace(".csv", ".hyper")
+        build_hyper(df, hyper)
+        ext = ET.SubElement(ds, "extract", {"count": "-1", "enabled": "true",
+                                            "units": "records"})
+        ec = ET.SubElement(ext, "connection", {
+            "access_mode": "readonly", "authentication": "auth-none", "author-locale": "en_US",
+            "class": "hyper", "dbname": hyper.as_posix(), "default-settings": "yes",
+            "schema": "Extract", "sslmode": "", "tablename": "Extract",
+            "update-time": pd.Timestamp.now().strftime("%m/%d/%Y %I:%M:%S %p"),
+            "username": "tableau_internal_user"})
+        ET.SubElement(ec, "relation", {"name": "Extract", "table": "[Extract].[Extract]", "type": "table"})
         ET.SubElement(ds, "layout", {"dim-ordering": "alphabetic", "dim-percentage": "0.5",
                                      "measure-ordering": "alphabetic", "measure-percentage": "0.4",
                                      "show-structure": "true"})
@@ -284,6 +337,7 @@ def build() -> ET.ElementTree:
 
 
 def main() -> None:
+    EXTRACTS.mkdir(parents=True, exist_ok=True)
     tree = build()
     ET.indent(tree, space="  ")
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <workbook source-build="2026.3.2 (20263.26.1120.1648)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
   <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
     <AnimationOnByDefault />
+    <BasicButtonObject />
+    <BasicButtonObjectTextSupport />
+    <CollapsiblePane />
     <MapboxVectorStylesAndLayers />
     <MarkAnimation />
     <ObjectModelEncapsulateLegacy />
@@ -11,6 +15,8 @@
     <SheetIdentifierTracking />
     <VConnDownstreamExtractsWithWarnings />
     <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+    <ZoneBackgroundTransparency />
   </document-format-change-manifest>
   <preferences>
     <color-palette name="Coltan RDC — catégoriel" type="regular">
@@ -62,20 +68,6 @@
           <member value="2025" />
         </members>
       </column>
-      <column caption="Afficher Aide" datatype="boolean" name="[Parameter 2]" param-domain-type="list" role="measure" type="nominal" value="false">
-        <calculation class="tableau" formula="false" />
-        <members>
-          <member value="true" />
-          <member value="false" />
-        </members>
-      </column>
-      <column caption="Afficher Filtres" datatype="boolean" name="[Parameter 3]" param-domain-type="list" role="measure" type="nominal" value="false">
-        <calculation class="tableau" formula="false" />
-        <members>
-          <member value="true" />
-          <member value="false" />
-        </members>
-      </column>
     </datasource>
     <datasource caption="Production" inline="true" name="federated.76e272da81b9459344b41cc20ee9" version="18.1">
       <connection class="federated">
@@ -108,22 +100,7 @@
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <column datatype="real" name="[Production_t]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;" />
       <column datatype="real" name="[Rank]" role="dimension" type="nominal" />
-      <column caption="Aide Bascule" datatype="boolean" name="[Calculation_8519840488638278945]" role="dimension" type="nominal">
-              <calculation class="tableau" formula="NOT [Parameters].[Parameter 2]" />
-            </column>
-            <column caption="Filtres Bascule" datatype="boolean" name="[Calculation_1012458863581561155]" role="dimension" type="nominal">
-              <calculation class="tableau" formula="NOT [Parameters].[Parameter 3]" />
-            </column>
-            <column caption="Vrai" datatype="boolean" name="[Calculation_0684950765005858740]" role="dimension" type="nominal">
-              <calculation class="tableau" formula="TRUE" />
-            </column>
-            <column caption="Faux" datatype="boolean" name="[Calculation_1610133718946234404]" role="dimension" type="nominal">
-              <calculation class="tableau" formula="FALSE" />
-            </column>
-            <column caption="Zone Bouton" datatype="integer" name="[Calculation_9718707584428192695]" role="measure" type="quantitative">
-              <calculation class="tableau" formula="MIN(1)" />
-            </column>
-            <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;">
+      <column caption="Prod RDC" datatype="real" name="[Calculation_3890576328701957945]" role="measure" type="quantitative" default-format="*#,##0&quot; t&quot;">
               <calculation class="tableau" formula="SUM(IF [Is_DRC] AND [Year] = [Parameters].[Parameter 1] THEN [Production_t] END)" />
             </column>
             <column caption="Prod RDC N-1" datatype="real" name="[Calculation_1549289981237445567]" role="measure" type="quantitative">
@@ -173,7 +150,7 @@
       <column-instance column="[Is_DRC]" derivation="None" name="[none:Is_DRC:nk]" pivot="key" type="nominal" />
       <column-instance column="[Calculation_1624205460029707072]" derivation="None" name="[none:Calculation_1624205460029707072:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -454,7 +431,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_5217993220886735129]" derivation="User" name="[usr:Calculation_5217993220886735129:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -625,7 +602,7 @@
       </column>
       <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -866,7 +843,7 @@
       <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
       <column-instance column="[Mode]" derivation="None" name="[none:Mode:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1084,7 +1061,7 @@
             </column>
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1239,7 +1216,7 @@
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1406,9 +1383,9 @@
               <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
             </column>
             <column caption="Visite Récente" datatype="boolean" name="[Calculation_9309766415889525607]" role="dimension" type="nominal">
-        <calculation class="tableau" formula="[Visit_Year] &gt;= 2020" />
-      </column>
-      <column caption="Province Groupe" datatype="string" name="[Calculation_5935688546733988631]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="[Visit_Year] &gt;= 2020" />
+            </column>
+            <column caption="Province Groupe" datatype="string" name="[Calculation_5935688546733988631]" role="dimension" type="nominal">
         <calculation class="tableau" formula="IF [Is_Focus_Province] THEN [Province] ELSE &quot;Autres provinces&quot; END" />
       </column>
       <column caption="Jitter" datatype="real" name="[Calculation_4383119797212128637]" role="measure" type="quantitative">
@@ -1432,7 +1409,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1884,7 +1861,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_5522010489696603769]" derivation="None" name="[none:Calculation_5522010489696603769:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:00:58 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 02:46:58 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -2154,6 +2131,39 @@
   <mapsources>
     <mapsource name="Tableau" />
   </mapsources>
+  <shared-views>
+    <shared-view name="federated.91becb81d28066a606c4bf1e237c">
+      <datasources>
+        <datasource caption="Mines IPIS" name="federated.91becb81d28066a606c4bf1e237c" />
+      </datasources>
+      <datasource-dependencies datasource="federated.91becb81d28066a606c4bf1e237c">
+        <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
+          <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
+        </column>
+        <column caption="Visite Récente" datatype="boolean" name="[Calculation_9309766415889525607]" role="dimension" type="nominal">
+          <calculation class="tableau" formula="[Visit_Year] &gt;= 2020" />
+        </column>
+        <column datatype="string" name="[Primary_Mineral]" role="dimension" type="nominal" />
+        <column datatype="string" name="[Province]" role="dimension" type="nominal" />
+        <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
+        <column-instance column="[Primary_Mineral]" derivation="None" name="[none:Primary_Mineral:nk]" pivot="key" type="nominal" />
+        <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
+        <column-instance column="[Calculation_9309766415889525607]" derivation="None" name="[none:Calculation_9309766415889525607:nk]" pivot="key" type="nominal" />
+      </datasource-dependencies>
+      <filter class="categorical" column="[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]">
+        <groupfilter function="level-members" level="[none:Province:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
+      </filter>
+      <filter class="categorical" column="[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]">
+        <groupfilter function="level-members" level="[none:Primary_Mineral:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
+      </filter>
+      <filter class="categorical" column="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]">
+        <groupfilter function="level-members" level="[none:Calculation_7387896455455625362:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
+      </filter>
+      <filter class="categorical" column="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_9309766415889525607:nk]">
+        <groupfilter function="level-members" level="[none:Calculation_9309766415889525607:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
+      </filter>
+    </shared-view>
+  </shared-views>
   <worksheets>
     <worksheet name="Contrôle">
       <table>
@@ -2161,7 +2171,11 @@
           <datasources />
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2193,7 +2207,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2229,7 +2247,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2265,7 +2287,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2293,11 +2319,33 @@
             <column caption="Nb Sites" datatype="integer" name="[Calculation_2980534839406752084]" role="measure" type="quantitative" default-format="n#,##0">
               <calculation class="tableau" formula="COUNTD([Site_ID])" />
             </column>
+            <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
+            </column>
+            <column caption="Visite Récente" datatype="boolean" name="[Calculation_9309766415889525607]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="[Visit_Year] &gt;= 2020" />
+            </column>
+            <column datatype="string" name="[Primary_Mineral]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Province]" role="dimension" type="nominal" />
+            <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_9309766415889525607]" derivation="None" name="[none:Calculation_9309766415889525607:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Primary_Mineral]" derivation="None" name="[none:Primary_Mineral:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
             <column-instance column="[Calculation_2980534839406752084]" derivation="User" name="[usr:Calculation_2980534839406752084:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
+          <slices>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]</column>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]</column>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]</column>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_9309766415889525607:nk]</column>
+          </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2327,6 +2375,9 @@
             <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
               <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
             </column>
+            <column caption="Visite Récente" datatype="boolean" name="[Calculation_9309766415889525607]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="[Visit_Year] &gt;= 2020" />
+            </column>
             <column datatype="real" name="[Latitude]" role="measure" type="quantitative" semantic-role="[Geographical].[Latitude]" />
             <column datatype="real" name="[Longitude]" role="measure" type="quantitative" semantic-role="[Geographical].[Longitude]" />
             <column datatype="string" name="[Primary_Mineral]" role="dimension" type="nominal" />
@@ -2342,12 +2393,24 @@
             <column-instance column="[Latitude]" derivation="Avg" name="[avg:Latitude:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Longitude]" derivation="Avg" name="[avg:Longitude:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_9309766415889525607]" derivation="None" name="[none:Calculation_9309766415889525607:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Primary_Mineral]" derivation="None" name="[none:Primary_Mineral:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
             <column-instance column="[Site_ID]" derivation="None" name="[none:Site_ID:nk]" pivot="key" type="nominal" />
             <column-instance column="[Workers]" derivation="Sum" name="[sum:Workers:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
+          <slices>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]</column>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]</column>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]</column>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_9309766415889525607:nk]</column>
+          </slices>
           <aggregation value="true" />
         </view>
         <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
           <style-rule element="map">
             <format attr="washout" value="0.0" />
             <format attr="map-style" value="dark" />
@@ -2405,7 +2468,11 @@
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2446,7 +2513,11 @@
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2491,7 +2562,11 @@
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2527,7 +2602,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2562,7 +2641,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2593,7 +2676,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2626,7 +2713,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2667,7 +2758,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2718,7 +2813,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2763,7 +2862,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2796,7 +2899,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2827,7 +2934,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2862,7 +2973,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2894,7 +3009,11 @@
           </datasource-dependencies>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2925,6 +3044,10 @@
             <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
               <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
             </column>
+            <column caption="Visite Récente" datatype="boolean" name="[Calculation_9309766415889525607]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="[Visit_Year] &gt;= 2020" />
+            </column>
+            <column datatype="string" name="[Primary_Mineral]" role="dimension" type="nominal" />
             <column datatype="string" name="[Province]" role="dimension" type="nominal" />
             <column datatype="string" name="[Site_ID]" role="dimension" type="nominal" />
             <column datatype="string" name="[Site_Name]" role="dimension" type="nominal" />
@@ -2935,12 +3058,25 @@
             <column-instance column="[Calculation_4383119797212128637]" derivation="Avg" name="[avg:Calculation_4383119797212128637:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Workers]" derivation="Avg" name="[avg:Workers:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_9309766415889525607]" derivation="None" name="[none:Calculation_9309766415889525607:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Primary_Mineral]" derivation="None" name="[none:Primary_Mineral:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
             <column-instance column="[Site_ID]" derivation="None" name="[none:Site_ID:nk]" pivot="key" type="nominal" />
             <column-instance column="[Workers]" derivation="Sum" name="[sum:Workers:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
+          <slices>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]</column>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]</column>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]</column>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_9309766415889525607:nk]</column>
+          </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2981,8 +3117,20 @@
             <column caption="% Sites Présence Armée" datatype="real" name="[Calculation_7153253109808173211]" role="measure" type="quantitative" default-format="p0.0%">
               <calculation class="tableau" formula="SUM(IIF([Armed_Presence], 1, 0)) / COUNT([Site_ID])" />
             </column>
+            <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
+            </column>
+            <column caption="Visite Récente" datatype="boolean" name="[Calculation_9309766415889525607]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="[Visit_Year] &gt;= 2020" />
+            </column>
             <column datatype="boolean" name="[Is_Coltan]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Primary_Mineral]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Province]" role="dimension" type="nominal" />
+            <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_9309766415889525607]" derivation="None" name="[none:Calculation_9309766415889525607:nk]" pivot="key" type="nominal" />
             <column-instance column="[Is_Coltan]" derivation="None" name="[none:Is_Coltan:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Primary_Mineral]" derivation="None" name="[none:Primary_Mineral:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
             <column-instance column="[Calculation_2688346700732919887]" derivation="User" name="[usr:Calculation_2688346700732919887:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_2980534839406752084]" derivation="User" name="[usr:Calculation_2980534839406752084:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_6949914709464632354]" derivation="User" name="[usr:Calculation_6949914709464632354:qk]" pivot="key" type="quantitative" />
@@ -2992,11 +3140,19 @@
             <groupfilter function="member" level="[none:Is_Coltan:nk]" member="true" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
           </filter>
           <slices>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]</column>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]</column>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]</column>
+            <column>[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_9309766415889525607:nk]</column>
             <column>[federated.91becb81d28066a606c4bf1e237c].[none:Is_Coltan:nk]</column>
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -3016,97 +3172,1082 @@
       </table>
       <simple-id uuid="{6861DAB8-A9C4-54AD-A672-708F90216B4A}" />
     </worksheet>
-    <worksheet name="Btn Aide">
-      <table>
-        <view>
-          <datasources>
-            <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
-          </datasources>
-          <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
-            <column caption="Vrai" datatype="boolean" name="[Calculation_0684950765005858740]" role="dimension" type="nominal">
-              <calculation class="tableau" formula="TRUE" />
-            </column>
-            <column caption="Faux" datatype="boolean" name="[Calculation_1610133718946234404]" role="dimension" type="nominal">
-              <calculation class="tableau" formula="FALSE" />
-            </column>
-            <column caption="Aide Bascule" datatype="boolean" name="[Calculation_8519840488638278945]" role="dimension" type="nominal">
-              <calculation class="tableau" formula="NOT [Parameters].[Parameter 2]" />
-            </column>
-            <column caption="Zone Bouton" datatype="integer" name="[Calculation_9718707584428192695]" role="measure" type="quantitative">
-              <calculation class="tableau" formula="MIN(1)" />
-            </column>
-            <column-instance column="[Calculation_0684950765005858740]" derivation="None" name="[none:Calculation_0684950765005858740:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Calculation_1610133718946234404]" derivation="None" name="[none:Calculation_1610133718946234404:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Calculation_8519840488638278945]" derivation="None" name="[none:Calculation_8519840488638278945:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Calculation_9718707584428192695]" derivation="User" name="[usr:Calculation_9718707584428192695:qk]" pivot="key" type="quantitative" />
-          </datasource-dependencies>
-          <aggregation value="true" />
-        </view>
-        <style />
-        <panes>
-          <pane selection-relaxation-option="selection-relaxation-allow">
-            <view>
-              <breakdown value="auto" />
-            </view>
-            <mark class="Bar" />
-            <encodings>
-              <lod column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_8519840488638278945:nk]" />
-              <lod column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_0684950765005858740:nk]" />
-              <lod column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_1610133718946234404:nk]" />
-            </encodings>
-          </pane>
-        </panes>
-        <rows />
-        <cols>[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_9718707584428192695:qk]</cols>
-      </table>
-      <simple-id uuid="{9B54807D-E865-5F79-A0A5-7ADA5DC60A9E}" />
-    </worksheet>
-    <worksheet name="Btn Filtres">
-      <table>
-        <view>
-          <datasources>
-            <datasource caption="Production" name="federated.76e272da81b9459344b41cc20ee9" />
-          </datasources>
-          <datasource-dependencies datasource="federated.76e272da81b9459344b41cc20ee9">
-            <column caption="Vrai" datatype="boolean" name="[Calculation_0684950765005858740]" role="dimension" type="nominal">
-              <calculation class="tableau" formula="TRUE" />
-            </column>
-            <column caption="Filtres Bascule" datatype="boolean" name="[Calculation_1012458863581561155]" role="dimension" type="nominal">
-              <calculation class="tableau" formula="NOT [Parameters].[Parameter 3]" />
-            </column>
-            <column caption="Faux" datatype="boolean" name="[Calculation_1610133718946234404]" role="dimension" type="nominal">
-              <calculation class="tableau" formula="FALSE" />
-            </column>
-            <column caption="Zone Bouton" datatype="integer" name="[Calculation_9718707584428192695]" role="measure" type="quantitative">
-              <calculation class="tableau" formula="MIN(1)" />
-            </column>
-            <column-instance column="[Calculation_0684950765005858740]" derivation="None" name="[none:Calculation_0684950765005858740:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Calculation_1012458863581561155]" derivation="None" name="[none:Calculation_1012458863581561155:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Calculation_1610133718946234404]" derivation="None" name="[none:Calculation_1610133718946234404:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Calculation_9718707584428192695]" derivation="User" name="[usr:Calculation_9718707584428192695:qk]" pivot="key" type="quantitative" />
-          </datasource-dependencies>
-          <aggregation value="true" />
-        </view>
-        <style />
-        <panes>
-          <pane selection-relaxation-option="selection-relaxation-allow">
-            <view>
-              <breakdown value="auto" />
-            </view>
-            <mark class="Bar" />
-            <encodings>
-              <lod column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_1012458863581561155:nk]" />
-              <lod column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_0684950765005858740:nk]" />
-              <lod column="[federated.76e272da81b9459344b41cc20ee9].[none:Calculation_1610133718946234404:nk]" />
-            </encodings>
-          </pane>
-        </panes>
-        <rows />
-        <cols>[federated.76e272da81b9459344b41cc20ee9].[usr:Calculation_9718707584428192695:qk]</cols>
-      </table>
-      <simple-id uuid="{3FA75D6F-369A-5C7C-849A-DE611FA6C98C}" />
-    </worksheet>
   </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder="true" name="01 Poids Mondial">
+      <style />
+      <size maxheight="900" maxwidth="1440" minheight="900" minwidth="1440" sizing-mode="fixed" />
+      <datasources>
+        <datasource caption="Paramètres" name="Parameters" />
+        <datasource caption="Mines IPIS" name="federated.91becb81d28066a606c4bf1e237c" />
+      </datasources>
+      <datasource-dependencies datasource="Parameters">
+        <column caption="Année" datatype="integer" name="[Parameter 1]" param-domain-type="list" role="measure" type="quantitative" value="2024">
+          <calculation class="tableau" formula="2024" />
+          <members>
+            <member value="2005" />
+            <member value="2006" />
+            <member value="2007" />
+            <member value="2008" />
+            <member value="2009" />
+            <member value="2010" />
+            <member value="2011" />
+            <member value="2012" />
+            <member value="2013" />
+            <member value="2014" />
+            <member value="2015" />
+            <member value="2016" />
+            <member value="2017" />
+            <member value="2018" />
+            <member value="2019" />
+            <member value="2020" />
+            <member value="2021" />
+            <member value="2022" />
+            <member value="2023" />
+            <member value="2024" />
+            <member value="2025" />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource="federated.91becb81d28066a606c4bf1e237c">
+        <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
+          <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
+        </column>
+        <column caption="Visite Récente" datatype="boolean" name="[Calculation_9309766415889525607]" role="dimension" type="nominal">
+          <calculation class="tableau" formula="[Visit_Year] &gt;= 2020" />
+        </column>
+        <column datatype="string" name="[Primary_Mineral]" role="dimension" type="nominal" />
+        <column datatype="string" name="[Province]" role="dimension" type="nominal" />
+        <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
+        <column-instance column="[Calculation_9309766415889525607]" derivation="None" name="[none:Calculation_9309766415889525607:nk]" pivot="key" type="nominal" />
+        <column-instance column="[Primary_Mineral]" derivation="None" name="[none:Primary_Mineral:nk]" pivot="key" type="nominal" />
+        <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
+      </datasource-dependencies>
+      <zones>
+        <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/page1_overview.png" type-v2="bitmap" id="3" x="0" y="0" w="100000" h="100000" />
+        <zone name="P1 KPI Part" show-title="false" id="4" x="3681" y="23889" w="19931" h="5222">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P1 KPI Production" show-title="false" id="5" x="27917" y="23889" w="19931" h="5222">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P1 KPI Exports" show-title="false" id="6" x="52153" y="23889" w="19931" h="5222">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P1 KPI Sites" show-title="false" id="7" x="76389" y="23889" w="19931" h="5222">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P1 Carte" show-title="false" id="8" x="3403" y="39778" w="49444" h="52778">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P1 Waffle" show-title="false" id="9" x="56597" y="39778" w="13264" h="21222">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P1 Waffle Légende" show-title="false" id="10" x="71250" y="39778" w="25347" h="21222">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P1 Top 5" show-title="false" id="11" x="56597" y="71444" w="40000" h="21111">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="12" x="19167" y="1778" w="10556" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{A4522EFF-07B3-5502-9906-C5C205CA5139}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="13" x="30139" y="1778" w="9444" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="14" x="40000" y="1778" w="11944" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{BC1999CE-01A7-57B1-8887-78DB9B59883D}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="15" x="52361" y="1778" w="11111" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{60AAF521-1EDE-5492-97AD-2A66F85F9344}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone param="vert" type-v2="layout-flow" id="16" x="75556" y="8444" w="22222" h="48889" hidden-by-user="true">
+          <zone type-v2="text" id="17" x="76667" y="10222" w="20000" h="3111" hidden-by-user="true">
+            <formatted-text>
+              <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="15">Filtres</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" id="18" x="76667" y="14222" w="20000" h="5778" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone mode="checkdropdown" name="P1 Carte" param="[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]" type-v2="filter" values="database" id="19" x="76667" y="20889" w="20000" h="5778" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone mode="checkdropdown" name="P1 Carte" param="[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]" type-v2="filter" values="database" id="20" x="76667" y="27556" w="20000" h="5778" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone mode="checkdropdown" name="P1 Carte" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]" type-v2="filter" values="database" id="21" x="76667" y="34222" w="20000" h="5778" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone mode="checkdropdown" name="P1 Carte" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_9309766415889525607:nk]" type-v2="filter" values="database" id="22" x="76667" y="40889" w="20000" h="5778" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr="border-color" value="#5f4519" />
+            <format attr="border-style" value="solid" />
+            <format attr="border-width" value="1" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="16" />
+            <format attr="background-color" value="#241e17" />
+          </zone-style>
+        </zone>
+        <zone param="vert" type-v2="layout-flow" id="23" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+          <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/overlay_tutorial_p1.png" type-v2="bitmap" id="24" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="25" x="84306" y="1778" w="6667" h="4000">
+          <button action="" active-visual-state-index="1">
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{A4522EFF-07B3-5502-9906-C5C205CA5139}" zone-id="25" zone-ids=[16]</toggle-action>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="26" x="91667" y="1778" w="6111" h="4000">
+          <button action="" active-visual-state-index="1">
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{A4522EFF-07B3-5502-9906-C5C205CA5139}" zone-id="26" zone-ids=[23]</toggle-action>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+      </zones>
+      <simple-id uuid="{6C83F475-2FB0-5004-AC43-A634CC195AF0}" />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder="true" name="02 Production">
+      <style />
+      <size maxheight="900" maxwidth="1440" minheight="900" minwidth="1440" sizing-mode="fixed" />
+      <datasources>
+        <datasource caption="Paramètres" name="Parameters" />
+      </datasources>
+      <datasource-dependencies datasource="Parameters">
+        <column caption="Année" datatype="integer" name="[Parameter 1]" param-domain-type="list" role="measure" type="quantitative" value="2024">
+          <calculation class="tableau" formula="2024" />
+          <members>
+            <member value="2005" />
+            <member value="2006" />
+            <member value="2007" />
+            <member value="2008" />
+            <member value="2009" />
+            <member value="2010" />
+            <member value="2011" />
+            <member value="2012" />
+            <member value="2013" />
+            <member value="2014" />
+            <member value="2015" />
+            <member value="2016" />
+            <member value="2017" />
+            <member value="2018" />
+            <member value="2019" />
+            <member value="2020" />
+            <member value="2021" />
+            <member value="2022" />
+            <member value="2023" />
+            <member value="2024" />
+            <member value="2025" />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/page2_production.png" type-v2="bitmap" id="3" x="0" y="0" w="100000" h="100000" />
+        <zone name="P2 Courbe" show-title="false" id="4" x="3403" y="24778" w="58819" h="67778">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P2 Jalons" show-title="false" id="5" x="3403" y="24778" w="58819" h="67778">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P2 Donut Provinces" show-title="false" id="6" x="65972" y="24778" w="30625" h="19556">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P2 Donut Mode" show-title="false" id="7" x="65972" y="54778" w="30625" h="19556">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P2 À retenir" show-title="false" id="8" x="65972" y="84778" w="30625" h="7778">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="9" x="19167" y="1778" w="10556" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{A4522EFF-07B3-5502-9906-C5C205CA5139}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="10" x="30139" y="1778" w="9444" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="11" x="40000" y="1778" w="11944" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{BC1999CE-01A7-57B1-8887-78DB9B59883D}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="12" x="52361" y="1778" w="11111" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{60AAF521-1EDE-5492-97AD-2A66F85F9344}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone param="vert" type-v2="layout-flow" id="13" x="75556" y="8444" w="22222" h="48889" hidden-by-user="true">
+          <zone type-v2="text" id="14" x="76667" y="10222" w="20000" h="3111" hidden-by-user="true">
+            <formatted-text>
+              <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="15">Filtres</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" id="15" x="76667" y="14222" w="20000" h="5778" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr="border-color" value="#5f4519" />
+            <format attr="border-style" value="solid" />
+            <format attr="border-width" value="1" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="16" />
+            <format attr="background-color" value="#241e17" />
+          </zone-style>
+        </zone>
+        <zone param="vert" type-v2="layout-flow" id="16" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+          <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/overlay_tutorial_p2.png" type-v2="bitmap" id="17" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="18" x="84306" y="1778" w="6667" h="4000">
+          <button action="" active-visual-state-index="1">
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}" zone-id="18" zone-ids=[13]</toggle-action>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="19" x="91667" y="1778" w="6111" h="4000">
+          <button action="" active-visual-state-index="1">
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}" zone-id="19" zone-ids=[16]</toggle-action>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+      </zones>
+      <simple-id uuid="{305F0E89-BA6F-5153-8010-A8855E9E2A20}" />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder="true" name="03 Chaîne de Valeur">
+      <style />
+      <size maxheight="900" maxwidth="1440" minheight="900" minwidth="1440" sizing-mode="fixed" />
+      <datasources>
+        <datasource caption="Paramètres" name="Parameters" />
+      </datasources>
+      <datasource-dependencies datasource="Parameters">
+        <column caption="Année" datatype="integer" name="[Parameter 1]" param-domain-type="list" role="measure" type="quantitative" value="2024">
+          <calculation class="tableau" formula="2024" />
+          <members>
+            <member value="2005" />
+            <member value="2006" />
+            <member value="2007" />
+            <member value="2008" />
+            <member value="2009" />
+            <member value="2010" />
+            <member value="2011" />
+            <member value="2012" />
+            <member value="2013" />
+            <member value="2014" />
+            <member value="2015" />
+            <member value="2016" />
+            <member value="2017" />
+            <member value="2018" />
+            <member value="2019" />
+            <member value="2020" />
+            <member value="2021" />
+            <member value="2022" />
+            <member value="2023" />
+            <member value="2024" />
+            <member value="2025" />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <zones>
+        <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/page3_value_chain.png" type-v2="bitmap" id="3" x="0" y="0" w="100000" h="100000" />
+        <zone name="P3 Sankey" show-title="false" id="4" x="3403" y="24778" w="93194" h="43444">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P3 Sankey Libellés" show-title="false" id="5" x="3403" y="24778" w="93194" h="43444">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P3 Prix Export" show-title="false" id="6" x="3681" y="77778" w="19931" h="14556">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P3 Prix Brut" show-title="false" id="7" x="27917" y="77778" w="19931" h="14556">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P3 Smartphone" show-title="false" id="8" x="52153" y="77778" w="19931" h="14556">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P3 Multiplicateur" show-title="false" id="9" x="76389" y="77778" w="19931" h="14556">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="10" x="19167" y="1778" w="10556" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{A4522EFF-07B3-5502-9906-C5C205CA5139}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="11" x="30139" y="1778" w="9444" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="12" x="40000" y="1778" w="11944" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{BC1999CE-01A7-57B1-8887-78DB9B59883D}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="13" x="52361" y="1778" w="11111" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{60AAF521-1EDE-5492-97AD-2A66F85F9344}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone param="vert" type-v2="layout-flow" id="14" x="75556" y="8444" w="22222" h="48889" hidden-by-user="true">
+          <zone type-v2="text" id="15" x="76667" y="10222" w="20000" h="3111" hidden-by-user="true">
+            <formatted-text>
+              <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="15">Filtres</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" id="16" x="76667" y="14222" w="20000" h="5778" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr="border-color" value="#5f4519" />
+            <format attr="border-style" value="solid" />
+            <format attr="border-width" value="1" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="16" />
+            <format attr="background-color" value="#241e17" />
+          </zone-style>
+        </zone>
+        <zone param="vert" type-v2="layout-flow" id="17" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+          <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/overlay_tutorial_p3.png" type-v2="bitmap" id="18" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="19" x="84306" y="1778" w="6667" h="4000">
+          <button action="" active-visual-state-index="1">
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{BC1999CE-01A7-57B1-8887-78DB9B59883D}" zone-id="19" zone-ids=[14]</toggle-action>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="20" x="91667" y="1778" w="6111" h="4000">
+          <button action="" active-visual-state-index="1">
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{BC1999CE-01A7-57B1-8887-78DB9B59883D}" zone-id="20" zone-ids=[17]</toggle-action>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+      </zones>
+      <simple-id uuid="{A42A09CC-F6DD-5300-820F-431982B26B94}" />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder="true" name="04 Enjeux &amp; Mines">
+      <style />
+      <size maxheight="900" maxwidth="1440" minheight="900" minwidth="1440" sizing-mode="fixed" />
+      <datasources>
+        <datasource caption="Paramètres" name="Parameters" />
+        <datasource caption="Mines IPIS" name="federated.91becb81d28066a606c4bf1e237c" />
+      </datasources>
+      <datasource-dependencies datasource="Parameters">
+        <column caption="Année" datatype="integer" name="[Parameter 1]" param-domain-type="list" role="measure" type="quantitative" value="2024">
+          <calculation class="tableau" formula="2024" />
+          <members>
+            <member value="2005" />
+            <member value="2006" />
+            <member value="2007" />
+            <member value="2008" />
+            <member value="2009" />
+            <member value="2010" />
+            <member value="2011" />
+            <member value="2012" />
+            <member value="2013" />
+            <member value="2014" />
+            <member value="2015" />
+            <member value="2016" />
+            <member value="2017" />
+            <member value="2018" />
+            <member value="2019" />
+            <member value="2020" />
+            <member value="2021" />
+            <member value="2022" />
+            <member value="2023" />
+            <member value="2024" />
+            <member value="2025" />
+          </members>
+        </column>
+      </datasource-dependencies>
+      <datasource-dependencies datasource="federated.91becb81d28066a606c4bf1e237c">
+        <column caption="Statut Traçabilité" datatype="string" name="[Calculation_7387896455455625362]" role="dimension" type="nominal">
+          <calculation class="tableau" formula="IF [Armed_Presence] AND NOT [Is_Traced] THEN &quot;Ingérence armée · non tracé&quot;&#10;ELSEIF [Armed_Presence] THEN &quot;Ingérence armée · tracé&quot;&#10;ELSEIF [Is_Traced] THEN &quot;Sans ingérence · tracé&quot;&#10;ELSE &quot;Sans ingérence · non tracé&quot;&#10;END" />
+        </column>
+        <column caption="Visite Récente" datatype="boolean" name="[Calculation_9309766415889525607]" role="dimension" type="nominal">
+          <calculation class="tableau" formula="[Visit_Year] &gt;= 2020" />
+        </column>
+        <column datatype="string" name="[Primary_Mineral]" role="dimension" type="nominal" />
+        <column datatype="string" name="[Province]" role="dimension" type="nominal" />
+        <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
+        <column-instance column="[Calculation_9309766415889525607]" derivation="None" name="[none:Calculation_9309766415889525607:nk]" pivot="key" type="nominal" />
+        <column-instance column="[Primary_Mineral]" derivation="None" name="[none:Primary_Mineral:nk]" pivot="key" type="nominal" />
+        <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
+      </datasource-dependencies>
+      <zones>
+        <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/page4_impact.png" type-v2="bitmap" id="3" x="0" y="0" w="100000" h="100000" />
+        <zone name="P4 Bulles" show-title="false" id="4" x="3403" y="24778" w="54167" h="62889">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P4 Synthèse" show-title="false" id="5" x="61319" y="24778" w="35278" h="28667">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]" type-v2="color" id="6" x="3403" y="89000" w="54167" h="3556">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="text" id="7" x="61319" y="68111" w="35278" h="24444">
+          <formatted-text>
+            <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="10">Production : </run>
+            <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="10">USGS, Mineral Commodity Summaries 2007–2026 (t de tantale contenu, 2025 estimé).</run>
+            <run>Æ
+</run>
+            <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="10">Exports : </run>
+            <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="10">UN Comtrade, SH 261590 (t de concentré, déclarations de la RDC et des importateurs).</run>
+            <run>Æ
+</run>
+            <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="10">Production par mode et par province : </run>
+            <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="10">CTCPM, Ministère des Mines de la RDC, 2025.</run>
+            <run>Æ
+</run>
+            <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="10">Sites miniers : </run>
+            <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="10">IPIS, état à la dernière visite (2009–2026). « Ingérence armée » au sens de l'IPIS.</run>
+            <run>Æ
+</run>
+            <run>Æ
+</run>
+            <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="10">Limites : </run>
+            <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="10">une large part du coltan circule hors des circuits officiels et n'apparaît dans aucune de ces sources. Les unités diffèrent selon les sources (tantale, concentré, Ta₂O₅) et ne doivent pas être additionnées. Les déclarations de la RDC et de ses partenaires divergent. Les visites IPIS les plus anciennes décrivent une situation qui a pu changer.</run>
+            <run>Æ
+</run>
+            <run>Æ
+</run>
+            <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="10">Source : </run>
+            <run fontcolor="#a39e93" fontname="Tableau Book" fontsize="10">IPIS – International Peace Information Service vzw (licence ODC-By 1.0).</run>
+          </formatted-text>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="8" x="19167" y="1778" w="10556" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{A4522EFF-07B3-5502-9906-C5C205CA5139}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="9" x="30139" y="1778" w="9444" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="10" x="40000" y="1778" w="11944" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{BC1999CE-01A7-57B1-8887-78DB9B59883D}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="11" x="52361" y="1778" w="11111" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{60AAF521-1EDE-5492-97AD-2A66F85F9344}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone param="vert" type-v2="layout-flow" id="12" x="75556" y="8444" w="22222" h="48889" hidden-by-user="true">
+          <zone type-v2="text" id="13" x="76667" y="10222" w="20000" h="3111" hidden-by-user="true">
+            <formatted-text>
+              <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="15">Filtres</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" id="14" x="76667" y="14222" w="20000" h="5778" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone mode="checkdropdown" name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]" type-v2="filter" values="database" id="15" x="76667" y="20889" w="20000" h="5778" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone mode="checkdropdown" name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]" type-v2="filter" values="database" id="16" x="76667" y="27556" w="20000" h="5778" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone mode="checkdropdown" name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]" type-v2="filter" values="database" id="17" x="76667" y="34222" w="20000" h="5778" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone mode="checkdropdown" name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_9309766415889525607:nk]" type-v2="filter" values="database" id="18" x="76667" y="40889" w="20000" h="5778" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr="border-color" value="#5f4519" />
+            <format attr="border-style" value="solid" />
+            <format attr="border-width" value="1" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="16" />
+            <format attr="background-color" value="#241e17" />
+          </zone-style>
+        </zone>
+        <zone param="vert" type-v2="layout-flow" id="19" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+          <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/overlay_tutorial_p4.png" type-v2="bitmap" id="20" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+            <zone-style>
+              <format attr="border-color" value="#000000" />
+              <format attr="border-style" value="none" />
+              <format attr="border-width" value="0" />
+              <format attr="margin" value="0" />
+              <format attr="padding" value="0" />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="21" x="84306" y="1778" w="6667" h="4000">
+          <button action="" active-visual-state-index="1">
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{60AAF521-1EDE-5492-97AD-2A66F85F9344}" zone-id="21" zone-ids=[12]</toggle-action>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="22" x="91667" y="1778" w="6111" h="4000">
+          <button action="" active-visual-state-index="1">
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{60AAF521-1EDE-5492-97AD-2A66F85F9344}" zone-id="22" zone-ids=[19]</toggle-action>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+            <button-visual-state>
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+      </zones>
+      <simple-id uuid="{C65DE7BC-9CB0-598B-9CEE-3A07047FD450}" />
+    </dashboard>
+  </dashboards>
   <windows source-height="30">
     <window class="worksheet" name="Contrôle">
       <cards>
@@ -3223,7 +4364,7 @@
       </cards>
       <simple-id uuid="{109278DE-31F9-569B-9141-F1599143FDAB}" />
     </window>
-    <window class="worksheet" name="P1 Carte" maximized="true">
+    <window class="worksheet" name="P1 Carte">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -3614,51 +4755,92 @@
       </cards>
       <simple-id uuid="{1CAAD06E-7E9D-5C92-807B-83F2D128DB15}" />
     </window>
-    <window class="worksheet" name="Btn Aide">
-      <cards>
-        <edge name="left">
-          <strip size="160">
-            <card type="pages" />
-            <card type="filters" />
-            <card type="marks" />
-          </strip>
-        </edge>
-        <edge name="top">
-          <strip size="2147483647">
-            <card type="columns" />
-          </strip>
-          <strip size="2147483647">
-            <card type="rows" />
-          </strip>
-          <strip size="31">
-            <card type="title" />
-          </strip>
-        </edge>
-      </cards>
-      <simple-id uuid="{14B9F180-65FE-5071-A60E-BE5F0D1A4C02}" />
+    <window class="dashboard" name="01 Poids Mondial" maximized="true">
+      <viewpoints>
+        <viewpoint name="P1 Carte">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P1 KPI Exports">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P1 KPI Part">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P1 KPI Production">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P1 KPI Sites">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P1 Top 5">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P1 Waffle">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P1 Waffle Légende">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+      <active id="-1" />
+      <simple-id uuid="{A4522EFF-07B3-5502-9906-C5C205CA5139}" />
     </window>
-    <window class="worksheet" name="Btn Filtres">
-      <cards>
-        <edge name="left">
-          <strip size="160">
-            <card type="pages" />
-            <card type="filters" />
-            <card type="marks" />
-          </strip>
-        </edge>
-        <edge name="top">
-          <strip size="2147483647">
-            <card type="columns" />
-          </strip>
-          <strip size="2147483647">
-            <card type="rows" />
-          </strip>
-          <strip size="31">
-            <card type="title" />
-          </strip>
-        </edge>
-      </cards>
-      <simple-id uuid="{29820A42-8EAC-55A4-8DC9-CCF8EA099E3E}" />
+    <window class="dashboard" name="02 Production">
+      <viewpoints>
+        <viewpoint name="P2 Courbe">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P2 Donut Mode">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P2 Donut Provinces">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P2 Jalons">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P2 À retenir">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+      <active id="-1" />
+      <simple-id uuid="{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}" />
+    </window>
+    <window class="dashboard" name="03 Chaîne de Valeur">
+      <viewpoints>
+        <viewpoint name="P3 Multiplicateur">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P3 Prix Brut">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P3 Prix Export">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P3 Sankey">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P3 Sankey Libellés">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P3 Smartphone">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+      <active id="-1" />
+      <simple-id uuid="{BC1999CE-01A7-57B1-8887-78DB9B59883D}" />
+    </window>
+    <window class="dashboard" name="04 Enjeux &amp; Mines">
+      <viewpoints>
+        <viewpoint name="P4 Bulles">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="P4 Synthèse">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+      <active id="-1" />
+      <simple-id uuid="{60AAF521-1EDE-5492-97AD-2A66F85F9344}" />
     </window>
   </windows>
 </workbook>

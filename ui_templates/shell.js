@@ -1,6 +1,6 @@
 /* ==========================================================================
    shell.js — éléments communs aux 4 pages : navigation, pied de page,
-   icônes, conteneurs DZV (mesurés mais non dessinés).
+   icônes, conteneurs masqués (mesurés mais non dessinés).
    Usage : <body data-page="1"> … <script src="shell.js"></script>
    ========================================================================== */
 
@@ -59,10 +59,10 @@ function buildNav(active) {
       <div class="tabs">${tabs}</div>
       <div class="nav-spacer"></div>
       <div class="actions">
-        <div class="btn btn-ghost" data-zone="btn_filters" data-type="Bouton DZV"
-          data-label="Bascule du paramètre [Afficher Filtres]">${icon("filter")}Filtres</div>
-        <div class="btn btn-gold" data-zone="btn_help" data-type="Bouton DZV"
-          data-label="Bascule du paramètre [Afficher Aide] (au-dessus de l'overlay)">${icon("help")}Aide</div>
+        <div class="btn btn-ghost" data-zone="btn_filters" data-type="Bouton Afficher/Masquer"
+          data-label="Ouvre / ferme le panneau Filtres">${icon("filter")}Filtres</div>
+        <div class="btn btn-gold" data-zone="btn_help" data-type="Bouton Afficher/Masquer"
+          data-label="Ouvre / ferme le guide d'aide (au-dessus de l'overlay)">${icon("help")}Aide</div>
       </div>
     </nav>`;
 }
@@ -77,15 +77,15 @@ function buildFooter() {
     </footer>`;
 }
 
-/* Conteneurs flottants pilotés par DZV : mesurés, jamais dessinés */
+/* Conteneurs flottants basculés par les boutons Afficher/Masquer : mesurés, jamais dessinés */
 function buildGhostZones() {
   return `
     <div class="ghost-zone" style="left:1088px; top:76px; width:320px; height:440px"
-      data-zone="dzv_filters_panel" data-type="Conteneur DZV"
-      data-label="Panneau Filtres flottant (visible si [Afficher Filtres] = Vrai)"></div>
+      data-zone="dzv_filters_panel" data-type="Conteneur masqué"
+      data-label="Panneau Filtres flottant (basculé par btn_filters)"></div>
     <div class="ghost-zone" style="left:0; top:0; width:1440px; height:900px"
-      data-zone="dzv_help_overlay" data-type="Image DZV"
-      data-label="Image overlay_tutorial_pN.png (visible si [Afficher Aide] = Vrai)"></div>`;
+      data-zone="dzv_help_overlay" data-type="Conteneur masqué"
+      data-label="Image overlay_tutorial_pN.png dans un conteneur (basculé par btn_help)"></div>`;
 }
 
 (function initShell() {

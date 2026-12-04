@@ -4,10 +4,11 @@ Tableau Public Desktop (Fichier → Ouvrir).
 
 Contenu généré :
   * 8 sources de données (1 fichier CSV chacune, sans relation entre tables) ;
-  * les 3 paramètres (Année, Afficher Aide, Afficher Filtres) ;
+  * le paramètre Année ;
   * les champs calculés de tableau/FORMULAS.md ;
   * les palettes « Coltan RDC » intégrées au classeur ;
-  * une feuille vide « Contrôle » (pour vérifier les sources) ;
+  * une feuille vide « Contrôle » (pour vérifier les sources) et les 21 feuilles des graphiques ;
+  * les 4 tableaux de bord 1440 × 900 (module twb_dashboards.py) ;
   * un extrait .hyper par source dans tableau/extraits/ (Tableau Public refuse les connexions
     directes) — créé avec tableauhyperapi.
 
@@ -31,6 +32,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pandas as pd
+
+import twb_dashboards as dash
 
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed"
@@ -79,8 +82,6 @@ if hasattr(sys.stdout, "reconfigure"):
 # ---------------------------------------------------------------------------
 PARAMS = {
     "Année": {"datatype": "integer", "value": "2024", "members": None},   # rempli avec les années
-    "Afficher Aide": {"datatype": "boolean", "value": "false", "members": ["true", "false"]},
-    "Afficher Filtres": {"datatype": "boolean", "value": "false", "members": ["true", "false"]},
 }
 
 # ---------------------------------------------------------------------------
@@ -92,11 +93,6 @@ M, D = "measure", "dimension"
 
 SOURCES = [
     ("Production", "world_production.csv", [
-        ("Aide Bascule", "boolean", D, "NOT [Afficher Aide]"),
-        ("Filtres Bascule", "boolean", D, "NOT [Afficher Filtres]"),
-        ("Vrai", "boolean", D, "TRUE"),
-        ("Faux", "boolean", D, "FALSE"),
-        ("Zone Bouton", "integer", M, "MIN(1)"),
         ("Prod RDC", "real", M, "SUM(IF [Is_DRC] AND [Year] = [Année] THEN [Production_t] END)"),
         ("Prod RDC N-1", "real", M, "SUM(IF [Is_DRC] AND [Year] = [Année] - 1 THEN [Production_t] END)"),
         ("Prod Monde", "real", M, "SUM(IF [Year] = [Année] THEN [Production_t] END)"),
@@ -232,10 +228,14 @@ def translate(formula: str, calc_ids: dict[str, str], param_ids: dict[str, str],
 #         (usr = champ calculé déjà agrégé), type nk (discret) | ok (ordinal) | qk (continu)
 # ---------------------------------------------------------------------------
 # MapboxVectorStylesAndLayers : sans cette entrée, Tableau ignore le style de fond (map-style) des cartes
-MANIFEST = ["AnimationOnByDefault", "MapboxVectorStylesAndLayers", "MarkAnimation",
-            "ObjectModelEncapsulateLegacy", "ObjectModelExtractV2",
-            "ObjectModelTableType", "SchemaViewerObjectModel", "SheetIdentifierTracking",
-            "VConnDownstreamExtractsWithWarnings", "WindowsPersistSimpleIdentifiers"]
+# Tableaux de bord : boutons Navigation (BasicButton*), boutons Afficher/Masquer (CollapsiblePane)
+# et fonds transparents (*BackgroundTransparency)
+MANIFEST = ["AccessibleZoneTabOrder", "AnimationOnByDefault", "BasicButtonObject", "BasicButtonObjectTextSupport",
+            "CollapsiblePane", "MapboxVectorStylesAndLayers", "MarkAnimation",
+            "ObjectModelEncapsulateLegacy", "ObjectModelExtractV2", "ObjectModelTableType",
+            "SchemaViewerObjectModel", "SheetIdentifierTracking",
+            "VConnDownstreamExtractsWithWarnings", "WindowsPersistSimpleIdentifiers",
+            "WorksheetBackgroundTransparency", "ZoneBackgroundTransparency"]
 OBJECT_ID = "Migrated Data"
 REMOTE_TYPE = {"integer": "20", "real": "5", "string": "129", "boolean": "11"}
 GEO_ROLES = {"Latitude": "[Geographical].[Latitude]", "Longitude": "[Geographical].[Longitude]"}
@@ -299,7 +299,6 @@ FORMATS = {
 }
 
 ANNEE_WAFFLE = ("none:Filtre Année Waffle:nk", "true")
-BOUTON = ["none:Vrai:nk", "none:Faux:nk"]
 
 SHEETS = [
     {"name": "Contrôle", "source": None},
@@ -359,11 +358,6 @@ SHEETS = [
      "text": ["usr:Nb Sites:qk", "usr:% Sites Présence Armée:qk", "usr:Creuseurs Zones Armées:qk",
               "usr:% Sites Coltan Tracés:qk"],
      "filters": [("none:Is_Coltan:nk", "true")]},
-    # --- Boutons (zones cliquables invisibles) ---------------------------------------------
-    {"name": "Btn Aide", "source": "Production", "mark": "Bar", "cols": ["usr:Zone Bouton:qk"],
-     "detail": ["none:Aide Bascule:nk"] + BOUTON},
-    {"name": "Btn Filtres", "source": "Production", "mark": "Bar", "cols": ["usr:Zone Bouton:qk"],
-     "detail": ["none:Filtres Bascule:nk"] + BOUTON},
 ]
 
 
@@ -401,8 +395,9 @@ def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
             # active le fond de carte (comme Tableau l'écrit lui-même)
             ET.SubElement(ET.SubElement(view, "mapsources"), "mapsource", {"name": MAP_SOURCE})
         deps = ET.SubElement(view, "datasource-dependencies", {"datasource": dsn})
+        shared = dash.SHARED_FILTERS.get(src, [])
         wanted = (spec.get("rows", []) + spec.get("cols", []) + spec.get("text", []) + spec.get("detail", [])
-                  + spec.get("tooltip", []) + [f for f, _ in spec.get("filters", [])]
+                  + spec.get("tooltip", []) + [f for f, _ in spec.get("filters", [])] + shared
                   + [spec[k] for k in ("color", "size", "path", "angle") if spec.get(k)])
         columns, instances = {}, {}
         for f in wanted:
@@ -422,12 +417,16 @@ def build_worksheet(wss: ET.Element, spec: dict, info: dict) -> None:
             ET.SubElement(flt, "groupfilter", {"function": "member", "level": inst, "member": member,
                                                "user:ui-domain": "database", "user:ui-enumeration": "inclusive",
                                                "user:ui-marker": "enumerate"})
-        if spec.get("filters"):
+        if spec.get("filters") or shared:
+            # filtres partagés (panneau Filtres) d'abord, comme Tableau les écrit
             sl = ET.SubElement(view, "slices")
-            for f, _ in spec["filters"]:
+            for f in shared + [f for f, _ in spec.get("filters", []) if f not in shared]:
                 ET.SubElement(sl, "column").text = shelf[f]
     ET.SubElement(view, "aggregation", {"value": "true"})
     style = ET.SubElement(tbl, "style")
+    # Ombrage de la feuille : Aucun (le fond PNG du tableau de bord reste visible)
+    rule = ET.SubElement(style, "style-rule", {"element": "table"})
+    ET.SubElement(rule, "format", {"attr": "background-color", "value": "#00000000"})
     if is_map:
         # fond Mapbox « Foncé », sans voile (washout 0) : accordé au fond minéral #0F1012
         rule = ET.SubElement(style, "style-rule", {"element": "map"})
@@ -501,8 +500,9 @@ def build() -> ET.ElementTree:
     pds = ET.SubElement(dss, "datasource", {"hasconnection": "false", "inline": "true",
                                             "name": "Parameters", "version": "18.1"})
     ET.SubElement(pds, "aliases", {"enabled": "yes"})
+    param_cols = {}
     for cap, p in PARAMS.items():
-        col = ET.SubElement(pds, "column", {
+        col = param_cols[cap] = ET.SubElement(pds, "column", {
             "caption": cap, "datatype": p["datatype"], "name": f"[{param_ids[cap]}]",
             "param-domain-type": "list", "role": "measure",
             "type": "quantitative" if p["datatype"] == "integer" else "nominal", "value": p["value"],
@@ -633,13 +633,22 @@ def build() -> ET.ElementTree:
     # Source de carte du classeur : Tableau.tms (Mapbox), comme Tableau l'écrit lui-même
     ET.SubElement(ET.SubElement(wb, "mapsources"), "mapsource", {"name": MAP_SOURCE})
 
+    ctx = dash.Ctx(ROOT, info, param_ids, param_cols, stable_uuid, field_instance)
+    dash.build_shared_views(wb, ctx)
+
     # Feuilles
     wss = ET.SubElement(wb, "worksheets")
-    wins = ET.SubElement(wb, "windows", {"source-height": "30"})
+    wins = ET.Element("windows", {"source-height": "30"})
     for spec in SHEETS:
         build_worksheet(wss, spec, info)
-        build_window(wins, spec["name"], active=(spec["name"] == "P1 Carte"))
+        build_window(wins, spec["name"], active=False)
     log(f"{len(SHEETS)} feuilles : {', '.join(s['name'] for s in SHEETS)}")
+
+    # Tableaux de bord (le premier s'ouvre au lancement), puis fenêtres
+    toggles = dash.build_dashboards(wb, wins, ctx)
+    wb.append(wins)
+    log(f"{len(dash.DASHBOARDS)} tableaux de bord : {', '.join(d[0] for d in dash.DASHBOARDS)} "
+        f"({toggles} boutons Afficher/Masquer)")
 
     log(f"{len(SOURCES)} sources, {len(PARAMS)} paramètres, {n_calcs} champs calculés")
     return ET.ElementTree(wb)

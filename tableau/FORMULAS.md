@@ -12,7 +12,8 @@ correspondent aux colonnes des CSV de `data/processed/`.
 ## 0. Sources de données
 
 > **Raccourci** : `tableau/coltan_rdc.twb` (généré par `scripts/04_build_twb.py`) contient déjà ces
-> 8 sources, les 3 paramètres et tous les champs calculés de ce document. Chaque source est déjà
+> 8 sources, le paramètre `[Année]`, tous les champs calculés de ce document, les 22 feuilles et
+> les 4 tableaux de bord (fonds, navigation, panneau Filtres, guide d'aide). Chaque source est déjà
 > branchée sur son **extrait** `tableau/extraits/*.hyper`, comme l'exige Tableau Public.
 
 Chaque source correspond à **un seul fichier**, sans relation entre tables : le Waffle et les jalons sont
@@ -40,8 +41,6 @@ pré-joints par les scripts Python.
 | Paramètre | Type | Valeurs | Défaut | Rôle |
 | :--- | :--- | :--- | :--- | :--- |
 | `[Année]` | Entier | Liste : *Ajouter à partir du champ* `Year` (2005–2025) | `2024` | Année des KPI, du Waffle et du Top 5 |
-| `[Afficher Aide]` | Booléen | Vrai / Faux (alias : `Visible` / `Masqué`) | `Faux` | DZV de l'overlay d'aide |
-| `[Afficher Filtres]` | Booléen | Vrai / Faux | `Faux` | DZV du panneau Filtres |
 
 > Défaut `2024` : dernière année **révisée** par l'USGS (2025 est une estimation) et dernière année
 > disponible dans UN Comtrade. Les exports ne couvrent que 2023–2024 : pour les autres années, le KPI
@@ -49,69 +48,38 @@ pré-joints par les scripts Python.
 
 ---
 
-## 2. Dynamic Zone Visibility (DZV) — boutons `? Aide` et `Filtres`
+## 2. Boutons `? Aide` et `Filtres` — boutons *Afficher/Masquer*
 
-Fonction disponible dans Tableau Public (DZV = Tableau 2022.3 et plus).
+Le guide d'aide et le panneau Filtres sont deux **conteneurs flottants masqués au départ**, chacun
+basculé par un bouton natif *Afficher/Masquer* (Tableau 2019.2 et plus, disponible dans Tableau Public).
+Aucun paramètre, aucune feuille-bouton, aucune action.
 
-### 2.1 Champs calculés (source `Production`)
+> **Pourquoi pas la visibilité dynamique (DZV) pilotée par paramètre ?** Testée le 2026-12-04 dans
+> Tableau Public 2026.3 : la feuille-bouton + action de paramètre laissait la marque **sélectionnée**
+> (rectangle bleu) et il fallait **deux clics** pour refermer. L'astuce de désélection (action de filtre
+> `[Vrai]` → `[Faux]` sur la feuille elle-même) restait sans effet. Le bouton *Afficher/Masquer* bascule
+> en un clic, sans sélection.
 
-```
-// [Aide Bascule]  — valeur que le clic écrit dans [Afficher Aide]
-NOT [Afficher Aide]
-```
+### 2.1 Zones basculées
 
-```
-// [Filtres Bascule]
-NOT [Afficher Filtres]
-```
-
-```
-// [Vrai]  — pour désélectionner automatiquement le bouton après un clic
-TRUE
-```
-
-```
-// [Faux]
-FALSE
-```
-
-```
-// [Zone Bouton]  — mesure qui remplit toute la feuille-bouton
-MIN(1)
-```
-
-### 2.2 Feuilles-boutons `Btn Aide` et `Btn Filtres`
-
-Les boutons sont **dessinés dans le PNG de fond**. Ces feuilles ne servent que de zones cliquables invisibles,
-posées exactement sur `btn_help` (1320, 16, 88, 36) et `btn_filters` (1214, 16, 96, 36).
-
-1. Colonnes : `[Zone Bouton]` · axe fixe de `0` à `1` · axe masqué.
-2. Type de marque : **Barre**, taille au maximum, **opacité 0 %**, bordure aucune.
-3. Détail : `[Aide Bascule]` (ou `[Filtres Bascule]`), `[Vrai]`, `[Faux]`.
-4. Mise en forme : quadrillage, lignes et bordures à *Aucun* ; fond de la feuille *Aucun* ; infobulle désactivée.
-5. Dans le tableau de bord : feuille **flottante**, titre masqué, marges à 0.
-
-### 2.3 Actions (Tableau de bord → Actions)
-
-| Action | Type | Source | Cible | Paramétrage |
-| :--- | :--- | :--- | :--- | :--- |
-| `Basculer Aide` | Modifier la valeur du paramètre | `Btn Aide` · Exécuter sur **Sélection** | Paramètre `[Afficher Aide]` | Champ source `[Aide Bascule]` · Agrégation *Aucune* · Effacement : *Conserver la valeur actuelle* |
-| `Basculer Filtres` | Modifier la valeur du paramètre | `Btn Filtres` · **Sélection** | Paramètre `[Afficher Filtres]` | Champ source `[Filtres Bascule]` · Agrégation *Aucune* · *Conserver la valeur actuelle* |
-| `Désélection Aide` | Filtre | `Btn Aide` · **Sélection** | Feuille `Btn Aide` | Effacement : *Afficher toutes les valeurs* · Champs sélectionnés : `[Vrai]` → `[Faux]` |
-| `Désélection Filtres` | Filtre | `Btn Filtres` · **Sélection** | Feuille `Btn Filtres` | Idem avec `[Vrai]` → `[Faux]` |
-
-L'action *Désélection* (filtre `Vrai` = `Faux`, toujours vide) efface la sélection juste après le clic.
-Le bouton reste donc cliquable : un deuxième clic referme le panneau.
-
-### 2.4 Zones contrôlées
-
-| Zone (LAYOUT_COORDS) | Contenu | Disposition → *Contrôler la visibilité à l'aide de la valeur* |
+| Zone (LAYOUT_COORDS) | Contenu | Bouton *Afficher/Masquer* |
 | :--- | :--- | :--- |
-| `dzv_help_overlay` (0, 0, 1440, 900) | Conteneur flottant contenant l'objet *Image* `overlay_tutorial_pN.png` (Ajuster l'image) | `[Afficher Aide]` |
-| `dzv_filters_panel` (1088, 76, 320, 440) | Conteneur vertical flottant : titre « Filtres », contrôle `[Année]`, filtres `Province`, `Primary_Mineral`, `Statut Traçabilité`, `Visite Récente` | `[Afficher Filtres]` |
+| `dzv_help_overlay` (0, 0, 1440, 900) | Conteneur flottant contenant l'objet *Image* `overlay_tutorial_pN.png` | `btn_help` (1320, 16, 88, 36) |
+| `dzv_filters_panel` (1088, 76, 320, 440) | Conteneur vertical flottant : titre « Filtres », contrôle `[Année]`, filtres `Province`, `Primary_Mineral`, `Statut Traçabilité`, `Visite Récente` (pages 1 et 4) | `btn_filters` (1214, 16, 96, 36) |
+
+### 2.2 Réglage des boutons (menu du conteneur → *Ajouter un bouton Afficher/Masquer*)
+
+Les boutons sont **dessinés dans le PNG de fond** ; l'objet Tableau n'est qu'une zone cliquable invisible.
+
+1. *Modifier le bouton…* → Style **Image**, pour *Élément affiché* **et** *Élément masqué* :
+   `assets/backgrounds_png/button_transparent.png` (4 × 4 px, alpha 1/255). Une image d'alpha 0
+   ne capte pas le clic : le clic traverserait le bouton.
+2. Bordure *Aucun*, arrière-plan *Aucun*.
+3. Position et taille : `btn_help` / `btn_filters` ci-dessus, en flottant.
+4. Masquer le conteneur au départ : *Alt + clic* sur le bouton (ou menu du bouton → *Masquer*).
 
 **Ordre des calques** (onglet Disposition → *Éléments*, du haut vers le bas) :
-`Btn Aide` → `Btn Filtres` → conteneur d'aide → conteneur Filtres → feuilles → image de fond.
+bouton Aide → bouton Filtres → conteneur d'aide → conteneur Filtres → navigation → feuilles → image de fond.
 Le bouton *Aide* reste ainsi cliquable au-dessus de l'overlay pour le refermer.
 
 **Panneau Filtres** : fond du conteneur `#241E17` (`--bg-elevated`), bordure 1 px `#5F4519`.

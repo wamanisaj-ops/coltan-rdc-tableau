@@ -4,11 +4,11 @@
 Pour chaque page de ui_templates/ :
   1. ouvre la page dans Chromium (viewport 1440 x 900, device_scale_factor = 2) ;
   2. exporte le fond en PNG 2880 x 1800 -> assets/backgrounds_png/pageN_xxx.png ;
-  3. mesure chaque élément [data-zone] (zones vides de graphiques, boutons, DZV) ;
+  3. mesure chaque élément [data-zone] (zones vides de graphiques, boutons, conteneurs masqués) ;
   4. exporte une version de contrôle avec les zones encadrées -> backgrounds_png/_debug/.
 Puis :
   5. écrit ui_templates/zones.js (lu par overlay_tutorial.html) ;
-  6. exporte les 4 overlays DZV transparents -> backgrounds_png/overlay_tutorial_pN.png ;
+  6. exporte les 4 overlays d'aide transparents -> backgrounds_png/overlay_tutorial_pN.png ;
   7. écrit tableau/layout_coords.json et tableau/LAYOUT_COORDS.md.
 
 Prérequis : pip install playwright && python -m playwright install chromium
@@ -182,11 +182,11 @@ def write_layout_md(all_zones: dict[int, list[dict]]) -> None:
         *[row(z) for z in shared],
         "",
         "- `nav_tab_N` : objet **Navigation** (bouton transparent, texte vide) vers le tableau de bord N.",
-        "- `btn_filters` / `btn_help` : feuille-bouton transparente avec **action de paramètre** qui bascule "
-        "`[Afficher Filtres]` / `[Afficher Aide]` (voir `FORMULAS.md`).",
-        "- `dzv_filters_panel` : conteneur vertical flottant, visibilité contrôlée par `[Afficher Filtres]`.",
-        "- `dzv_help_overlay` : image `assets/backgrounds_png/overlay_tutorial_pN.png`, "
-        "visibilité contrôlée par `[Afficher Aide]`.",
+        "- `btn_filters` / `btn_help` : bouton **Afficher/Masquer** invisible (image "
+        "`button_transparent.png`) qui bascule le panneau Filtres / le guide d'aide (voir `FORMULAS.md` §2).",
+        "- `dzv_filters_panel` : conteneur vertical flottant, masqué au départ.",
+        "- `dzv_help_overlay` : conteneur flottant contenant l'image "
+        "`assets/backgrounds_png/overlay_tutorial_pN.png`, masqué au départ.",
         "",
     ]
     for n, (stem, title) in PAGES.items():

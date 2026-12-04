@@ -33,8 +33,9 @@ Fichiers utiles, à garder ouverts à côté de Tableau :
 
 ## Étape 1 — Ouvrir le classeur prêt à l'emploi (≈ 10 min)
 
-Le classeur `tableau/coltan_rdc.twb` contient déjà les **8 sources de données**, les **3 paramètres**
-et les **48 champs calculés** de `FORMULAS.md`. Les formules et les types sont déjà réglés.
+Le classeur `tableau/coltan_rdc.twb` contient déjà les **8 sources de données**, le paramètre `[Année]`,
+les **44 champs calculés** de `FORMULAS.md`, les **22 feuilles** et les **4 tableaux de bord**.
+Les formules et les types sont déjà réglés.
 Pour le régénérer après une modification des données ou des formules :
 `python scripts/04_build_twb.py`.
 
@@ -46,7 +47,7 @@ Pour le régénérer après une modification des données ou des formules :
 
 | Source | Fichier | Champs calculés inclus |
 | :--- | :--- | :--- |
-| `Production` | `world_production.csv` | KPI, boutons Aide et Filtres, Top 5, `[Groupe Pays]`, `[Repère Jalon]` |
+| `Production` | `world_production.csv` | KPI, Top 5, `[Groupe Pays]`, `[Repère Jalon]` |
 | `Waffle` | `waffle_by_year.csv` | `[Filtre Année Waffle]`, `[Couleur Waffle]`, `[Part RDC Waffle]` |
 | `Exports` | `drc_exports.csv` | Valeur et prix des exports, `[Écart Miroir]` |
 | `Production coltan` | `coltan_production_mode.csv` | — |
@@ -72,14 +73,14 @@ Les paramètres et les champs calculés sont déjà dans le classeur. Il reste s
 
 ## Étape 3 — Les feuilles (générées) et leurs finitions (≈ 1 h 30)
 
-Les **23 feuilles** ci-dessous sont **déjà dans le classeur** : lignes, colonnes, type de marque,
+Les **22 feuilles** ci-dessous sont **déjà dans le classeur** : lignes, colonnes, type de marque,
 couleur, taille, texte, détail, infobulle et filtres sont réglés. Elles sont générées par
 `scripts/04_build_twb.py`, et chacune a été testée dans Tableau Public 2026.3 (rendu sans erreur).
 Il reste la **mise en forme**, à faire à la main, feuille par feuille :
 
-- *Format → Ombrage* : fond de la feuille et du volet **Aucun** ;
-- *Format → Bordures* et *Lignes* : **Aucune** ;
-- titre masqué (clic droit sur le titre → *Masquer le titre*) ;
+- ~~*Format → Ombrage* : fond de la feuille **Aucun**~~ ✅ généré (fond transparent) ;
+- *Format → Bordures* et *Lignes* : **Aucune** (quadrillage blanc visible sur la courbe, le Sankey et les bulles) ;
+- ~~titre masqué~~ ✅ généré (titres masqués dans les tableaux de bord) ;
 - polices *Tableau Book* / *Semibold* / *Bold* selon `FORMULAS.md` §12.
 
 | À faire à la main | Feuilles | Détail |
@@ -94,7 +95,7 @@ Il reste la **mise en forme**, à faire à la main, feuille par feuille :
 | Trou des donuts | Donuts | Optionnel : axe double avec un cercle `#181A1E` (`FORMULAS.md` §8) |
 | Jalons sur la courbe | `P2 Jalons` | Superposer à `P2 Courbe` (même position) avec le même axe X fixe, ou fusionner en axe double (§8) |
 | Barres arrondies | Top 5 | Optionnel : astuce des lignes épaisses (§6) ; la feuille utilise des barres simples |
-| Bouton invisible | `Btn Aide`, `Btn Filtres` | Opacité **0 %**, axe fixe de 0 à 1 et masqué, infobulle désactivée (§2.2) |
+| Indicateur « N valeurs null » | `P2 Jalons`, `P3 Sankey`, `P4 Bulles` | Clic sur l'indicateur → *Masquer l'indicateur* |
 
 > Ne modifie pas la structure des feuilles (lignes, colonnes, filtres) : relancer le script
 > régénérerait le classeur et écraserait tes finitions. Si une modification de structure est
@@ -123,58 +124,42 @@ Il reste la **mise en forme**, à faire à la main, feuille par feuille :
 | `P3 Multiplicateur` | `p3_value_ratio` | Chaîne de valeur | §9 (étape 6) |
 | `P4 Bulles` | `p4_bubbles` | Mines IPIS | §10 |
 | `P4 Synthèse` | `p4_summary` | Mines IPIS | `TEXTES.md` page 4 |
-| `Btn Aide` | `btn_help` | Production | §2.2 |
-| `Btn Filtres` | `btn_filters` | Production | §2.2 |
 
 **Contrôle** : compare chaque chiffre aux tableaux « Valeurs attendues » de `FORMULAS.md`.
 
 ---
 
-## Étape 4 — Monter les 4 tableaux de bord (≈ 2 h)
+## Étape 4 — Les 4 tableaux de bord (générés) (≈ 15 min de contrôle)
 
-Commence par **Page 1**. Les pages 2 à 4 se montent de la même façon : seul le contenu change.
+Les 4 tableaux de bord sont **déjà dans le classeur**, générés par `scripts/04_build_twb.py`
+(module `scripts/twb_dashboards.py`) et testés en mode Présentation dans Tableau Public 2026.3 :
 
-- [ ] **4.1** *Tableau de bord → Nouveau tableau de bord*, puis le renommer `01 Poids Mondial`.
-- [ ] **4.2 Taille** (volet de gauche) : *Fixe* → *Personnalisée* → **1440 × 900**.
-- [ ] **4.3 Fond général** : *Tableau de bord → Mise en forme → Ombrage* = `#0F1012`.
-- [ ] **4.4 Image de fond** : glisser un objet **Image** en mode *Flottant* et choisir
-      `assets/backgrounds_png/page1_overview.png`, avec *Ajuster l'image* coché. Dans l'onglet
-      **Disposition**, saisir **x 0 · y 0 · l 1440 · h 900**.
-- [ ] **4.5 Feuilles** : pour chaque feuille de la page, l'ajouter en mode **Flottant**
-      (maintenir *Maj* en glissant, ou bouton *Flottant* en bas du volet). Dans *Disposition*, saisir
-      `x, y, w, h` depuis `LAYOUT_COORDS.md`, puis :
-  - **Arrière-plan** : *Aucun* ;
-  - **Marge intérieure** et **Marge extérieure** : **0** ;
-  - **Titre** décoché ;
-  - **légendes et filtres automatiques supprimés** : Tableau les ajoute tout seul, ils iront dans le panneau Filtres.
-- [ ] **4.6 Onglets de navigation** : 4 objets **Navigation** flottants, aux positions `nav_tab_1` à `nav_tab_4`.
-      Pour chacun : cible = le tableau de bord correspondant, texte du bouton **vide**,
-      arrière-plan **Aucun**, bordure **Aucune**.
-- [ ] **4.7 Boutons Aide et Filtres** : feuilles `Btn Aide` et `Btn Filtres`, flottantes,
-      aux positions `btn_help` et `btn_filters`.
-- [ ] **4.8 Panneau Filtres** :
-  - un conteneur **vertical** flottant en `dzv_filters_panel` (1088, 76, 320, 440), fond `#241E17`,
-    bordure `#5F4519` ;
-  - dedans : un objet *Texte* « Filtres », la commande du paramètre `[Année]` (clic droit sur
-    le paramètre → *Afficher le paramètre*), puis les filtres `Province`, `Primary_Mineral`,
-    `Statut Traçabilité` et `Visite Récente` (menu d'une feuille → *Filtres*) ;
-  - pour chaque filtre : *Appliquer aux feuilles → Toutes celles qui utilisent cette source de données*.
-- [ ] **4.9 Overlay d'aide** :
-  - un conteneur flottant en `dzv_help_overlay` (0, 0, 1440, 900) ;
-  - dedans : un objet *Image* `assets/backgrounds_png/overlay_tutorial_p1.png`, avec *Ajuster l'image* coché.
-- [ ] **4.10 Visibilité dynamique** : sélectionner le conteneur Filtres, puis dans *Disposition*
-      cocher **Contrôler la visibilité à l'aide de la valeur** → `[Afficher Filtres]`.
-      Faire de même pour le conteneur d'aide → `[Afficher Aide]`.
-- [ ] **4.11 Actions** (*Tableau de bord → Actions*) : créer les 4 actions de `FORMULAS.md` §2.3
-      (2 actions de paramètre et 2 actions de désélection).
-- [ ] **4.12 Ordre des calques** : dans *Disposition → Éléments*, glisser de haut en bas
-      `Btn Aide` → `Btn Filtres` → conteneur d'aide → conteneur Filtres → feuilles → image de fond.
-- [ ] **4.13 Page 4 — Méthodologie** : objet **Texte** flottant en `p4_method`, avec le texte de
-      `TEXTES.md`. Légende des bulles : en `p4_bubbles_legend`, à l'horizontale.
+| Élément | État |
+| :--- | :--- |
+| Taille fixe **1440 × 900**, tout en flottant | ✅ généré |
+| Image de fond `pageN_*.png` (x 0 · y 0 · 1440 × 900) | ✅ généré |
+| Feuilles aux positions de `LAYOUT_COORDS.md`, titre masqué, marges 0, fond transparent, *Vue entière* | ✅ généré |
+| 4 boutons **Navigation** transparents sur les onglets du fond (`nav_tab_1` à `nav_tab_4`) | ✅ généré, testé |
+| **Panneau Filtres** (`dzv_filters_panel`) : `[Année]` + 4 filtres IPIS (pages 1 et 4), appliqués à toute la source | ✅ généré, testé |
+| **Guide d'aide** (`dzv_help_overlay`) : `overlay_tutorial_pN.png` | ✅ généré, testé |
+| Boutons **Aide** et **Filtres** : boutons *Afficher/Masquer* natifs, invisibles (`FORMULAS.md` §2) | ✅ généré, testé (1 clic ouvre, 1 clic ferme) |
+| Légende des bulles (`p4_bubbles_legend`) et texte méthodologique (`p4_method`) | ✅ généré |
 
-**Astuce** : une fois la page 1 terminée, *clic droit sur l'onglet → Dupliquer* pour créer les
-pages 2 à 4. Il suffit ensuite de changer l'image de fond, l'overlay et les feuilles.
-La navigation, les boutons, le panneau Filtres et les actions sont déjà en place.
+> Les images (fonds, overlays, `button_transparent.png`) sont référencées par **chemin absolu**
+> vers `assets/backgrounds_png/`. Tableau Public les intègre au classeur au moment de l'enregistrement
+> en ligne ; si tu déplaces le projet avant, relance `python scripts/04_build_twb.py`.
+
+Il reste à contrôler :
+
+- [ ] **4.1** Ouvrir chaque page en mode Présentation (*F7*) et vérifier que chaque feuille tombe dans
+      son cadre (si les finitions de l'étape 3 changent une taille, rien à recaler : les positions sont fixes).
+- [ ] **4.2** Les cartes de filtre du panneau Filtres sont aux couleurs par défaut de Tableau
+      (listes déroulantes gris clair). Pour les accorder au thème : *Mise en forme → Filtres*.
+- [ ] **4.3 Texte méthodologique** (page 4) : il est en 10 pt. Si, une fois publié, il déborde de son
+      cadre, le raccourcir dans `METHOD_TEXT` (`scripts/twb_dashboards.py`) plutôt que d'agrandir le cadre.
+
+> Toute modification faite à la main dans les tableaux de bord est perdue si l'on relance le script :
+> pour un changement durable (position, texte, filtre), modifie `scripts/twb_dashboards.py`.
 
 ---
 
@@ -225,8 +210,8 @@ Passe en **mode Présentation** (*F7*) et vérifie :
 | :--- | :--- | :--- |
 | Les feuilles ont un fond blanc | Ombrage de la feuille ou de l'objet | *Format → Ombrage* = Aucun, et dans *Disposition* : Arrière-plan = Aucun |
 | Décalage de quelques pixels | Marges intérieures par défaut | *Disposition* : marges intérieure et extérieure à 0 |
-| Le bouton Aide ne referme pas l'overlay | Bouton sous l'overlay, ou sélection non effacée | Ordre des calques (4.12) et actions de désélection (4.11) |
+| Le bouton Aide ne referme pas l'overlay | Bouton sous l'overlay | Le bouton *Afficher/Masquer* doit être au-dessus du conteneur (`FORMULAS.md` §2, ordre des calques) |
+| Un clic sur Aide ou Filtres ne fait rien | Image du bouton entièrement transparente (alpha 0) | Utiliser `button_transparent.png` (alpha 1/255), qui capte le clic |
 | Le Waffle n'a pas 51 cases en 2024 | Filtre d'année absent | Filtre `[Filtre Année Waffle]` = Vrai (`FORMULAS.md` §5) |
 | « Les classeurs … doivent utiliser des extraits » | Extraits absents ou classeur ancien | Relancer `python scripts/04_build_twb.py`, puis rouvrir le classeur |
 | Formule en erreur « champ inconnu » | Champ renommé par Tableau | Adapter le nom entre crochets (étape 1.3) |
-| La visibilité dynamique ne s'applique pas à l'image | Objet image hors conteneur | Mettre l'image **dans** un conteneur et contrôler le conteneur (4.9) |

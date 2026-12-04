@@ -18,15 +18,15 @@
 | `nav_tab_2` | Navigation | 434 | 16 | 136 | 36 | Bouton de navigation vers la page 2 (Production) |
 | `nav_tab_3` | Navigation | 576 | 16 | 172 | 36 | Bouton de navigation vers la page 3 (Chaîne de Valeur) |
 | `nav_tab_4` | Navigation | 754 | 16 | 160 | 36 | Bouton de navigation vers la page 4 (Enjeux & Mines) |
-| `btn_filters` | Bouton DZV | 1214 | 16 | 96 | 36 | Bascule du paramètre [Afficher Filtres] |
-| `btn_help` | Bouton DZV | 1320 | 16 | 88 | 36 | Bascule du paramètre [Afficher Aide] (au-dessus de l'overlay) |
-| `dzv_filters_panel` | Conteneur DZV | 1088 | 76 | 320 | 440 | Panneau Filtres flottant (visible si [Afficher Filtres] = Vrai) |
-| `dzv_help_overlay` | Image DZV | 0 | 0 | 1440 | 900 | Image overlay_tutorial_pN.png (visible si [Afficher Aide] = Vrai) |
+| `btn_filters` | Bouton Afficher/Masquer | 1214 | 16 | 96 | 36 | Ouvre / ferme le panneau Filtres |
+| `btn_help` | Bouton Afficher/Masquer | 1320 | 16 | 88 | 36 | Ouvre / ferme le guide d'aide (au-dessus de l'overlay) |
+| `dzv_filters_panel` | Conteneur masqué | 1088 | 76 | 320 | 440 | Panneau Filtres flottant (basculé par btn_filters) |
+| `dzv_help_overlay` | Conteneur masqué | 0 | 0 | 1440 | 900 | Image overlay_tutorial_pN.png dans un conteneur (basculé par btn_help) |
 
 - `nav_tab_N` : objet **Navigation** (bouton transparent, texte vide) vers le tableau de bord N.
-- `btn_filters` / `btn_help` : feuille-bouton transparente avec **action de paramètre** qui bascule `[Afficher Filtres]` / `[Afficher Aide]` (voir `FORMULAS.md`).
-- `dzv_filters_panel` : conteneur vertical flottant, visibilité contrôlée par `[Afficher Filtres]`.
-- `dzv_help_overlay` : image `assets/backgrounds_png/overlay_tutorial_pN.png`, visibilité contrôlée par `[Afficher Aide]`.
+- `btn_filters` / `btn_help` : bouton **Afficher/Masquer** invisible (image `button_transparent.png`) qui bascule le panneau Filtres / le guide d'aide (voir `FORMULAS.md` §2).
+- `dzv_filters_panel` : conteneur vertical flottant, masqué au départ.
+- `dzv_help_overlay` : conteneur flottant contenant l'image `assets/backgrounds_png/overlay_tutorial_pN.png`, masqué au départ.
 
 ## Page 1 — 01. Poids Mondial — Vue d'ensemble & Géographie
 

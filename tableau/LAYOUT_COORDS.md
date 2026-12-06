@@ -10,10 +10,11 @@
 4. Saisir `x, y, w, h` dans le panneau **Disposition** → *Position et taille* pour chaque zone ci-dessous.
 5. Ordre des calques (du bas vers le haut) : image de fond → feuilles → conteneur Filtres → image overlay d'aide → bouton *Aide* (il doit rester cliquable au-dessus de l'overlay).
 
-## Éléments partagés (identiques sur les 4 pages)
+## Éléments partagés (identiques sur les pages 01 à 04 ; l'accueil n'a que `nav_tab_N`)
 
 | Zone | Type | x | y | w | h | Contenu |
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| `nav_home` | Navigation | 32 | 14 | 216 | 40 | Bouton de navigation vers l'accueil (vidéo) |
 | `nav_tab_1` | Navigation | 276 | 16 | 152 | 36 | Bouton de navigation vers la page 1 (Poids Mondial) |
 | `nav_tab_2` | Navigation | 434 | 16 | 136 | 36 | Bouton de navigation vers la page 2 (Production) |
 | `nav_tab_3` | Navigation | 576 | 16 | 172 | 36 | Bouton de navigation vers la page 3 (Chaîne de Valeur) |
@@ -24,9 +25,23 @@
 | `dzv_help_overlay` | Conteneur masqué | 0 | 0 | 1440 | 900 | Image overlay_tutorial_pN.png dans un conteneur (basculé par btn_help) |
 
 - `nav_tab_N` : objet **Navigation** (bouton transparent, texte vide) vers le tableau de bord N.
+- `nav_home` : objet **Navigation** transparent sur le logo, vers l'accueil (pages 01 à 04).
 - `btn_filters` / `btn_help` : bouton **Afficher/Masquer** invisible (image `button_transparent.png`) qui bascule le panneau Filtres / le guide d'aide (voir `FORMULAS.md` §2).
 - `dzv_filters_panel` : conteneur vertical flottant, masqué au départ.
 - `dzv_help_overlay` : conteneur flottant contenant l'image `assets/backgrounds_png/overlay_tutorial_pN.png`, masqué au départ.
+
+## Page 0 — 00. Accueil — Vidéo d'introduction & parcours
+
+Fond : `assets/backgrounds_png/page0_intro.png` · `intro_video` : objet **Page Web** (URL `INTRO_VIDEO_URL`, voir `GUIDE_TABLEAU_PUBLIC.md`) ; `intro_ch_N` et `intro_cta` : objets **Navigation** transparents
+
+| Zone | Type | x | y | w | h | Contenu |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| `intro_video` | Page Web | 49 | 223 | 960 | 540 | Objet Page Web : lecteur vidéo docs/intro/index.html hébergé en https (INTRO_VIDEO_URL) |
+| `intro_ch_1` | Navigation | 1061 | 223 | 330 | 126 | Bouton de navigation vers la page 1 |
+| `intro_ch_2` | Navigation | 1061 | 361 | 330 | 126 | Bouton de navigation vers la page 2 |
+| `intro_ch_3` | Navigation | 1061 | 499 | 330 | 126 | Bouton de navigation vers la page 3 |
+| `intro_ch_4` | Navigation | 1061 | 637 | 330 | 126 | Bouton de navigation vers la page 4 |
+| `intro_cta` | Navigation | 1061 | 777 | 330 | 56 | Bouton « Explorer le dashboard » vers la page 1 |
 
 ## Page 1 — 01. Poids Mondial — Vue d'ensemble & Géographie
 

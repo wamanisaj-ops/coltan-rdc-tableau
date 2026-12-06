@@ -1,5 +1,5 @@
 /* ==========================================================================
-   shell.js — éléments communs aux 4 pages : navigation, pied de page,
+   shell.js — éléments communs aux pages (0 = accueil) : navigation, pied de page,
    icônes, conteneurs masqués (mesurés mais non dessinés).
    Usage : <body data-page="1"> … <script src="shell.js"></script>
    ========================================================================== */
@@ -36,6 +36,8 @@ const ICONS = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.3"/>',
   database: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
   chevron: '<path d="M9 6l6 6-6 6"/>',
+  play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>',
+  arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
 };
 
@@ -52,18 +54,19 @@ function buildNav(active) {
   }).join("");
   return `
     <nav class="nav">
-      <div class="brand">
+      <div class="brand"${active ? ` data-zone="nav_home" data-type="Navigation"
+        data-label="Bouton de navigation vers l'accueil (vidéo)"` : ""}>
         <div class="element-tile"><span class="z">73</span><span class="sym">Ta</span></div>
         <div class="brand-text"><div class="title">COLTAN · RDC</div><div class="sub">Atlas du tantale</div></div>
       </div>
       <div class="tabs">${tabs}</div>
       <div class="nav-spacer"></div>
-      <div class="actions">
+      ${active ? `<div class="actions">
         <div class="btn btn-ghost" data-zone="btn_filters" data-type="Bouton Afficher/Masquer"
           data-label="Ouvre / ferme le panneau Filtres">${icon("filter")}Filtres</div>
         <div class="btn btn-gold" data-zone="btn_help" data-type="Bouton Afficher/Masquer"
           data-label="Ouvre / ferme le guide d'aide (au-dessus de l'overlay)">${icon("help")}Aide</div>
-      </div>
+      </div>` : ""}
     </nav>`;
 }
 
@@ -93,7 +96,8 @@ function buildGhostZones() {
   if (new URLSearchParams(location.search).has("debug")) document.documentElement.classList.add("debug");
 
   document.body.insertAdjacentHTML("afterbegin", '<div class="ambient"></div>' + buildNav(page));
-  document.body.insertAdjacentHTML("beforeend", buildFooter() + buildGhostZones());
+  // Page 0 (accueil) : ni boutons Filtres / Aide ni conteneurs masqués
+  document.body.insertAdjacentHTML("beforeend", buildFooter() + (page ? buildGhostZones() : ""));
 
   document.querySelectorAll("[data-icon]").forEach((el) => { el.innerHTML = icon(el.dataset.icon); });
   document.querySelectorAll(".page-header .badges").forEach((el) => {

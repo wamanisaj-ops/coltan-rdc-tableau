@@ -35,12 +35,13 @@ VIEWPORT = {"width": 1440, "height": 900}
 SCALE = 2
 
 PAGES = {
+    0: ("page0_intro", "00. Accueil — Vidéo d'introduction & parcours"),
     1: ("page1_overview", "01. Poids Mondial — Vue d'ensemble & Géographie"),
     2: ("page2_production", "02. Production — Dynamiques historiques"),
     3: ("page3_value_chain", "03. Chaîne de Valeur — Flux mondiaux"),
     4: ("page4_impact", "04. Enjeux & Mines — Traçabilité & Méthodologie"),
 }
-SHARED_PREFIXES = ("nav_tab_", "btn_", "dzv_")
+SHARED_PREFIXES = ("nav_tab_", "nav_home", "btn_", "dzv_")
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -128,7 +129,7 @@ def write_zones_js(all_zones: dict[int, list[dict]]) -> None:
 def render_overlays(browser) -> None:
     ctx = browser.new_context(viewport=VIEWPORT, device_scale_factor=SCALE)
     page = ctx.new_page()
-    for num in PAGES:
+    for num in [n for n in PAGES if n]:   # pas de guide d'aide sur l'accueil
         open_ready(page, (TEMPLATES / "overlay_tutorial.html").as_uri() + f"?page={num}")
         if page.locator("#error").count():
             raise RuntimeError(page.locator("#error").inner_text())
@@ -176,12 +177,13 @@ def write_layout_md(all_zones: dict[int, list[dict]]) -> None:
         "5. Ordre des calques (du bas vers le haut) : image de fond → feuilles → conteneur Filtres → "
         "image overlay d'aide → bouton *Aide* (il doit rester cliquable au-dessus de l'overlay).",
         "",
-        "## Éléments partagés (identiques sur les 4 pages)",
+        "## Éléments partagés (identiques sur les pages 01 à 04 ; l'accueil n'a que `nav_tab_N`)",
         "",
         TABLE_HEAD,
         *[row(z) for z in shared],
         "",
         "- `nav_tab_N` : objet **Navigation** (bouton transparent, texte vide) vers le tableau de bord N.",
+        "- `nav_home` : objet **Navigation** transparent sur le logo, vers l'accueil (pages 01 à 04).",
         "- `btn_filters` / `btn_help` : bouton **Afficher/Masquer** invisible (image "
         "`button_transparent.png`) qui bascule le panneau Filtres / le guide d'aide (voir `FORMULAS.md` §2).",
         "- `dzv_filters_panel` : conteneur vertical flottant, masqué au départ.",
@@ -191,11 +193,13 @@ def write_layout_md(all_zones: dict[int, list[dict]]) -> None:
     ]
     for n, (stem, title) in PAGES.items():
         own = [z for z in all_zones[n] if not z["id"].startswith(SHARED_PREFIXES)]
+        overlay = (f" · Overlay d'aide : `assets/backgrounds_png/overlay_tutorial_p{n}.png`" if n else
+                   " · `intro_video` : objet **Page Web** (URL `INTRO_VIDEO_URL`, voir `GUIDE_TABLEAU_PUBLIC.md`) ;"
+                   " `intro_ch_N` et `intro_cta` : objets **Navigation** transparents")
         lines += [
             f"## Page {n} — {title}",
             "",
-            f"Fond : `assets/backgrounds_png/{stem}.png` · Overlay d'aide : "
-            f"`assets/backgrounds_png/overlay_tutorial_p{n}.png`",
+            f"Fond : `assets/backgrounds_png/{stem}.png`{overlay}",
             "",
             TABLE_HEAD,
             *[row(z) for z in own],

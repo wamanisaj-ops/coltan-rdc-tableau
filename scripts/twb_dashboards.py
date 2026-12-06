@@ -1,5 +1,10 @@
 """
-twb_dashboards.py — Les 4 tableaux de bord du classeur (appelé par 04_build_twb.py).
+twb_dashboards.py — Les tableaux de bord du classeur (appelé par 04_build_twb.py) :
+l'accueil vidéo « 00 Accueil », ouvert en premier, puis les 4 pages.
+
+Accueil : fond page0_intro.png, objet Page Web (lecteur vidéo docs/intro/index.html, servi en
+https à l'adresse INTRO_VIDEO_URL : Tableau Public ne lit pas de fichier vidéo local) et boutons
+Navigation transparents (onglets, 4 chapitres, « Explorer le dashboard »).
 
 Chaque page est un tableau de bord fixe 1440 × 900 entièrement flottant :
   * l'image de fond assets/backgrounds_png/pageN_xxx.png (x 0 · y 0 · 1440 × 900) ;
@@ -29,11 +34,18 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 W, H = 1440, 900
+
+# Adresse https du lecteur vidéo docs/intro/ une fois publié (GitHub Pages : réglages du dépôt ->
+# Pages -> branche main, dossier /docs). La variable d'environnement COLTAN_INTRO_URL la remplace
+# (ex. http://localhost:8765/intro/ pour un essai local dans Tableau Public).
+INTRO_VIDEO_URL = "https://wamanisaj-ops.github.io/coltan-rdc-tableau/intro/"
+INTRO = ("00 Accueil", "page0", "page0_intro.png")
 
 # (nom du tableau de bord, clé dans layout_coords.json, fond, overlay d'aide, {zone: [feuilles]})
 DASHBOARDS = [
@@ -190,9 +202,62 @@ def hide(zone: ET.Element) -> None:
         z.set("hidden-by-user", "true")
 
 
+def nav_button(z: ET.Element, ctx: Ctx, target: str) -> None:
+    """Bouton Navigation transparent (le visuel est dessiné dans le fond PNG)."""
+    btn = ET.SubElement(z, "button", {
+        "action": f'tabdoc:goto-sheet window-id="{ctx.stable_uuid("window", target)}"',
+        "button-type": "text"})
+    vs = ET.SubElement(btn, "button-visual-state")
+    ET.SubElement(vs, "button-caption-font-style", {"fontcolor": TRANSPARENT,
+                                                    "fontname": "Tableau Bold", "fontsize": "1"})
+    ET.SubElement(vs, "format", {"attr": "background-color", "value": TRANSPARENT})
+    zone_style(z)
+
+
+def intro_url() -> str:
+    url = os.environ.get("COLTAN_INTRO_URL") or INTRO_VIDEO_URL
+    if "VOTRE-COMPTE" in url:
+        print("[04] ATTENTION accueil : INTRO_VIDEO_URL n'est pas renseignée (scripts/twb_dashboards.py), "
+              "la vidéo ne s'affichera pas")
+    return url
+
+
+def build_intro(dbs: ET.Element, wins: ET.Element, ctx: Ctx) -> None:
+    """Tableau de bord d'accueil : fond, vidéo (objet Page Web) et boutons Navigation."""
+    dash, page, bg = INTRO
+    coords = {z["id"]: z for z in ctx.coords[page]}
+    bg_dir = ctx.root / "assets" / "backgrounds_png"
+    db = ET.SubElement(dbs, "dashboard", {"enable-sort-zone-taborder": "true", "name": dash})
+    ET.SubElement(db, "style")
+    ET.SubElement(db, "size", {"maxheight": str(H), "maxwidth": str(W), "minheight": str(H),
+                               "minwidth": str(W), "sizing-mode": "fixed"})
+    zones = ET.SubElement(db, "zones")
+    next_id = iter(range(3, 1000))
+
+    def zone(attrs: dict, zid: str | None = None) -> ET.Element:
+        xywh = (0, 0, W, H) if zid is None else tuple(coords[zid][k] for k in ("x", "y", "w", "h"))
+        return ET.SubElement(zones, "zone", {**attrs, "id": str(next(next_id)), **units(*xywh)})
+
+    zone({"is-centered": "0", "is-scaled": "1", "param": (bg_dir / bg).as_posix(), "type-v2": "bitmap"})
+    zone_style(zone({"param": intro_url(), "type-v2": "web"}, "intro_video"))
+    targets = [d[0] for d in DASHBOARDS]
+    for i, target in enumerate(targets, start=1):
+        nav_button(zone({"type-v2": "dashboard-object"}, f"nav_tab_{i}"), ctx, target)
+        nav_button(zone({"type-v2": "dashboard-object"}, f"intro_ch_{i}"), ctx, target)
+    nav_button(zone({"type-v2": "dashboard-object"}, "intro_cta"), ctx, targets[0])
+    ET.SubElement(db, "simple-id", {"uuid": ctx.stable_uuid("dashboard", dash)})
+
+    # Première fenêtre du classeur, active à l'enregistrement : la vue qui s'ouvre sur Tableau Public
+    win = ET.SubElement(wins, "window", {"class": "dashboard", "maximized": "true", "name": dash})
+    ET.SubElement(win, "viewpoints")
+    ET.SubElement(win, "active", {"id": "-1"})
+    ET.SubElement(win, "simple-id", {"uuid": ctx.stable_uuid("window", dash)})
+
+
 def build_dashboards(wb: ET.Element, wins: ET.Element, ctx: Ctx) -> int:
     """Ajoute <dashboards> et les fenêtres ; renvoie le nombre de boutons Afficher/Masquer."""
     dbs = ET.SubElement(wb, "dashboards")
+    build_intro(dbs, wins, ctx)
     bg_dir = ctx.root / "assets" / "backgrounds_png"
     clear_png = bg_dir / CLEAR_PNG
     write_clear_png(clear_png)
@@ -255,15 +320,8 @@ def build_dashboards(wb: ET.Element, wins: ET.Element, ctx: Ctx) -> int:
             zone_style(z)
         # 3. Navigation (boutons transparents : les onglets sont dessinés dans le fond)
         for i, (target, *_rest) in enumerate(DASHBOARDS, start=1):
-            z = zone({"type-v2": "dashboard-object"}, xywh(f"nav_tab_{i}"))
-            btn = ET.SubElement(z, "button", {
-                "action": f'tabdoc:goto-sheet window-id="{ctx.stable_uuid("window", target)}"',
-                "button-type": "text"})
-            vs = ET.SubElement(btn, "button-visual-state")
-            ET.SubElement(vs, "button-caption-font-style", {"fontcolor": TRANSPARENT,
-                                                            "fontname": "Tableau Bold", "fontsize": "1"})
-            ET.SubElement(vs, "format", {"attr": "background-color", "value": TRANSPARENT})
-            zone_style(z)
+            nav_button(zone({"type-v2": "dashboard-object"}, xywh(f"nav_tab_{i}")), ctx, target)
+        nav_button(zone({"type-v2": "dashboard-object"}, xywh("nav_home")), ctx, INTRO[0])   # logo
         # 4. Panneau Filtres (masqué au départ)
         px, py, pw, ph = xywh("dzv_filters_panel")
         panel = zone({"param": "vert", "type-v2": "layout-flow"}, (px, py, pw, ph))
@@ -310,10 +368,8 @@ def build_dashboards(wb: ET.Element, wins: ET.Element, ctx: Ctx) -> int:
             n_toggles += 1
         ET.SubElement(db, "simple-id", {"uuid": ctx.stable_uuid("dashboard", dash)})
 
-        # Fenêtre du tableau de bord (la première s'ouvre au lancement)
+        # Fenêtre du tableau de bord (l'accueil, construit avant, s'ouvre au lancement)
         attrs = {"class": "dashboard", "name": dash}
-        if page == "page1":
-            attrs["maximized"] = "true"
         win = ET.SubElement(wins, "window", attrs)
         vps = ET.SubElement(win, "viewpoints")
         for name in sorted(set(viewpoints)):

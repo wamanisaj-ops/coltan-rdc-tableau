@@ -742,7 +742,7 @@ def build() -> ET.ElementTree:
     # Tableaux de bord (le premier s'ouvre au lancement), puis fenêtres
     toggles = dash.build_dashboards(wb, wins, ctx)
     wb.append(wins)
-    log(f"{len(dash.DASHBOARDS)} tableaux de bord : {', '.join(d[0] for d in dash.DASHBOARDS)} "
+    log(f"{len(dash.DASHBOARDS) + 1} tableaux de bord : {', '.join([dash.INTRO[0]] + [d[0] for d in dash.DASHBOARDS])} "
         f"({toggles} boutons Afficher/Masquer)")
 
     log(f"{len(SOURCES)} sources, {len(PARAMS)} paramètres, {n_calcs} champs calculés")

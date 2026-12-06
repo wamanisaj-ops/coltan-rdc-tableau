@@ -146,6 +146,8 @@ Les 4 tableaux de bord sont **déjà dans le classeur**, générés par `scripts
 | Image de fond `pageN_*.png` (x 0 · y 0 · 1440 × 900) | ✅ généré |
 | Feuilles aux positions de `LAYOUT_COORDS.md`, titre masqué, marges 0, fond transparent, *Vue entière* | ✅ généré |
 | 4 boutons **Navigation** transparents sur les onglets du fond (`nav_tab_1` à `nav_tab_4`) | ✅ généré, testé |
+| Bouton **Navigation** transparent sur le logo (`nav_home`), retour à l'accueil vidéo | ✅ généré, testé |
+| **Accueil vidéo** `00 Accueil`, premier tableau de bord, ouvert au lancement (voir *Étape 4 bis*) | ✅ généré, testé dans Tableau Public 2026.3 avec un serveur local |
 | **Panneau Filtres** (`dzv_filters_panel`) : `[Année]` + 4 filtres IPIS (pages 1 et 4), appliqués à toute la source | ✅ généré, testé |
 | **Guide d'aide** (`dzv_help_overlay`) : `overlay_tutorial_pN.png` | ✅ généré, testé |
 | Boutons **Aide** et **Filtres** : boutons *Afficher/Masquer* natifs, invisibles (`FORMULAS.md` §2) | ✅ généré, testé (1 clic ouvre, 1 clic ferme) |
@@ -166,6 +168,32 @@ Il reste à contrôler :
 
 > Toute modification faite à la main dans les tableaux de bord est perdue si l'on relance le script :
 > pour un changement durable (position, texte, filtre), modifie `scripts/twb_dashboards.py`.
+
+---
+
+## Étape 4 bis — Accueil vidéo `00 Accueil` (≈ 15 min, une seule fois)
+
+Première vue du classeur, à la manière de *The World of Peaches* : la vidéo d'ouverture tourne en
+boucle (sans son, boutons Pause et Son), à côté des 4 chapitres et du bouton « Explorer le dashboard ».
+
+Tableau Public **ne lit pas de fichier vidéo local** : la vidéo est affichée par un objet **Page Web**
+(zone `intro_video`, 960 × 540) qui charge le lecteur `docs/intro/index.html`. Ce lecteur doit donc
+être publié en **https**. Le plus simple est GitHub Pages, gratuit, avec ce dépôt :
+
+- [ ] **4b.1** Créer un dépôt **public** sur GitHub, par exemple `coltan-rdc-tableau`, puis y pousser ce dépôt.
+- [ ] **4b.2** Sur GitHub : *Settings → Pages → Build and deployment* : *Deploy from a branch*,
+      branche `main`, dossier **`/docs`** → *Save*. Attendre 1 à 2 min.
+- [ ] **4b.3** Ouvrir `https://<compte>.github.io/coltan-rdc-tableau/intro/` : la vidéo doit démarrer seule.
+- [ ] **4b.4** Reporter cette adresse dans `INTRO_VIDEO_URL` (`scripts/twb_dashboards.py`), puis
+      relancer `scripts/04_build_twb.py`. Le message « ATTENTION accueil » disparaît.
+
+Fichiers du lecteur : `coltan_intro.mp4` (H.264, copie de `assets/gemini_generated_video_*.mp4`)
+pour les navigateurs, et `coltan_intro.webm` (VP9) pour Tableau Desktop, dont le navigateur intégré
+ne lit pas le H.264. Après un changement de vidéo, recopier le MP4 puis relancer
+`scripts/05_encode_intro_webm.py`.
+
+Essai sans GitHub : `python -m http.server 8765 --directory docs`, puis construire le classeur avec
+`COLTAN_INTRO_URL=http://localhost:8765/intro/` (la vidéo ne s'affichera alors que sur ce poste).
 
 ---
 
@@ -200,12 +228,15 @@ Passe en **mode Présentation** (*F7*) et vérifie :
 
 ## Étape 7 — Publier (≈ 15 min)
 
-- [ ] **7.1** *Fichier → Enregistrer sur Tableau Public*, avec le titre « Le coltan en RD Congo ».
+- [ ] **7.1** Vérifier que `INTRO_VIDEO_URL` pointe vers l'adresse GitHub Pages (étape 4 bis), puis
+      afficher le tableau de bord **`00 Accueil`** : Tableau Public ouvre le classeur sur la vue
+      active au moment de l'enregistrement. *Fichier → Enregistrer sur Tableau Public*, avec le
+      titre « Le coltan en RD Congo ».
 - [ ] **7.2** Sur la page web du classeur, ouvrir les paramètres (icône roue dentée ou *Edit Details*) :
   - **Description** : 2-3 phrases et la liste des sources ;
   - **Afficher les feuilles sous forme d'onglets** : **décoché** (la navigation est dans le fond) ;
   - **Autoriser le téléchargement** : au choix (les données sont ouvertes) ;
-  - **Image de couverture** : la page 1.
+  - **Vue par défaut / image de couverture** : `00 Accueil` (l'accueil vidéo est la première chose affichée).
 - [ ] **7.3 Rendre visible** : désactiver le masquage du profil.
 - [ ] **7.4 Vérifier en navigation privée** que le lien public s'affiche correctement, à la bonne taille.
 - [ ] **7.5 Partager** le lien.
@@ -220,6 +251,9 @@ Passe en **mode Présentation** (*F7*) et vérifie :
 | Décalage de quelques pixels | Marges intérieures par défaut | *Disposition* : marges intérieure et extérieure à 0 |
 | Le bouton Aide ne referme pas l'overlay | Bouton sous l'overlay | Le bouton *Afficher/Masquer* doit être au-dessus du conteneur (`FORMULAS.md` §2, ordre des calques) |
 | Un clic sur Aide ou Filtres ne fait rien | Image du bouton entièrement transparente (alpha 0) | Utiliser `button_transparent.png` (alpha 1/255), qui capte le clic |
+| La zone vidéo de l'accueil est vide ou affiche une erreur 404 | `INTRO_VIDEO_URL` non renseignée, ou GitHub Pages pas encore activé | Étape 4 bis ; ouvrir l'adresse dans un navigateur pour vérifier |
+| La vidéo ne démarre pas seule | Lecture automatique bloquée (avec son) ou « réduire les animations » activé | Le lecteur démarre sans son ; sinon un bouton « Lire la vidéo » s'affiche (comportement voulu) |
+| Le classeur publié s'ouvre sur la page 01 | Vue active à l'enregistrement | Afficher `00 Accueil` avant d'enregistrer, ou la choisir comme vue par défaut sur Tableau Public |
 | Le Waffle n'a pas 51 cases en 2024 | Filtre d'année absent | Filtre `[Filtre Année Waffle]` = Vrai (`FORMULAS.md` §5) |
 | « Les classeurs … doivent utiliser des extraits » | Extraits absents ou classeur ancien | Relancer `python scripts/04_build_twb.py`, puis rouvrir le classeur |
 | Textes en `####` ou trop grands dans Tableau Desktop | Écran réglé à 150 % : polices agrandies, pas la mise en page | Juger sur `tableau/apercu_150.twb` (étape 3) ; le rendu en ligne n'est pas concerné |

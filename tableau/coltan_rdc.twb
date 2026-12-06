@@ -165,7 +165,7 @@
       <column-instance column="[Is_DRC]" derivation="None" name="[none:Is_DRC:nk]" pivot="key" type="nominal" />
       <column-instance column="[Calculation_1624205460029707072]" derivation="None" name="[none:Calculation_1624205460029707072:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:43:21 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -449,7 +449,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_5217993220886735129]" derivation="User" name="[usr:Calculation_5217993220886735129:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:43:21 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -626,7 +626,7 @@
       </column>
       <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:43:21 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -867,7 +867,7 @@
       <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
       <column-instance column="[Mode]" derivation="None" name="[none:Mode:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:43:21 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1085,7 +1085,7 @@
             </column>
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:43:21 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1240,7 +1240,7 @@
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:43:21 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1435,7 +1435,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:43:21 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1885,7 +1885,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_5522010489696603769]" derivation="None" name="[none:Calculation_5522010489696603769:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/04/2026 11:43:21 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -4558,6 +4558,158 @@
     </worksheet>
   </worksheets>
   <dashboards>
+    <dashboard enable-sort-zone-taborder="true" name="00 Accueil">
+      <style />
+      <size maxheight="900" maxwidth="1440" minheight="900" minwidth="1440" sizing-mode="fixed" />
+      <zones>
+        <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/page0_intro.png" type-v2="bitmap" id="3" x="0" y="0" w="100000" h="100000" />
+        <zone param="https://wamanisaj-ops.github.io/coltan-rdc-tableau/intro/" type-v2="web" id="4" x="3403" y="24778" w="66667" h="60000">
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="5" x="19167" y="1778" w="10556" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{A4522EFF-07B3-5502-9906-C5C205CA5139}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="6" x="73681" y="24778" w="22917" h="14000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{A4522EFF-07B3-5502-9906-C5C205CA5139}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="7" x="30139" y="1778" w="9444" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="8" x="73681" y="40111" w="22917" h="14000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="9" x="40000" y="1778" w="11944" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{BC1999CE-01A7-57B1-8887-78DB9B59883D}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="10" x="73681" y="55444" w="22917" h="14000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{BC1999CE-01A7-57B1-8887-78DB9B59883D}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="11" x="52361" y="1778" w="11111" h="4000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{60AAF521-1EDE-5492-97AD-2A66F85F9344}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="12" x="73681" y="70778" w="22917" h="14000">
+          <button action="tabdoc:goto-sheet window-id=&quot;{60AAF521-1EDE-5492-97AD-2A66F85F9344}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone type-v2="dashboard-object" id="13" x="73681" y="86333" w="22917" h="6222">
+          <button action="tabdoc:goto-sheet window-id=&quot;{A4522EFF-07B3-5502-9906-C5C205CA5139}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+      </zones>
+      <simple-id uuid="{4143B0B6-DD9D-52D7-B17B-75C7A275E627}" />
+    </dashboard>
     <dashboard enable-sort-zone-taborder="true" name="01 Poids Mondial">
       <style>
         <style-rule element="parameter-ctrl">
@@ -4749,8 +4901,23 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone param="vert" type-v2="layout-flow" id="16" x="75556" y="8444" w="22222" h="48889" hidden-by-user="true">
-          <zone type-v2="text" id="17" x="76667" y="10222" w="20000" h="3111" hidden-by-user="true">
+        <zone type-v2="dashboard-object" id="16" x="2222" y="1556" w="15000" h="4444">
+          <button action="tabdoc:goto-sheet window-id=&quot;{3ED50C6F-FBE7-57F9-8191-426AF7FF47C3}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone param="vert" type-v2="layout-flow" id="17" x="75556" y="8444" w="22222" h="48889" hidden-by-user="true">
+          <zone type-v2="text" id="18" x="76667" y="10222" w="20000" h="3111" hidden-by-user="true">
             <formatted-text>
               <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="15">Filtres</run>
             </formatted-text>
@@ -4762,7 +4929,7 @@
               <format attr="padding" value="0" />
             </zone-style>
           </zone>
-          <zone mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" id="18" x="76667" y="14222" w="20000" h="5778" hidden-by-user="true">
+          <zone mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" id="19" x="76667" y="14222" w="20000" h="5778" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -4771,7 +4938,7 @@
               <format attr="padding" value="0" />
             </zone-style>
           </zone>
-          <zone mode="checkdropdown" name="P1 Carte" param="[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]" type-v2="filter" values="database" id="19" x="76667" y="20889" w="20000" h="5778" hidden-by-user="true">
+          <zone mode="checkdropdown" name="P1 Carte" param="[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]" type-v2="filter" values="database" id="20" x="76667" y="20889" w="20000" h="5778" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -4780,7 +4947,7 @@
               <format attr="padding" value="0" />
             </zone-style>
           </zone>
-          <zone mode="checkdropdown" name="P1 Carte" param="[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]" type-v2="filter" values="database" id="20" x="76667" y="27556" w="20000" h="5778" hidden-by-user="true">
+          <zone mode="checkdropdown" name="P1 Carte" param="[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]" type-v2="filter" values="database" id="21" x="76667" y="27556" w="20000" h="5778" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -4789,7 +4956,7 @@
               <format attr="padding" value="0" />
             </zone-style>
           </zone>
-          <zone mode="checkdropdown" name="P1 Carte" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]" type-v2="filter" values="database" id="21" x="76667" y="34222" w="20000" h="5778" hidden-by-user="true">
+          <zone mode="checkdropdown" name="P1 Carte" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]" type-v2="filter" values="database" id="22" x="76667" y="34222" w="20000" h="5778" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -4798,7 +4965,7 @@
               <format attr="padding" value="0" />
             </zone-style>
           </zone>
-          <zone mode="checkdropdown" name="P1 Carte" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_9309766415889525607:nk]" type-v2="filter" values="database" id="22" x="76667" y="40889" w="20000" h="5778" hidden-by-user="true">
+          <zone mode="checkdropdown" name="P1 Carte" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_9309766415889525607:nk]" type-v2="filter" values="database" id="23" x="76667" y="40889" w="20000" h="5778" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -4816,8 +4983,8 @@
             <format attr="background-color" value="#241e17" />
           </zone-style>
         </zone>
-        <zone param="vert" type-v2="layout-flow" id="23" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
-          <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/overlay_tutorial_p1.png" type-v2="bitmap" id="24" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+        <zone param="vert" type-v2="layout-flow" id="24" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+          <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/overlay_tutorial_p1.png" type-v2="bitmap" id="25" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -4834,9 +5001,9 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone type-v2="dashboard-object" id="25" x="84306" y="1778" w="6667" h="4000">
+        <zone type-v2="dashboard-object" id="26" x="84306" y="1778" w="6667" h="4000">
           <button action="" active-visual-state-index="1">
-            <toggle-action>tabdoc:toggle-button-click-action window-id="{A4522EFF-07B3-5502-9906-C5C205CA5139}" zone-id="25" zone-ids=[16]</toggle-action>
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{A4522EFF-07B3-5502-9906-C5C205CA5139}" zone-id="26" zone-ids=[17]</toggle-action>
             <button-visual-state>
               <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
             </button-visual-state>
@@ -4852,9 +5019,9 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone type-v2="dashboard-object" id="26" x="91667" y="1778" w="6111" h="4000">
+        <zone type-v2="dashboard-object" id="27" x="91667" y="1778" w="6111" h="4000">
           <button action="" active-visual-state-index="1">
-            <toggle-action>tabdoc:toggle-button-click-action window-id="{A4522EFF-07B3-5502-9906-C5C205CA5139}" zone-id="26" zone-ids=[23]</toggle-action>
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{A4522EFF-07B3-5502-9906-C5C205CA5139}" zone-id="27" zone-ids=[24]</toggle-action>
             <button-visual-state>
               <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
             </button-visual-state>
@@ -5013,8 +5180,23 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone param="vert" type-v2="layout-flow" id="12" x="75556" y="8444" w="22222" h="48889" hidden-by-user="true">
-          <zone type-v2="text" id="13" x="76667" y="10222" w="20000" h="3111" hidden-by-user="true">
+        <zone type-v2="dashboard-object" id="12" x="2222" y="1556" w="15000" h="4444">
+          <button action="tabdoc:goto-sheet window-id=&quot;{3ED50C6F-FBE7-57F9-8191-426AF7FF47C3}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone param="vert" type-v2="layout-flow" id="13" x="75556" y="8444" w="22222" h="48889" hidden-by-user="true">
+          <zone type-v2="text" id="14" x="76667" y="10222" w="20000" h="3111" hidden-by-user="true">
             <formatted-text>
               <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="15">Filtres</run>
             </formatted-text>
@@ -5026,7 +5208,7 @@
               <format attr="padding" value="0" />
             </zone-style>
           </zone>
-          <zone mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" id="14" x="76667" y="14222" w="20000" h="5778" hidden-by-user="true">
+          <zone mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" id="15" x="76667" y="14222" w="20000" h="5778" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -5044,8 +5226,8 @@
             <format attr="background-color" value="#241e17" />
           </zone-style>
         </zone>
-        <zone param="vert" type-v2="layout-flow" id="15" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
-          <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/overlay_tutorial_p2.png" type-v2="bitmap" id="16" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+        <zone param="vert" type-v2="layout-flow" id="16" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+          <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/overlay_tutorial_p2.png" type-v2="bitmap" id="17" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -5062,9 +5244,9 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone type-v2="dashboard-object" id="17" x="84306" y="1778" w="6667" h="4000">
+        <zone type-v2="dashboard-object" id="18" x="84306" y="1778" w="6667" h="4000">
           <button action="" active-visual-state-index="1">
-            <toggle-action>tabdoc:toggle-button-click-action window-id="{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}" zone-id="17" zone-ids=[12]</toggle-action>
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}" zone-id="18" zone-ids=[13]</toggle-action>
             <button-visual-state>
               <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
             </button-visual-state>
@@ -5080,9 +5262,9 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone type-v2="dashboard-object" id="18" x="91667" y="1778" w="6111" h="4000">
+        <zone type-v2="dashboard-object" id="19" x="91667" y="1778" w="6111" h="4000">
           <button action="" active-visual-state-index="1">
-            <toggle-action>tabdoc:toggle-button-click-action window-id="{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}" zone-id="18" zone-ids=[15]</toggle-action>
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}" zone-id="19" zone-ids=[16]</toggle-action>
             <button-visual-state>
               <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
             </button-visual-state>
@@ -5250,8 +5432,23 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone param="vert" type-v2="layout-flow" id="13" x="75556" y="8444" w="22222" h="48889" hidden-by-user="true">
-          <zone type-v2="text" id="14" x="76667" y="10222" w="20000" h="3111" hidden-by-user="true">
+        <zone type-v2="dashboard-object" id="13" x="2222" y="1556" w="15000" h="4444">
+          <button action="tabdoc:goto-sheet window-id=&quot;{3ED50C6F-FBE7-57F9-8191-426AF7FF47C3}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone param="vert" type-v2="layout-flow" id="14" x="75556" y="8444" w="22222" h="48889" hidden-by-user="true">
+          <zone type-v2="text" id="15" x="76667" y="10222" w="20000" h="3111" hidden-by-user="true">
             <formatted-text>
               <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="15">Filtres</run>
             </formatted-text>
@@ -5263,7 +5460,7 @@
               <format attr="padding" value="0" />
             </zone-style>
           </zone>
-          <zone mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" id="15" x="76667" y="14222" w="20000" h="5778" hidden-by-user="true">
+          <zone mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" id="16" x="76667" y="14222" w="20000" h="5778" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -5281,8 +5478,8 @@
             <format attr="background-color" value="#241e17" />
           </zone-style>
         </zone>
-        <zone param="vert" type-v2="layout-flow" id="16" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
-          <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/overlay_tutorial_p3.png" type-v2="bitmap" id="17" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+        <zone param="vert" type-v2="layout-flow" id="17" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+          <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/overlay_tutorial_p3.png" type-v2="bitmap" id="18" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -5299,9 +5496,9 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone type-v2="dashboard-object" id="18" x="84306" y="1778" w="6667" h="4000">
+        <zone type-v2="dashboard-object" id="19" x="84306" y="1778" w="6667" h="4000">
           <button action="" active-visual-state-index="1">
-            <toggle-action>tabdoc:toggle-button-click-action window-id="{BC1999CE-01A7-57B1-8887-78DB9B59883D}" zone-id="18" zone-ids=[13]</toggle-action>
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{BC1999CE-01A7-57B1-8887-78DB9B59883D}" zone-id="19" zone-ids=[14]</toggle-action>
             <button-visual-state>
               <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
             </button-visual-state>
@@ -5317,9 +5514,9 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone type-v2="dashboard-object" id="19" x="91667" y="1778" w="6111" h="4000">
+        <zone type-v2="dashboard-object" id="20" x="91667" y="1778" w="6111" h="4000">
           <button action="" active-visual-state-index="1">
-            <toggle-action>tabdoc:toggle-button-click-action window-id="{BC1999CE-01A7-57B1-8887-78DB9B59883D}" zone-id="19" zone-ids=[16]</toggle-action>
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{BC1999CE-01A7-57B1-8887-78DB9B59883D}" zone-id="20" zone-ids=[17]</toggle-action>
             <button-visual-state>
               <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
             </button-visual-state>
@@ -5521,8 +5718,23 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone param="vert" type-v2="layout-flow" id="12" x="75556" y="8444" w="22222" h="48889" hidden-by-user="true">
-          <zone type-v2="text" id="13" x="76667" y="10222" w="20000" h="3111" hidden-by-user="true">
+        <zone type-v2="dashboard-object" id="12" x="2222" y="1556" w="15000" h="4444">
+          <button action="tabdoc:goto-sheet window-id=&quot;{3ED50C6F-FBE7-57F9-8191-426AF7FF47C3}&quot;" button-type="text">
+            <button-visual-state>
+              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
+              <format attr="background-color" value="#00000000" />
+            </button-visual-state>
+          </button>
+          <zone-style>
+            <format attr="border-color" value="#000000" />
+            <format attr="border-style" value="none" />
+            <format attr="border-width" value="0" />
+            <format attr="margin" value="0" />
+            <format attr="padding" value="0" />
+          </zone-style>
+        </zone>
+        <zone param="vert" type-v2="layout-flow" id="13" x="75556" y="8444" w="22222" h="48889" hidden-by-user="true">
+          <zone type-v2="text" id="14" x="76667" y="10222" w="20000" h="3111" hidden-by-user="true">
             <formatted-text>
               <run fontcolor="#f4f2ee" fontname="Tableau Semibold" fontsize="15">Filtres</run>
             </formatted-text>
@@ -5534,7 +5746,7 @@
               <format attr="padding" value="0" />
             </zone-style>
           </zone>
-          <zone mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" id="14" x="76667" y="14222" w="20000" h="5778" hidden-by-user="true">
+          <zone mode="compact" param="[Parameters].[Parameter 1]" type-v2="paramctrl" id="15" x="76667" y="14222" w="20000" h="5778" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -5543,7 +5755,7 @@
               <format attr="padding" value="0" />
             </zone-style>
           </zone>
-          <zone mode="checkdropdown" name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]" type-v2="filter" values="database" id="15" x="76667" y="20889" w="20000" h="5778" hidden-by-user="true">
+          <zone mode="checkdropdown" name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Province:nk]" type-v2="filter" values="database" id="16" x="76667" y="20889" w="20000" h="5778" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -5552,7 +5764,7 @@
               <format attr="padding" value="0" />
             </zone-style>
           </zone>
-          <zone mode="checkdropdown" name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]" type-v2="filter" values="database" id="16" x="76667" y="27556" w="20000" h="5778" hidden-by-user="true">
+          <zone mode="checkdropdown" name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Primary_Mineral:nk]" type-v2="filter" values="database" id="17" x="76667" y="27556" w="20000" h="5778" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -5561,7 +5773,7 @@
               <format attr="padding" value="0" />
             </zone-style>
           </zone>
-          <zone mode="checkdropdown" name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]" type-v2="filter" values="database" id="17" x="76667" y="34222" w="20000" h="5778" hidden-by-user="true">
+          <zone mode="checkdropdown" name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_7387896455455625362:nk]" type-v2="filter" values="database" id="18" x="76667" y="34222" w="20000" h="5778" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -5570,7 +5782,7 @@
               <format attr="padding" value="0" />
             </zone-style>
           </zone>
-          <zone mode="checkdropdown" name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_9309766415889525607:nk]" type-v2="filter" values="database" id="18" x="76667" y="40889" w="20000" h="5778" hidden-by-user="true">
+          <zone mode="checkdropdown" name="P4 Bulles" param="[federated.91becb81d28066a606c4bf1e237c].[none:Calculation_9309766415889525607:nk]" type-v2="filter" values="database" id="19" x="76667" y="40889" w="20000" h="5778" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -5588,8 +5800,8 @@
             <format attr="background-color" value="#241e17" />
           </zone-style>
         </zone>
-        <zone param="vert" type-v2="layout-flow" id="19" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
-          <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/overlay_tutorial_p4.png" type-v2="bitmap" id="20" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+        <zone param="vert" type-v2="layout-flow" id="20" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
+          <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/overlay_tutorial_p4.png" type-v2="bitmap" id="21" x="0" y="0" w="100000" h="100000" hidden-by-user="true">
             <zone-style>
               <format attr="border-color" value="#000000" />
               <format attr="border-style" value="none" />
@@ -5606,9 +5818,9 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone type-v2="dashboard-object" id="21" x="84306" y="1778" w="6667" h="4000">
+        <zone type-v2="dashboard-object" id="22" x="84306" y="1778" w="6667" h="4000">
           <button action="" active-visual-state-index="1">
-            <toggle-action>tabdoc:toggle-button-click-action window-id="{60AAF521-1EDE-5492-97AD-2A66F85F9344}" zone-id="21" zone-ids=[12]</toggle-action>
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{60AAF521-1EDE-5492-97AD-2A66F85F9344}" zone-id="22" zone-ids=[13]</toggle-action>
             <button-visual-state>
               <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
             </button-visual-state>
@@ -5624,9 +5836,9 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone type-v2="dashboard-object" id="22" x="91667" y="1778" w="6111" h="4000">
+        <zone type-v2="dashboard-object" id="23" x="91667" y="1778" w="6111" h="4000">
           <button action="" active-visual-state-index="1">
-            <toggle-action>tabdoc:toggle-button-click-action window-id="{60AAF521-1EDE-5492-97AD-2A66F85F9344}" zone-id="22" zone-ids=[19]</toggle-action>
+            <toggle-action>tabdoc:toggle-button-click-action window-id="{60AAF521-1EDE-5492-97AD-2A66F85F9344}" zone-id="23" zone-ids=[20]</toggle-action>
             <button-visual-state>
               <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/button_transparent.png</image-path>
             </button-visual-state>
@@ -6107,7 +6319,12 @@
       </cards>
       <simple-id uuid="{1CAAD06E-7E9D-5C92-807B-83F2D128DB15}" />
     </window>
-    <window class="dashboard" name="01 Poids Mondial" maximized="true">
+    <window class="dashboard" maximized="true" name="00 Accueil">
+      <viewpoints />
+      <active id="-1" />
+      <simple-id uuid="{3ED50C6F-FBE7-57F9-8191-426AF7FF47C3}" />
+    </window>
+    <window class="dashboard" name="01 Poids Mondial">
       <viewpoints>
         <viewpoint name="P1 Carte">
           <zoom type="entire-view" />

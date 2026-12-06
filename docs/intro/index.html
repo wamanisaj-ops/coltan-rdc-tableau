@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coltan · RDC — vidéo d'introduction</title>
+  <!--
+    Lecteur de la vidéo d'accueil du dashboard Tableau Public « Le Coltan en RD Congo ».
+    Chargé dans l'objet Page Web du tableau de bord « 00 Accueil » (scripts/twb_dashboards.py,
+    INTRO_VIDEO_URL). Tableau Public ne lit pas de fichier vidéo local : cette page doit être
+    servie en https (GitHub Pages, dossier docs/).
+
+    Lecture automatique sans son (seule lecture automatique permise par les navigateurs dans
+    une iframe), en boucle. Boutons Pause et Son : la vidéo boucle plus de 5 s (WCAG 2.2.2).
+    Avec « réduire les animations », la vidéo attend un clic.
+  -->
+  <style>
+    :root {
+      --bg-canvas: #0F1012;
+      --bg-elevated: #241E17;
+      --accent-gold: #C98B20;
+      --accent-gold-light: #E8B85A;
+      --text-primary: #F4F2EE;
+      --border-subtle: rgba(201, 139, 32, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg-canvas); }
+    video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      background: var(--bg-canvas);
+    }
+    .controls {
+      position: absolute; right: 14px; bottom: 14px;
+      display: flex; gap: 8px;
+    }
+    button {
+      height: 34px; padding: 0 12px;
+      display: flex; align-items: center; gap: 7px;
+      font: 600 12px/1 "Segoe UI", system-ui, sans-serif;
+      color: var(--text-primary);
+      background: rgba(15, 16, 18, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    button:hover { background: rgba(36, 30, 23, 0.9); border-color: rgba(201, 139, 32, 0.45); }
+    button:focus-visible { outline: 2px solid var(--accent-gold-light); outline-offset: 2px; }
+    button svg { width: 15px; height: 15px; color: var(--accent-gold-light); }
+    .big-play {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      height: 56px; padding: 0 22px; font-size: 14px;
+      color: #17120A;
+      background: linear-gradient(180deg, var(--accent-gold-light), var(--accent-gold));
+      border-color: var(--accent-gold-light);
+    }
+    .big-play svg { color: #17120A; }
+    .big-play[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <!-- MP4 (H.264) pour les navigateurs ; WebM (VP9) pour Tableau Desktop, qui ne lit pas le H.264 -->
+  <video id="v" muted loop playsinline preload="auto"
+         aria-label="Vidéo d'introduction : le coltan, de l'est de la RD Congo aux appareils électroniques">
+    <source src="coltan_intro.mp4" type="video/mp4">
+    <source src="coltan_intro.webm" type="video/webm">
+  </video>
+
+  <button class="big-play" id="start" hidden aria-label="Lire la vidéo">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Lire la vidéo
+  </button>
+
+  <div class="controls">
+    <button id="pause" aria-pressed="false"></button>
+    <button id="sound" aria-pressed="false"></button>
+  </div>
+
+  <script>
+    const v = document.getElementById("v");
+    const pauseBtn = document.getElementById("pause");
+    const soundBtn = document.getElementById("sound");
+    const start = document.getElementById("start");
+    const ICON = {
+      pause: '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>',
+      play: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
+      muted: '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      sound: '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+    };
+    const svg = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+
+    function render() {
+      pauseBtn.innerHTML = v.paused ? svg(ICON.play) + "Lecture" : svg(ICON.pause) + "Pause";
+      pauseBtn.setAttribute("aria-pressed", String(v.paused));
+      soundBtn.innerHTML = v.muted ? svg(ICON.muted) + "Activer le son" : svg(ICON.sound) + "Couper le son";
+      soundBtn.setAttribute("aria-pressed", String(!v.muted));
+      start.hidden = !v.paused || v.currentTime > 0;
+    }
+    function play() { v.play().catch(() => render()); }
+
+    pauseBtn.addEventListener("click", () => (v.paused ? play() : v.pause()));
+    soundBtn.addEventListener("click", () => { v.muted = !v.muted; if (v.paused) play(); render(); });
+    start.addEventListener("click", play);
+    ["play", "pause", "volumechange", "loadeddata"].forEach((e) => v.addEventListener(e, render));
+
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) play();
+    render();
+  </script>
+</body>
+</html>

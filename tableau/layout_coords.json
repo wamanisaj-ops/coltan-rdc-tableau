@@ -1,94 +1,22 @@
 {
   "page0": [
     {
-      "id": "nav_tab_1",
-      "type": "Navigation",
-      "label": "Bouton de navigation vers la page 1 (Poids Mondial)",
-      "x": 276,
-      "y": 16,
-      "w": 152,
-      "h": 36
-    },
-    {
-      "id": "nav_tab_2",
-      "type": "Navigation",
-      "label": "Bouton de navigation vers la page 2 (Production)",
-      "x": 434,
-      "y": 16,
-      "w": 136,
-      "h": 36
-    },
-    {
-      "id": "nav_tab_3",
-      "type": "Navigation",
-      "label": "Bouton de navigation vers la page 3 (Chaîne de Valeur)",
-      "x": 576,
-      "y": 16,
-      "w": 172,
-      "h": 36
-    },
-    {
-      "id": "nav_tab_4",
-      "type": "Navigation",
-      "label": "Bouton de navigation vers la page 4 (Enjeux & Mines)",
-      "x": 754,
-      "y": 16,
-      "w": 160,
-      "h": 36
-    },
-    {
       "id": "intro_video",
       "type": "Page Web",
-      "label": "Objet Page Web : lecteur vidéo docs/intro/index.html hébergé en https (INTRO_VIDEO_URL)",
-      "x": 49,
-      "y": 223,
-      "w": 960,
-      "h": 540
-    },
-    {
-      "id": "intro_ch_1",
-      "type": "Navigation",
-      "label": "Bouton de navigation vers la page 1",
-      "x": 1061,
-      "y": 223,
-      "w": 330,
-      "h": 126
-    },
-    {
-      "id": "intro_ch_2",
-      "type": "Navigation",
-      "label": "Bouton de navigation vers la page 2",
-      "x": 1061,
-      "y": 361,
-      "w": 330,
-      "h": 126
-    },
-    {
-      "id": "intro_ch_3",
-      "type": "Navigation",
-      "label": "Bouton de navigation vers la page 3",
-      "x": 1061,
-      "y": 499,
-      "w": 330,
-      "h": 126
-    },
-    {
-      "id": "intro_ch_4",
-      "type": "Navigation",
-      "label": "Bouton de navigation vers la page 4",
-      "x": 1061,
-      "y": 637,
-      "w": 330,
-      "h": 126
+      "label": "Objet Page Web plein écran : docs/intro/?ui=none (INTRO_VIDEO_URL)",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
     },
     {
       "id": "intro_cta",
       "type": "Navigation",
-      "label": "Bouton « Explorer le dashboard » vers la page 1",
-      "x": 1061,
-      "y": 777,
-      "w": 330,
-      "h": 56
+      "label": "Bouton Navigation image (intro_cta.png) vers la page 1, au-dessus de la vidéo",
+      "x": 560,
+      "y": 780,
+      "w": 320,
+      "h": 64
     }
   ],
   "page1": [

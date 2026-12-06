@@ -1,6 +1,6 @@
 # LAYOUT_COORDS — Coordonnées Tableau (px entiers)
 
-> Généré automatiquement par `scripts/03_render_backgrounds.py` le 04/12/2026. Ne pas modifier à la main : relancer le script après toute modification de `ui_templates/`.
+> Généré automatiquement par `scripts/03_render_backgrounds.py` le 06/12/2026. Ne pas modifier à la main : relancer le script après toute modification de `ui_templates/`.
 
 ## Réglages communs à chaque tableau de bord
 
@@ -30,18 +30,14 @@
 - `dzv_filters_panel` : conteneur vertical flottant, masqué au départ.
 - `dzv_help_overlay` : conteneur flottant contenant l'image `assets/backgrounds_png/overlay_tutorial_pN.png`, masqué au départ.
 
-## Page 0 — 00. Accueil — Vidéo d'introduction & parcours
+## Page 0 — 00. Accueil — Vidéo plein écran & bouton « Explorer le dashboard »
 
-Fond : `assets/backgrounds_png/page0_intro.png` · `intro_video` : objet **Page Web** (URL `INTRO_VIDEO_URL`, voir `GUIDE_TABLEAU_PUBLIC.md`) ; `intro_ch_N` et `intro_cta` : objets **Navigation** transparents
+Fond : `assets/backgrounds_png/page0_intro.png` · `intro_video` : objet **Page Web** plein écran (URL `INTRO_VIDEO_URL`, voir `GUIDE_TABLEAU_PUBLIC.md`) · `intro_cta` : objet **Navigation** avec l'image `assets/backgrounds_png/intro_cta.png`, au-dessus de la vidéo
 
 | Zone | Type | x | y | w | h | Contenu |
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
-| `intro_video` | Page Web | 49 | 223 | 960 | 540 | Objet Page Web : lecteur vidéo docs/intro/index.html hébergé en https (INTRO_VIDEO_URL) |
-| `intro_ch_1` | Navigation | 1061 | 223 | 330 | 126 | Bouton de navigation vers la page 1 |
-| `intro_ch_2` | Navigation | 1061 | 361 | 330 | 126 | Bouton de navigation vers la page 2 |
-| `intro_ch_3` | Navigation | 1061 | 499 | 330 | 126 | Bouton de navigation vers la page 3 |
-| `intro_ch_4` | Navigation | 1061 | 637 | 330 | 126 | Bouton de navigation vers la page 4 |
-| `intro_cta` | Navigation | 1061 | 777 | 330 | 56 | Bouton « Explorer le dashboard » vers la page 1 |
+| `intro_video` | Page Web | 0 | 0 | 1440 | 900 | Objet Page Web plein écran : docs/intro/?ui=none (INTRO_VIDEO_URL) |
+| `intro_cta` | Navigation | 560 | 780 | 320 | 64 | Bouton Navigation image (intro_cta.png) vers la page 1, au-dessus de la vidéo |
 
 ## Page 1 — 01. Poids Mondial — Vue d'ensemble & Géographie
 

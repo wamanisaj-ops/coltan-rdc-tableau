@@ -147,7 +147,7 @@ Les 4 tableaux de bord sont **déjà dans le classeur**, générés par `scripts
 | Feuilles aux positions de `LAYOUT_COORDS.md`, titre masqué, marges 0, fond transparent, *Vue entière* | ✅ généré |
 | 4 boutons **Navigation** transparents sur les onglets du fond (`nav_tab_1` à `nav_tab_4`) | ✅ généré, testé |
 | Bouton **Navigation** transparent sur le logo (`nav_home`), retour à l'accueil vidéo | ✅ généré, testé |
-| **Accueil vidéo** `00 Accueil`, premier tableau de bord, ouvert au lancement (voir *Étape 4 bis*) | ✅ généré, testé dans Tableau Public 2026.3 avec un serveur local |
+| **Accueil vidéo plein écran** `00 Accueil`, premier tableau de bord, ouvert au lancement, seul bouton « Explorer le dashboard » (voir *Étape 4 bis*) | ✅ généré, testé dans Tableau Public 2026.3 (bouton visible et cliquable au-dessus de la vidéo) |
 | **Panneau Filtres** (`dzv_filters_panel`) : `[Année]` + 4 filtres IPIS (pages 1 et 4), appliqués à toute la source | ✅ généré, testé |
 | **Guide d'aide** (`dzv_help_overlay`) : `overlay_tutorial_pN.png` | ✅ généré, testé |
 | Boutons **Aide** et **Filtres** : boutons *Afficher/Masquer* natifs, invisibles (`FORMULAS.md` §2) | ✅ généré, testé (1 clic ouvre, 1 clic ferme) |
@@ -173,11 +173,13 @@ Il reste à contrôler :
 
 ## Étape 4 bis — Accueil vidéo `00 Accueil` (≈ 15 min, une seule fois)
 
-Première vue du classeur, à la manière de *The World of Peaches* : la vidéo d'ouverture tourne en
-boucle (sans son, boutons Pause et Son), à côté des 4 chapitres et du bouton « Explorer le dashboard ».
+Première vue du classeur, à la manière de *The World of Peaches* : la vidéo d'ouverture couvre tout
+le tableau de bord (1440 × 900) et tourne en boucle, sans son ; seul le bouton doré « Explorer le
+dashboard » est visible par-dessus et ouvre la page 01. Un clic sur la vidéo la met en pause.
+Pendant le chargement, le fond affiche l'image fixe de la vidéo (`docs/intro/poster.jpg`).
 
 Tableau Public **ne lit pas de fichier vidéo local** : la vidéo est affichée par un objet **Page Web**
-(zone `intro_video`, 960 × 540) qui charge le lecteur `docs/intro/index.html`. Ce lecteur doit donc
+(zone `intro_video`, plein écran) qui charge le lecteur `docs/intro/index.html?ui=none` (sans bouton). Ce lecteur doit donc
 être publié en **https**. Le plus simple est GitHub Pages, gratuit, avec ce dépôt :
 
 - [ ] **4b.1** Créer un dépôt **public** sur GitHub, par exemple `coltan-rdc-tableau`, puis y pousser ce dépôt.
@@ -190,7 +192,8 @@ Tableau Public **ne lit pas de fichier vidéo local** : la vidéo est affichée 
 Fichiers du lecteur : `coltan_intro.mp4` (H.264, copie de `assets/gemini_generated_video_*.mp4`)
 pour les navigateurs, et `coltan_intro.webm` (VP9) pour Tableau Desktop, dont le navigateur intégré
 ne lit pas le H.264. Après un changement de vidéo, recopier le MP4 puis relancer
-`scripts/05_encode_intro_webm.py`.
+`scripts/05_encode_intro_webm.py` (WebM et image fixe), puis `scripts/03_render_backgrounds.py`
+(fond de l'accueil et image du bouton `intro_cta.png`) et `scripts/04_build_twb.py`.
 
 Essai sans GitHub : `python -m http.server 8765 --directory docs`, puis construire le classeur avec
 `COLTAN_INTRO_URL=http://localhost:8765/intro/` (la vidéo ne s'affichera alors que sur ce poste).

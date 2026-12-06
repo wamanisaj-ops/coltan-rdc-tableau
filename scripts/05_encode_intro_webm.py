@@ -1,5 +1,7 @@
 """
-05_encode_intro_webm.py — Copie WebM (VP9 + Opus) de la vidéo d'accueil, docs/intro/coltan_intro.webm.
+05_encode_intro_webm.py — Copie WebM (VP9 + Opus) de la vidéo d'accueil, docs/intro/coltan_intro.webm,
+et image fixe docs/intro/poster.jpg (image à POSTER_T s : affichée pendant le chargement de la vidéo,
+et fond du tableau de bord d'accueil, voir 03_render_backgrounds.py).
 
 Le lecteur docs/intro/index.html propose le MP4 (H.264) puis ce WebM : le navigateur intégré de
 Tableau Desktop / Tableau Public (Qt WebEngine) ne lit pas le H.264, mais lit le VP9. Sans
@@ -24,6 +26,19 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "docs" / "intro" / "coltan_intro.mp4"
 OUT = SRC.with_suffix(".webm")
+POSTER = SRC.with_name("poster.jpg")
+POSTER_T = 6.5   # titre « Le coltan en RD Congo » lisible
+
+POSTER_JS = """async t => {
+  const v = document.querySelector('video');
+  await new Promise(r => v.readyState >= 2 ? r() : v.addEventListener('loadeddata', r, {once: true}));
+  v.currentTime = t;
+  await new Promise(r => v.addEventListener('seeked', r, {once: true}));
+  const c = document.createElement('canvas');
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0);
+  return c.toDataURL('image/jpeg', 0.9).split(',')[1];
+}"""
 
 RECORD_JS = """async () => {
   const v = document.querySelector('video');
@@ -63,10 +78,14 @@ def main() -> None:
             page.goto(base)   # même origine que la vidéo : captureStream autorisé
             page.set_content(f'<video src="{base}{SRC.name}" preload="auto"></video>')
             res = page.evaluate(RECORD_JS)
+            page.set_content(f'<video src="{base}{SRC.name}" preload="auto" muted></video>')
+            poster = page.evaluate(POSTER_JS, POSTER_T)
             browser.close()
     finally:
         server.shutdown()
     OUT.write_bytes(base64.b64decode(res["data"]))
+    POSTER.write_bytes(base64.b64decode(poster))
+    print(f"[05] {POSTER.relative_to(ROOT).as_posix()} ({POSTER.stat().st_size // 1024} Ko, image à {POSTER_T} s)")
     print(f"[05] {OUT.relative_to(ROOT).as_posix()} ({OUT.stat().st_size // 1024} Ko, {res['mime']})")
 
 

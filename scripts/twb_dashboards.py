@@ -2,9 +2,10 @@
 twb_dashboards.py — Les tableaux de bord du classeur (appelé par 04_build_twb.py) :
 l'accueil vidéo « 00 Accueil », ouvert en premier, puis les 4 pages.
 
-Accueil : fond page0_intro.png, objet Page Web (lecteur vidéo docs/intro/index.html, servi en
-https à l'adresse INTRO_VIDEO_URL : Tableau Public ne lit pas de fichier vidéo local) et boutons
-Navigation transparents (onglets, 4 chapitres, « Explorer le dashboard »).
+Accueil plein écran : fond page0_intro.png (image fixe de la vidéo, visible pendant le chargement),
+objet Page Web 1440 × 900 (lecteur docs/intro/index.html?ui=none, sans bouton, servi en https à
+l'adresse INTRO_VIDEO_URL : Tableau Public ne lit pas de fichier vidéo local) et, au-dessus, le seul
+bouton visible : Navigation « Explorer le dashboard » (image intro_cta.png) vers la page 1.
 
 Chaque page est un tableau de bord fixe 1440 × 900 entièrement flottant :
   * l'image de fond assets/backgrounds_png/pageN_xxx.png (x 0 · y 0 · 1440 × 900) ;
@@ -46,6 +47,8 @@ W, H = 1440, 900
 # (ex. http://localhost:8765/intro/ pour un essai local dans Tableau Public).
 INTRO_VIDEO_URL = "https://wamanisaj-ops.github.io/coltan-rdc-tableau/intro/"
 INTRO = ("00 Accueil", "page0", "page0_intro.png")
+INTRO_CTA_PNG = "intro_cta.png"      # rendu par 03_render_backgrounds.py
+INTRO_PLAYER_QUERY = "?ui=none"      # lecteur sans bouton Pause / Son (clic sur la vidéo = pause)
 
 # (nom du tableau de bord, clé dans layout_coords.json, fond, overlay d'aide, {zone: [feuilles]})
 DASHBOARDS = [
@@ -219,7 +222,7 @@ def intro_url() -> str:
     if "VOTRE-COMPTE" in url:
         print("[04] ATTENTION accueil : INTRO_VIDEO_URL n'est pas renseignée (scripts/twb_dashboards.py), "
               "la vidéo ne s'affichera pas")
-    return url
+    return url + INTRO_PLAYER_QUERY
 
 
 def build_intro(dbs: ET.Element, wins: ET.Element, ctx: Ctx) -> None:
@@ -240,11 +243,12 @@ def build_intro(dbs: ET.Element, wins: ET.Element, ctx: Ctx) -> None:
 
     zone({"is-centered": "0", "is-scaled": "1", "param": (bg_dir / bg).as_posix(), "type-v2": "bitmap"})
     zone_style(zone({"param": intro_url(), "type-v2": "web"}, "intro_video"))
-    targets = [d[0] for d in DASHBOARDS]
-    for i, target in enumerate(targets, start=1):
-        nav_button(zone({"type-v2": "dashboard-object"}, f"nav_tab_{i}"), ctx, target)
-        nav_button(zone({"type-v2": "dashboard-object"}, f"intro_ch_{i}"), ctx, target)
-    nav_button(zone({"type-v2": "dashboard-object"}, "intro_cta"), ctx, targets[0])
+    # Bouton Navigation image, au-dessus de la vidéo (l'ordre des zones est l'ordre des calques)
+    z = zone({"type-v2": "dashboard-object"}, "intro_cta")
+    btn = ET.SubElement(z, "button", {
+        "action": f'tabdoc:goto-sheet window-id="{ctx.stable_uuid("window", DASHBOARDS[0][0])}"'})
+    ET.SubElement(ET.SubElement(btn, "button-visual-state"), "image-path").text = (bg_dir / INTRO_CTA_PNG).as_posix()
+    zone_style(z)
     ET.SubElement(db, "simple-id", {"uuid": ctx.stable_uuid("dashboard", dash)})
 
     # Première fenêtre du classeur, active à l'enregistrement : la vue qui s'ouvre sur Tableau Public

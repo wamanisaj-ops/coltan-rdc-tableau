@@ -13,6 +13,9 @@
     Lecture automatique sans son (seule lecture automatique permise par les navigateurs dans
     une iframe), en boucle. Boutons Pause et Son : la vidéo boucle plus de 5 s (WCAG 2.2.2).
     Avec « réduire les animations », la vidéo attend un clic.
+
+    ?ui=none (accueil plein écran de Tableau) : aucun bouton visible ; un clic sur la vidéo la
+    met en pause ou la relance, et avec « réduire les animations » l'image fixe reste affichée.
   -->
   <style>
     :root {
@@ -58,11 +61,13 @@
     }
     .big-play svg { color: #17120A; }
     .big-play[hidden] { display: none; }
+    .no-ui .controls, .no-ui .big-play { display: none; }
+    .no-ui video { cursor: pointer; }
   </style>
 </head>
 <body>
   <!-- MP4 (H.264) pour les navigateurs ; WebM (VP9) pour Tableau Desktop, qui ne lit pas le H.264 -->
-  <video id="v" muted loop playsinline preload="auto"
+  <video id="v" muted loop playsinline preload="auto" poster="poster.jpg"
          aria-label="Vidéo d'introduction : le coltan, de l'est de la RD Congo aux appareils électroniques">
     <source src="coltan_intro.mp4" type="video/mp4">
     <source src="coltan_intro.webm" type="video/webm">
@@ -98,6 +103,11 @@
       start.hidden = !v.paused || v.currentTime > 0;
     }
     function play() { v.play().catch(() => render()); }
+
+    if (new URLSearchParams(location.search).get("ui") === "none") {
+      document.body.classList.add("no-ui");
+      v.addEventListener("click", () => (v.paused ? play() : v.pause()));
+    }
 
     pauseBtn.addEventListener("click", () => (v.paused ? play() : v.pause()));
     soundBtn.addEventListener("click", () => { v.muted = !v.muted; if (v.paused) play(); render(); });

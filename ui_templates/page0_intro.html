@@ -4,87 +4,45 @@
   <meta charset="utf-8">
   <title>00 · Accueil</title>
   <link rel="stylesheet" href="styles.css">
+  <!--
+    Accueil plein écran : la vidéo (objet Page Web, zone intro_video) couvre tout le tableau de bord ;
+    seul le bouton « Explorer le dashboard » (zone intro_cta) est posé dessus.
+    03_render_backgrounds.py en tire deux images :
+      * page0_intro.png : l'image fixe de la vidéo (docs/intro/poster.jpg), bouton masqué —
+        fond affiché tant que la vidéo charge ;
+      * intro_cta.png : le bouton seul, fond transparent — image du bouton Navigation de Tableau.
+  -->
   <style>
-    .body-grid { grid-template-columns: 992px 364px; grid-template-rows: 684px; }
-    /* Zone vidéo 960 × 540 (16:9) : objet Page Web dans Tableau, vide dans le PNG */
-    .video-zone { flex: 0 0 540px; width: 960px; border-radius: 10px; background: #0B0C0D;
-                  box-shadow: 0 0 0 1px var(--border-subtle); }
-    .credit { margin: 0 var(--card-pad); flex: 1 1 auto; display: flex; align-items: center; gap: 8px;
-              font: 400 11px/16px var(--font-ui); color: var(--text-secondary); }
-    .credit svg { width: 14px; height: 14px; color: var(--accent-gold-light); flex: 0 0 14px; }
-    .credit strong { color: var(--text-primary); font-weight: 600; }
-
-    .chapters { flex: 1 1 auto; display: flex; flex-direction: column; gap: 12px;
-                margin: 0 var(--card-pad) 12px; min-height: 0; }
-    .chapter { flex: 0 0 126px; padding: 16px 16px 0; display: flex; gap: 14px;
-               border-radius: 12px; border: 1px solid var(--border-subtle);
-               background: linear-gradient(135deg, rgba(36, 30, 23, 0.75), rgba(24, 26, 30, 0.6)); }
-    .chapter .num { font: 600 22px/26px var(--font-display); color: var(--accent-gold-light); flex: 0 0 34px; }
-    .chapter .txt { flex: 1 1 auto; min-width: 0; }
-    .chapter h3 { font: 600 14px/20px var(--font-ui); color: var(--text-primary); }
-    .chapter p { margin-top: 6px; font: 400 12px/17px var(--font-ui); color: var(--text-secondary); }
-    .chapter .go { flex: 0 0 16px; margin-top: 4px; color: var(--accent-gold-light); }
-    .chapter .go svg { width: 16px; height: 16px; }
-
-    .cta { flex: 0 0 56px; margin: 0 var(--card-pad) var(--card-pad); border-radius: var(--radius-btn);
-           display: flex; align-items: center; justify-content: center; gap: 10px;
-           font: 700 15px/1 var(--font-ui); letter-spacing: 0.01em; color: #17120A;
+    .poster { position: absolute; inset: 0; background: #0B0C0D url("../docs/intro/poster.jpg") center / cover no-repeat; }
+    .video-zone { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; }
+    .cta { position: absolute; left: 560px; top: 780px; width: 320px; height: 64px;
+           border-radius: var(--radius-btn); display: flex; align-items: center; justify-content: center; gap: 12px;
+           font: 700 17px/1 var(--font-ui); letter-spacing: 0.01em; color: #17120A;
            background: linear-gradient(180deg, var(--accent-gold-light), var(--accent-gold));
-           border: 1px solid var(--accent-gold-light);
-           box-shadow: 0 10px 28px rgba(201, 139, 32, 0.28); }
-    .cta svg { width: 18px; height: 18px; }
+           border: 1px solid var(--accent-gold-light); }
+    .cta svg { width: 20px; height: 20px; }
+    .no-cta .cta { visibility: hidden; }
+    html.cta-only, .cta-only body { background: transparent; }
+    .cta-only .poster { display: none; }
   </style>
 </head>
 <body data-page="0">
-
-  <header class="page-header">
-    <div>
-      <h1>Le coltan en <span class="gold">RD Congo</span></h1>
-      <div class="subtitle">Du sous-sol de l'est congolais aux condensateurs de nos smartphones : quatre chapitres pour comprendre la filière du tantale</div>
-    </div>
-    <div class="badges"></div>
-  </header>
-
-  <main class="body-grid">
-    <section class="card">
-      <header class="card-head">
-        <div class="titles"><span class="marker"></span>
-          <div><h2>Vidéo d'introduction</h2><div class="hint">10 s en boucle · lecture automatique sans son · boutons Pause et Son en bas à droite de la vidéo</div></div>
-        </div>
-        <span class="icon" data-icon="play"></span>
-      </header>
-      <div class="zone video-zone" data-zone="intro_video" data-type="Page Web"
-        data-label="Objet Page Web : lecteur vidéo docs/intro/index.html hébergé en https (INTRO_VIDEO_URL)"></div>
-      <div class="credit"><span data-icon="info"></span>
-        <span>Séquence d'ouverture générée par IA (Google Gemini) à des fins d'illustration — <strong>les données commencent au chapitre 01</strong>.</span></div>
-    </section>
-
-    <section class="card">
-      <header class="card-head">
-        <div class="titles"><span class="marker"></span>
-          <div><h2>Le parcours</h2><div class="hint">Cliquez sur un chapitre pour l'ouvrir</div></div>
-        </div>
-        <span class="icon" data-icon="book"></span>
-      </header>
-      <div class="chapters">
-        <div class="chapter" data-zone="intro_ch_1" data-type="Navigation" data-label="Bouton de navigation vers la page 1">
-          <span class="num">01</span><div class="txt"><h3>Poids Mondial</h3>
-          <p>Part de la RDC dans la production mondiale et carte des sites miniers de l'Est</p></div><span class="go" data-icon="chevron"></span></div>
-        <div class="chapter" data-zone="intro_ch_2" data-type="Navigation" data-label="Bouton de navigation vers la page 2">
-          <span class="num">02</span><div class="txt"><h3>Production</h3>
-          <p>Vingt ans de production, provinces, mines artisanales et industrielles</p></div><span class="go" data-icon="chevron"></span></div>
-        <div class="chapter" data-zone="intro_ch_3" data-type="Navigation" data-label="Bouton de navigation vers la page 3">
-          <span class="num">03</span><div class="txt"><h3>Chaîne de Valeur</h3>
-          <p>Flux d'exportation et partage de la valeur, de la mine au smartphone</p></div><span class="go" data-icon="chevron"></span></div>
-        <div class="chapter" data-zone="intro_ch_4" data-type="Navigation" data-label="Bouton de navigation vers la page 4">
-          <span class="num">04</span><div class="txt"><h3>Enjeux &amp; Mines</h3>
-          <p>Creuseurs, groupes armés, traçabilité et limites des données</p></div><span class="go" data-icon="chevron"></span></div>
-      </div>
-      <div class="cta" data-zone="intro_cta" data-type="Navigation" data-label="Bouton « Explorer le dashboard » vers la page 1">
-        Explorer le dashboard<span data-icon="arrow"></span></div>
-    </section>
-  </main>
-
-  <script src="shell.js"></script>
+  <div class="poster"></div>
+  <div class="video-zone" data-zone="intro_video" data-type="Page Web"
+    data-label="Objet Page Web plein écran : docs/intro/?ui=none (INTRO_VIDEO_URL)"></div>
+  <div class="cta" data-zone="intro_cta" data-type="Navigation"
+    data-label="Bouton Navigation image (intro_cta.png) vers la page 1, au-dessus de la vidéo">
+    Explorer le dashboard
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    if (q.has("no-cta")) document.body.classList.add("no-cta");
+    if (q.has("cta-only")) document.documentElement.classList.add("cta-only");
+    // police du bouton chargée avant la capture (aucun autre texte sur la page)
+    Promise.all(["700 17px Inter", "600 15px Inter", "600 28px Cinzel", "600 12px \"Space Grotesk\""].map((f) => document.fonts.load(f)))
+      .then(() => document.fonts.ready).then(() => { document.body.dataset.ready = "1"; });
+  </script>
 </body>
 </html>

@@ -35,12 +35,13 @@ VIEWPORT = {"width": 1440, "height": 900}
 SCALE = 2
 
 PAGES = {
-    0: ("page0_intro", "00. Accueil — Vidéo d'introduction & parcours"),
+    0: ("page0_intro", "00. Accueil — Vidéo plein écran & bouton « Explorer le dashboard »"),
     1: ("page1_overview", "01. Poids Mondial — Vue d'ensemble & Géographie"),
     2: ("page2_production", "02. Production — Dynamiques historiques"),
     3: ("page3_value_chain", "03. Chaîne de Valeur — Flux mondiaux"),
     4: ("page4_impact", "04. Enjeux & Mines — Traçabilité & Méthodologie"),
 }
+CTA_PNG = "intro_cta.png"   # bouton « Explorer le dashboard » de l'accueil (image du bouton Navigation)
 SHARED_PREFIXES = ("nav_tab_", "nav_home", "btn_", "dzv_")
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -103,8 +104,16 @@ def render_pages(browser) -> dict[int, list[dict]]:
             log(f"  ATTENTION polices non chargées {missing} (réseau ?) : rendu avec polices de repli")
 
         out = OUT / f"{stem}.png"
-        page.screenshot(path=str(out), full_page=False)
         all_zones[num] = measure(page, num)
+        if num == 0:   # accueil : fond = image fixe de la vidéo sans le bouton, puis le bouton seul
+            open_ready(page, url + "?no-cta")
+            page.screenshot(path=str(out), full_page=False)
+            open_ready(page, url + "?cta-only")
+            cta = OUT / CTA_PNG
+            page.locator("[data-zone=intro_cta]").screenshot(path=str(cta), omit_background=True)
+            log(f"{cta.relative_to(ROOT).as_posix()} ({'x'.join(map(str, png_size(cta)))}, transparent)")
+        else:
+            page.screenshot(path=str(out), full_page=False)
 
         open_ready(page, url + "?debug")
         page.screenshot(path=str(DEBUG_OUT / f"{stem}_debug.png"), full_page=False)
@@ -194,8 +203,9 @@ def write_layout_md(all_zones: dict[int, list[dict]]) -> None:
     for n, (stem, title) in PAGES.items():
         own = [z for z in all_zones[n] if not z["id"].startswith(SHARED_PREFIXES)]
         overlay = (f" · Overlay d'aide : `assets/backgrounds_png/overlay_tutorial_p{n}.png`" if n else
-                   " · `intro_video` : objet **Page Web** (URL `INTRO_VIDEO_URL`, voir `GUIDE_TABLEAU_PUBLIC.md`) ;"
-                   " `intro_ch_N` et `intro_cta` : objets **Navigation** transparents")
+                   " · `intro_video` : objet **Page Web** plein écran (URL `INTRO_VIDEO_URL`, voir"
+                   " `GUIDE_TABLEAU_PUBLIC.md`) · `intro_cta` : objet **Navigation** avec l'image"
+                   f" `assets/backgrounds_png/{CTA_PNG}`, au-dessus de la vidéo")
         lines += [
             f"## Page {n} — {title}",
             "",

@@ -165,7 +165,7 @@
       <column-instance column="[Is_DRC]" derivation="None" name="[none:Is_DRC:nk]" pivot="key" type="nominal" />
       <column-instance column="[Calculation_1624205460029707072]" derivation="None" name="[none:Calculation_1624205460029707072:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/world_production.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 10:21:37 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -449,7 +449,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_5217993220886735129]" derivation="User" name="[usr:Calculation_5217993220886735129:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/waffle_by_year.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 10:21:37 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -626,7 +626,7 @@
       </column>
       <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/drc_exports.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 10:21:37 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -867,7 +867,7 @@
       <column-instance column="[Province]" derivation="None" name="[none:Province:nk]" pivot="key" type="nominal" />
       <column-instance column="[Mode]" derivation="None" name="[none:Mode:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/coltan_production_mode.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 10:21:37 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1085,7 +1085,7 @@
             </column>
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/value_chain.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 10:21:37 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1240,7 +1240,7 @@
       <column datatype="integer" name="[Year]" role="dimension" type="ordinal" />
       <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/tantalum_prices.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 10:21:37 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1435,7 +1435,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_7387896455455625362]" derivation="None" name="[none:Calculation_7387896455455625362:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/ipis_mines_rdc.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 10:21:37 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -1885,7 +1885,7 @@
             <column caption="Migrated Data" datatype="table" name="[__tableau_internal_object_id__].[Migrated Data]" role="measure" type="quantitative" />
       <column-instance column="[Calculation_5522010489696603769]" derivation="None" name="[none:Calculation_5522010489696603769:nk]" pivot="key" type="nominal" />
       <extract count="-1" enabled="true" object-id="Migrated Data" units="records" user-specific="false">
-        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 09:33:57 PM" username="tableau_internal_user">
+        <connection access_mode="readonly" authentication="auth-none" author-locale="en_US" class="hyper" dbname="C:/Users/Jankr_2/Documents/Coltan project/tableau/extraits/trade_sankey.hyper" default-settings="yes" schema="Extract" sslmode="" tablename="Extract" update-time="12/06/2026 10:21:37 PM" username="tableau_internal_user">
           <relation name="Extract" table="[Extract].[Extract]" type="table" />
           <metadata-records>
             <metadata-record class="column">
@@ -4563,7 +4563,7 @@
       <size maxheight="900" maxwidth="1440" minheight="900" minwidth="1440" sizing-mode="fixed" />
       <zones>
         <zone is-centered="0" is-scaled="1" param="C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/page0_intro.png" type-v2="bitmap" id="3" x="0" y="0" w="100000" h="100000" />
-        <zone param="https://wamanisaj-ops.github.io/coltan-rdc-tableau/intro/" type-v2="web" id="4" x="3403" y="24778" w="66667" h="60000">
+        <zone param="https://wamanisaj-ops.github.io/coltan-rdc-tableau/intro/?ui=none" type-v2="web" id="4" x="0" y="0" w="100000" h="100000">
           <zone-style>
             <format attr="border-color" value="#000000" />
             <format attr="border-style" value="none" />
@@ -4572,131 +4572,10 @@
             <format attr="padding" value="0" />
           </zone-style>
         </zone>
-        <zone type-v2="dashboard-object" id="5" x="19167" y="1778" w="10556" h="4000">
-          <button action="tabdoc:goto-sheet window-id=&quot;{A4522EFF-07B3-5502-9906-C5C205CA5139}&quot;" button-type="text">
+        <zone type-v2="dashboard-object" id="5" x="38889" y="86667" w="22222" h="7111">
+          <button action="tabdoc:goto-sheet window-id=&quot;{A4522EFF-07B3-5502-9906-C5C205CA5139}&quot;">
             <button-visual-state>
-              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
-              <format attr="background-color" value="#00000000" />
-            </button-visual-state>
-          </button>
-          <zone-style>
-            <format attr="border-color" value="#000000" />
-            <format attr="border-style" value="none" />
-            <format attr="border-width" value="0" />
-            <format attr="margin" value="0" />
-            <format attr="padding" value="0" />
-          </zone-style>
-        </zone>
-        <zone type-v2="dashboard-object" id="6" x="73681" y="24778" w="22917" h="14000">
-          <button action="tabdoc:goto-sheet window-id=&quot;{A4522EFF-07B3-5502-9906-C5C205CA5139}&quot;" button-type="text">
-            <button-visual-state>
-              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
-              <format attr="background-color" value="#00000000" />
-            </button-visual-state>
-          </button>
-          <zone-style>
-            <format attr="border-color" value="#000000" />
-            <format attr="border-style" value="none" />
-            <format attr="border-width" value="0" />
-            <format attr="margin" value="0" />
-            <format attr="padding" value="0" />
-          </zone-style>
-        </zone>
-        <zone type-v2="dashboard-object" id="7" x="30139" y="1778" w="9444" h="4000">
-          <button action="tabdoc:goto-sheet window-id=&quot;{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}&quot;" button-type="text">
-            <button-visual-state>
-              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
-              <format attr="background-color" value="#00000000" />
-            </button-visual-state>
-          </button>
-          <zone-style>
-            <format attr="border-color" value="#000000" />
-            <format attr="border-style" value="none" />
-            <format attr="border-width" value="0" />
-            <format attr="margin" value="0" />
-            <format attr="padding" value="0" />
-          </zone-style>
-        </zone>
-        <zone type-v2="dashboard-object" id="8" x="73681" y="40111" w="22917" h="14000">
-          <button action="tabdoc:goto-sheet window-id=&quot;{AEF37A5D-4C7B-533E-9217-B35692D2ECEA}&quot;" button-type="text">
-            <button-visual-state>
-              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
-              <format attr="background-color" value="#00000000" />
-            </button-visual-state>
-          </button>
-          <zone-style>
-            <format attr="border-color" value="#000000" />
-            <format attr="border-style" value="none" />
-            <format attr="border-width" value="0" />
-            <format attr="margin" value="0" />
-            <format attr="padding" value="0" />
-          </zone-style>
-        </zone>
-        <zone type-v2="dashboard-object" id="9" x="40000" y="1778" w="11944" h="4000">
-          <button action="tabdoc:goto-sheet window-id=&quot;{BC1999CE-01A7-57B1-8887-78DB9B59883D}&quot;" button-type="text">
-            <button-visual-state>
-              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
-              <format attr="background-color" value="#00000000" />
-            </button-visual-state>
-          </button>
-          <zone-style>
-            <format attr="border-color" value="#000000" />
-            <format attr="border-style" value="none" />
-            <format attr="border-width" value="0" />
-            <format attr="margin" value="0" />
-            <format attr="padding" value="0" />
-          </zone-style>
-        </zone>
-        <zone type-v2="dashboard-object" id="10" x="73681" y="55444" w="22917" h="14000">
-          <button action="tabdoc:goto-sheet window-id=&quot;{BC1999CE-01A7-57B1-8887-78DB9B59883D}&quot;" button-type="text">
-            <button-visual-state>
-              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
-              <format attr="background-color" value="#00000000" />
-            </button-visual-state>
-          </button>
-          <zone-style>
-            <format attr="border-color" value="#000000" />
-            <format attr="border-style" value="none" />
-            <format attr="border-width" value="0" />
-            <format attr="margin" value="0" />
-            <format attr="padding" value="0" />
-          </zone-style>
-        </zone>
-        <zone type-v2="dashboard-object" id="11" x="52361" y="1778" w="11111" h="4000">
-          <button action="tabdoc:goto-sheet window-id=&quot;{60AAF521-1EDE-5492-97AD-2A66F85F9344}&quot;" button-type="text">
-            <button-visual-state>
-              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
-              <format attr="background-color" value="#00000000" />
-            </button-visual-state>
-          </button>
-          <zone-style>
-            <format attr="border-color" value="#000000" />
-            <format attr="border-style" value="none" />
-            <format attr="border-width" value="0" />
-            <format attr="margin" value="0" />
-            <format attr="padding" value="0" />
-          </zone-style>
-        </zone>
-        <zone type-v2="dashboard-object" id="12" x="73681" y="70778" w="22917" h="14000">
-          <button action="tabdoc:goto-sheet window-id=&quot;{60AAF521-1EDE-5492-97AD-2A66F85F9344}&quot;" button-type="text">
-            <button-visual-state>
-              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
-              <format attr="background-color" value="#00000000" />
-            </button-visual-state>
-          </button>
-          <zone-style>
-            <format attr="border-color" value="#000000" />
-            <format attr="border-style" value="none" />
-            <format attr="border-width" value="0" />
-            <format attr="margin" value="0" />
-            <format attr="padding" value="0" />
-          </zone-style>
-        </zone>
-        <zone type-v2="dashboard-object" id="13" x="73681" y="86333" w="22917" h="6222">
-          <button action="tabdoc:goto-sheet window-id=&quot;{A4522EFF-07B3-5502-9906-C5C205CA5139}&quot;" button-type="text">
-            <button-visual-state>
-              <button-caption-font-style fontcolor="#00000000" fontname="Tableau Bold" fontsize="1" />
-              <format attr="background-color" value="#00000000" />
+              <image-path>C:/Users/Jankr_2/Documents/Coltan project/assets/backgrounds_png/intro_cta.png</image-path>
             </button-visual-state>
           </button>
           <zone-style>
